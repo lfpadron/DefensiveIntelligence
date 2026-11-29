@@ -1,0 +1,9 @@
+[project]
+name = "defensive-intelligence"
+version = "0.1.0"
+description = "Reproducible explorer for SkillCorner Open Data"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
