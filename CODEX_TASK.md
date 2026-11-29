@@ -2,13 +2,18 @@
 
 ## Current authorized scope
 
-F0 was accepted on Windows. F1.1 consolidates the baseline, reproducible dependencies,
-external provenance, structural/integrity inspection, and configurable catalog eligibility.
-The official small Body Pose sample declared in MANIFEST.json is authorized. Full tracking
-and full Body Pose downloads remain disabled. No tactical metrics, external databases,
-credentials, remotes, or publication. Stop after F1.1 and await authorization for F1.2.
+F1.1 is accepted and preserved in local commit `055528b` (parent F0 `9a1eeac`).
+F1.2 authorizes incremental XY tracking quality, safe pinned-LFS downloads,
+explicit Streamlit controls, offline tests and external aggregate exports.
+Only match 1925299 (Brisbane Roar / Perth Glory, 2024-12-21) was authorized for a
+full XY download in this execution. This ID is an execution parameter, never a
+business-rule constant. Eligibility remains Unverified. Full Body Pose stays blocked.
+Do not download another match, change original data, create/change remotes or publish.
+No tactical metrics, EPV, smoothing, correction or external databases.
+Stop after F1.2; F1.3 requires new authorization.
 
-See `docs/data-integrity.md`, `docs/decisions.md`, and `results-F1.1.md` for this phase.
+See `docs/tracking-quality.md`, `docs/decisions.md`, and `results-F1.2.md`.
+Historical F1.1 generic inspection behavior remains unchanged.
 
 ## Historical F0 setup instructions
 

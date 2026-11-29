@@ -21,3 +21,49 @@
 10. **Tests distinguish environments and evidence.** Unit tests use generated synthetic fixtures and block application HTTP calls. AppTest is included in the offline suite but needs local OS sockets; sandbox restrictions were handled by running it with appropriate local permissions. Separate real-data checks use only the official small assets already authorized. No passing result is inferred for other operating systems, Python versions, remote CI, full tracking or full Body Pose.
 
 11. **Scope boundary.** Dependency locking was authorized now by the F1.1 brief even though it appeared later in the original F0 roadmap. Structural checks do not implement semantic tracking/pose schemas, timestamp continuity, coverage, orientation, defensive metrics or EPV. Stop at F1.1 and wait for explicit F1.2 authorization.
+
+## F1.2 decisions (2026-11-28)
+
+12. **Preserve the existing F1.1 commit.** On entry the working tree was clean at
+`055528b3145725f6c94d623b7061b6e0188591de`, a child of F0 `9a1eeac`. It already
+contained F1.1 and the user's publication helper. Reuse that independent commit
+rather than duplicating it or rewriting history. An `origin` already existed;
+F1.2 never changes or contacts it. The original 90 tests passed before changes.
+
+13. **Separate full XY from the accepted small downloader.** Keep historical generic
+inspection and its full-file guards unchanged. New `tracking_download.py` uses pinned
+LFS content expectations and atomic no-replace publication; it does not reuse the
+small downloader's exclusive-copy method. This resolves the F1.1 limitation without
+changing historical reports. Full Body Pose remains blocked.
+
+14. **Authorization belongs to the execution.** The UI defaults to no authorized
+large downloads, accepts explicitly supplied match IDs via environment, then requires
+size review and confirmation. The CLI's explicit download flag applies only to its
+single match argument. The reference match is in the execution report, never a
+business-rule constant. Its eligibility remains Unverified.
+
+15. **No guessed lineup or missing-frame truth.** Coverage follows metadata participation
+windows with a documented inclusive-endpoint assumption; substitutions, red-card
+endpoints and bench players do not require a 22-player rule. Temporal grid holes
+are inferred only within a consistent observed period. Null-period transition
+frames and missing possession attribution are contextual. No source observations
+are corrected, deleted, resampled or silently interpolated.
+
+16. **Independent status and impact.** A contextual WARNING is not an integrity FAIL.
+Apparent movement thresholds are review parameters, not validated biomechanical
+limits. Units, pair selection, denominators and non-evaluated cases travel with
+exports. The generic F1.1 inspector keeps its original results.
+
+17. **Bounded analysis and observable cost.** Standard-library streaming, capped
+identity/bin structures and examples, no database or new dependency. Real elapsed
+time and OS memory high-water marks are recorded before setting any performance
+target. Independent run folders avoid mixing summaries from repeated analyses.
+
+18. **Keep the inherited publication helper portable.** Remove its embedded personal
+repository URL; use existing `origin` or explicit `DI_PUBLISH_REPO_URL`. Preserve
+the helper's workflow, but execute no publication command. Parser validation only;
+push behavior is deliberately untested in this phase.
+
+19. **Close F1.2 only.** Document real warnings and Windows-only execution evidence.
+No full Body Pose, other full match, tactical metrics, EPV, smoothing, correction,
+remote changes or publication. F1.3 requires new authorization.

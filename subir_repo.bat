@@ -9,7 +9,7 @@ if "%~1"=="" pause
 exit /b %RESULT_CODE%
 # POWERSHELL
 $ErrorActionPreference = 'Stop'
-$repoUrl = 'https://github.com/lfpadron/DefensiveIntelligence.git'
+$repoUrl = [string]$env:DI_PUBLISH_REPO_URL
 $mode = $env:DI_UPLOAD_MODE
 $step = 'Iniciar la operacion'
 $temporaryFiles = @()
@@ -139,6 +139,9 @@ Las revisiones por nombres, tamano y claves privadas no detectan todo secreto.
 
 try {
     Set-Location -LiteralPath (Split-Path -Parent $env:DI_UPLOAD_SCRIPT)
+    if (-not $repoUrl -and (Get-Command git -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath '.git')) {
+        $repoUrl = [string](& git config --get remote.origin.url)
+    }
     if ($mode -in @('help', '-h', '/?')) { Show-Help; exit 0 }
     if (-not $mode) {
         Write-Host "`nDefensive Intelligence - publicar en GitHub`nRepo: $repoUrl`n"
@@ -165,6 +168,7 @@ try {
     if (-not $branch) { throw 'Selecciona una rama antes de publicar; HEAD esta separado.' }
 
     if ($publish) {
+        if (-not $repoUrl) { throw 'Configura DI_PUBLISH_REPO_URL o un origin existente antes de publicar.' }
         $step = 'Configurar y consultar origin'
         $remotes = @(Invoke-Git @('remote'))
         if ($remotes -notcontains 'origin') { Invoke-Git @('remote', 'add', 'origin', $repoUrl) | Out-Host }

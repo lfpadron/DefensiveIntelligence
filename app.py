@@ -105,7 +105,7 @@ if kind == "pose":
 if not exists:
     st.info("This dataset is listed remotely but has not been downloaded to the local cache. Record counts require the complete file.")
     if kind in BLOCKED_KINDS:
-        st.warning("Full tracking and Body Pose downloads are disabled during F1.1.")
+        st.warning("Use Tracking Quality for explicitly authorized XY downloads. Full Body Pose remains disabled.")
     if st.button(f"Download {KINDS[kind]}", type="primary", disabled=kind in BLOCKED_KINDS):
         try:
             with st.spinner("Downloading file to local cache and validating... (large downloads may take time)"):
@@ -185,5 +185,7 @@ if path:
                 st.caption("No recorded receipt. Existing F0 files retain an unknown download time; inspection records a validation reference without inventing their history.")
     except (OSError, ValueError, KeyError) as exc:
         st.warning(f"Provenance could not be read: {exc}")
+from defensive_intelligence.tracking_ui import render_tracking
+render_tracking(labels, selected, manifest, tree, cache)
 st.divider()
 st.caption("Source: SkillCorner Open Data · Original data remains owned and credited to SkillCorner. No statistical conclusions are computed in this exploratory version.")

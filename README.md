@@ -1,6 +1,6 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F1.1 / v0.2:** explore the official SkillCorner Open Data catalog, record provenance, and inspect file integrity and structure. Full tracking and Body Pose downloads are disabled. There are no tactical metrics or competition eligibility assumptions.
+**Phase F1.2:** explore SkillCorner Open Data, inspect integrity, and analyze full XY tracking incrementally. Large XY downloads require match-specific authorization and explicit confirmation. Full Body Pose stays blocked. No tactical metrics or competition eligibility assumptions.
 
 ## Run locally (Windows 11)
 
@@ -25,9 +25,9 @@ On Linux/macOS, use `.venv/bin/python` for both commands after creating the envi
 
 ## Publish from Windows
 
-Double-click `subir_repo.bat` to open the upload menu. It targets
-`https://github.com/lfpadron/DefensiveIntelligence.git`, uses your existing Git
-identity/authentication, and publishes the current branch without force-pushing.
+Double-click `subir_repo.bat` to open the upload menu when you intend to publish.
+It uses the existing `origin`, or `DI_PUBLISH_REPO_URL` if explicitly configured,
+and your existing Git identity/authentication. It publishes the current branch without force-pushing.
 An extracted project is initialized on `main`; existing branches keep their names.
 
 - `./subir_repo.bat check`: stage and inspect changes offline, without committing or pushing.
@@ -42,7 +42,7 @@ It stops if `origin` points elsewhere or the current remote branch needs integra
 
 ## Reproducible dependencies
 
-`pyproject.toml` declares the runtime/dev dependencies; `uv.lock` fixes the cross-platform resolution and artifact hashes. `requirements.txt` and `requirements-dev.txt` are generated, pinned exports with hashes for the existing pip launchers. Do not edit those exports manually. No new runtime libraries were added for F1.1.
+`pyproject.toml` declares the runtime/dev dependencies; `uv.lock` fixes the cross-platform resolution and artifact hashes. `requirements.txt` and `requirements-dev.txt` are generated, pinned exports with hashes for the existing pip launchers. Do not edit those exports manually. No new runtime libraries were added for F1.1 or F1.2.
 
 With [uv](https://docs.astral.sh/uv/concepts/projects/sync/):
 
@@ -98,7 +98,7 @@ The rule `not_started_with_data` flags any match marked `not_started` that has p
 - Data/cache default: `~/.cache/defensive-intelligence`, outside the repo. Set `DI_DATA_DIR` to an external path to override; a location inside the project is rejected.
 - A new user can clone and run without preloading multi-GB assets. Initial catalog connection required; cached catalog works offline afterwards.
 - Large files are never committed to the analysis repository; `.gitignore` protects them.
-- F1.1 blocks full tracking/Body Pose downloads in both the UI and downloader. Only small assets are allowed, with a 20 MiB transfer ceiling. The Body Pose sample is discovered from the manifest.
+- The generic explorer keeps a 20 MiB small-asset ceiling and discovers the Body Pose sample from the manifest. Full XY uses the separate confirmed Tracking Quality workflow below. Full Body Pose is blocked at the UI and API.
 - ZIP/GZIP inspection is incremental and never extracts archives. Downloaded originals are never rewritten; failed transfers are rejected and recorded. Existing corrupt files remain available for review.
 - Git Blob SHA-1, content SHA-256 and Git LFS OID SHA-256 are separate fields. Unknown expected values remain unverified. Later catalog refreshes do not change the reference in an existing download receipt.
 - Cache subdirectories: `metadata/catalog.json` (snapshot), `data/` (original small assets), `provenance/` (event JSON), and optional external verification exports. F0 metadata remains readable with a warning that its source revision is unknown.
@@ -123,7 +123,7 @@ Tests use tiny synthetic fixtures and block application network calls; no remote
 - Network downloading is synchronous. Do not interrupt a transfer; `.part` files signal incomplete attempts.
 - Exact counts require a full parse. Structurally valid truncation cannot be proven without a trusted expected size/hash/count.
 - The preview intentionally flattens frame-level descriptors instead of displaying giant nested per-player JSON blobs; richer per-player views belong in F1.
-- Structural checks do not validate the full domain schema, timing continuity, pose anatomy or tracking quality. These require a later authorized phase.
+- Generic structural checks remain unchanged. The separate F1.2 Tracking Quality engine evaluates XY timing, coverage, coordinates, apparent movement and possession. Pose anatomy and tactical interpretation remain out of scope.
 
 ## Documentation
 
@@ -131,7 +131,55 @@ Tests use tiny synthetic fixtures and block application network calls; no remote
 - [Technical decisions and limits](docs/decisions.md)
 - [F1.1 execution results and tested platforms](results-F1.1.md)
 
-F1.1 is the current scope. F1.2 requires new authorization.
+## F1.2 Tracking Quality
+
+Use **Tracking Quality** to select a match and inspect its local availability. Full
+analysis runs only after **Analyze complete XY tracking**; changing controls does
+not rerun it. Choose 1, 5 or 10 second timeline bins and configurable apparent
+movement review thresholds. Tables and charts retain their numerators and denominators.
+The five downloads export the complete summary and player, period, timeline and issue tables.
+
+Large downloads are disabled by default. For an explicitly authorized match, set
+`DI_TRACKING_MATCH_IDS` to its ID (comma-separated IDs only if each is authorized)
+before launching the app. In PowerShell, for example:
+
+```powershell
+$env:DI_TRACKING_MATCH_IDS = 'AUTHORIZED_MATCH_ID'
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Press **Prepare XY download**, review the pinned source, expected size and SHA-256,
+check the explicit confirmation and press **Download confirmed XY**. The downloader
+checks disk space and atomic no-replace publication support before transferring.
+Originals are preserved on failure. A valid existing file is verified and reused.
+Body Pose full has no enabled download path. The Git LFS executable is not required.
+
+The metadata JSON must be local and match the tracking source revision. Download
+that small file through the original explorer if needed. For local analysis via CLI:
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m defensive_intelligence.tracking_cli --match MATCH_ID --bin-seconds 5
+```
+
+On POSIX, use `PYTHONPATH=src .venv/bin/python -m defensive_intelligence.tracking_cli ...`.
+The CLI only downloads when the operator explicitly supplies `--download-confirmed`;
+that flag authorizes the single `--match` argument. Do not use it for other matches
+without authorization. Normal analysis is offline and reads originals without changing them.
+
+Results live under `<external cache>/derived/tracking-quality/<identity>/<run>/`.
+Identity incorporates content/metadata hashes, source revision, analyzer version and
+configuration. Each run retains five aggregate files, a completion manifest and an
+execution-memory record; no second copy of original tracking is created.
+
+`WARNING` is a review signal, not a finding of corruption. Missing possession player IDs
+and out-of-pitch positions may be legitimate. Coverage uses metadata participation
+intervals, not a fixed 22-player assumption. Eligibility remains a separate decision.
+
+- [Schema, formulas, rule semantics and limits](docs/tracking-quality.md)
+- [F1.2 execution results](results-F1.2.md)
+
+F1.2 is the current authorized scope. Stop here; F1.3 requires new authorization.
 
 ## Upstream sources
 
