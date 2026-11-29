@@ -67,3 +67,61 @@ push behavior is deliberately untested in this phase.
 19. **Close F1.2 only.** Document real warnings and Windows-only execution evidence.
 No full Body Pose, other full match, tactical metrics, EPV, smoothing, correction,
 remote changes or publication. F1.3 requires new authorization.
+
+## F1.3 decisions (2026-11-29)
+
+20. **Consolidate the approved baseline separately.** The accepted F1.2 changes
+were still uncommitted. All 144 tests, compileall, pip check, offline lock check
+and diff checks passed before local commit
+`b7db3d92826e69d4623450d444e8d1f7a4e71176`. No history was rewritten, remote changed
+or publication helper executed. F1.3 remains a separate reviewable working diff.
+
+21. **Contracts precede code.** Read pinned README/tutorials and official CSV
+specifications, inspect actual headers and values, then document applicable,
+optional and unknown fields. Download only the authorized event CSV and official
+documentation; reuse other inputs. Validate all revisions and fingerprints.
+Unknown legacy download dates stay unknown. Body Pose sample is hashed only.
+
+22. **Preserve temporal identity and uncertainty.** Match + period + frame is the
+primary key. Period clocks may overlap. Time fallback has explicit configurable
+tolerance and tie handling. Exact frame identity does not hide conflicting clocks;
+those points are excluded from spatial distance calculation. Both event endpoints
+are retained. Truncated analysis cannot certify uniqueness.
+
+23. **One phase row, two roles.** Use the tutorial's half-open phase intervals and
+an interval sweep. Do not expand phases into per-frame copies or count both roles
+twice. Preserve the prior inclusive metadata-end assumption separately. Report
+redundant/incompatible overlaps and uncovered intervals without calling gaps loss.
+Defending team is explicitly inferred from the other metadata team.
+
+24. **Conditional metrics remain delivered attributes.** EPV and pressure apply
+to player possessions. Nulls elsewhere are structurally expected; reasons within
+the applicable type may be unknown. Do not infer fine applicability for the
+remaining 322-column schema, recalculate EPV or construct pressure/tactical models.
+Observed `disruption` labels remain unchanged; normative code validation is unresolved.
+
+25. **Spatial transformation is not correction.** Apply the official possession
+orientation and actual pitch dimensions, retain originals, and distinguish
+detected/extrapolated observations. Large OBE distances under this convention
+expose unresolved interpretation; do not choose a different rotation simply to
+minimize them or label them validated tracking error. No comparison of phase
+coordinates without an unambiguous contract.
+
+26. **Operational availability is not scientific sufficiency.** Report empty-frame
+set equality, conditional event cohorts, phase/team coverage and configurable
+transition scenarios with denominators. Actor XY + ball XY at one endpoint is a
+narrow availability definition. A phase with any-player XY + ball XY need not have
+complete team coverage. No causal claim or definitive study threshold follows.
+
+27. **Bound resource use and separate views from computation.** Stream JSONL,
+index only event queries and interval endpoints, retain bounded identities/bins.
+Use existing pandas/Altair/Streamlit dependencies. Export each table separately
+outside the repo with hashes/settings/units. Streamlit stores the completed result;
+changing period/window/settings does not rescan. Normalize mixed period labels
+for Arrow rendering without altering source values.
+
+28. **Close F1.3 with explicit limitations.** Preserve 144 previous tests and add
+43 offline tests, including AppTest. Validate real exports, hashes, HTTP startup
+and actual data in AppTest. Windows is the executed platform; F1.3 manual browser
+review and Linux/macOS execution are not claimed. Eligibility stays Unverified.
+No F1.4, new matches, full Body Pose, remote changes or repository publication.

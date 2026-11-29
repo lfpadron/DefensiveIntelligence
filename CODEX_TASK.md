@@ -2,18 +2,27 @@
 
 ## Current authorized scope
 
-F1.1 is accepted and preserved in local commit `055528b` (parent F0 `9a1eeac`).
-F1.2 authorizes incremental XY tracking quality, safe pinned-LFS downloads,
-explicit Streamlit controls, offline tests and external aggregate exports.
-Only match 1925299 (Brisbane Roar / Perth Glory, 2024-12-21) was authorized for a
-full XY download in this execution. This ID is an execution parameter, never a
-business-rule constant. Eligibility remains Unverified. Full Body Pose stays blocked.
-Do not download another match, change original data, create/change remotes or publish.
-No tactical metrics, EPV, smoothing, correction or external databases.
-Stop after F1.2; F1.3 requires new authorization.
+F1.1 is preserved in `055528b` (parent F0 `9a1eeac`). F1.2 was accepted by the user
+after Windows manual review and consolidated independently as local commit
+`b7db3d92826e69d4623450d444e8d1f7a4e71176` after all 144 baseline tests passed.
 
-See `docs/tracking-quality.md`, `docs/decisions.md`, and `results-F1.2.md`.
-Historical F1.1 generic inspection behavior remains unchanged.
+The user's F1.3 attachment authorizes contextual data quality and synchronization
+for match 1925299 (Brisbane Roar / Perth Glory, 2024-12-21), source revision
+`4340d274572876239c154c90bc507a9b3250a656`. Only its Dynamic Events CSV and necessary
+official documentation may be downloaded in F1.3. Reuse metadata, phases and full
+XY already authorized in F1.2. Inspect the existing Body Pose sample for preservation
+only. IDs are execution parameters, never business-rule constants. Eligibility stays
+Unverified. Full Body Pose and other match downloads remain unauthorized.
+
+F1.3 adds independent engines, explicit UI analysis, conditional field quality,
+period-safe joins, spatial differences under documented conventions, timeline,
+offline tests and external reports. Read existing EPV/pressure fields only; no
+recalculation, tactical metrics, pressure models, smoothing, correction, animation,
+external databases or predictive models. Do not modify originals or remotes,
+execute `subir_repo.bat`, or publish. Stop after F1.3; await F1.4 authorization.
+
+See `docs/contextual-data-contracts.md`, `docs/contextual-synchronization.md`,
+`docs/decisions.md`, and `results-F1.3.md`. F1.1/F1.2 engines remain unchanged.
 
 ## Historical F0 setup instructions
 

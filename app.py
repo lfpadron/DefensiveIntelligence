@@ -187,5 +187,7 @@ if path:
         st.warning(f"Provenance could not be read: {exc}")
 from defensive_intelligence.tracking_ui import render_tracking
 render_tracking(labels, selected, manifest, tree, cache)
+from defensive_intelligence.contextual_ui import render_contextual
+render_contextual(labels, selected, manifest, tree, cache)
 st.divider()
 st.caption("Source: SkillCorner Open Data · Original data remains owned and credited to SkillCorner. No statistical conclusions are computed in this exploratory version.")

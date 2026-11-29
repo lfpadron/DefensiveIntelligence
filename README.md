@@ -179,7 +179,55 @@ intervals, not a fixed 22-player assumption. Eligibility remains a separate deci
 - [Schema, formulas, rule semantics and limits](docs/tracking-quality.md)
 - [F1.2 execution results](results-F1.2.md)
 
-F1.2 is the current authorized scope. Stop here; F1.3 requires new authorization.
+## F1.3 Contextual Data Quality
+
+The **Contextual Data Quality** section joins local metadata, Dynamic Events,
+Phases of Play and XY tracking from one verified source revision. It runs only
+after **Analyze contextual quality**. Period/window filters and configuration
+changes do not rerun the analysis; press the button again to apply new settings.
+The inspector exposes conditional field coverage, IDs/categories, phase intervals,
+event associations, issues and an integrated timeline. EPV and pressure are read
+from the delivered fields; no new model or tactical score is calculated.
+
+Reuse existing metadata, phases and tracking. A missing input disables analysis.
+The contextual download control only requests the small Dynamic Events CSV,
+requires `DI_CONTEXT_MATCH_IDS` plus checkbox confirmation, and never downloads
+tracking or Body Pose. Set that variable only for explicitly authorized matches.
+The baseline execution authorized just match 1925299 at the revision recorded in
+the results. Source expectations and all input hashes are checked before analysis
+and originals are checked again afterwards, including an existing Body Pose sample
+for preservation only. Eligibility remains **Unverified**.
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m defensive_intelligence.contextual_cli --match MATCH_ID --bin-seconds 5 --tolerance-seconds 0 --event-anchor start
+```
+
+On POSIX, use `PYTHONPATH=src .venv/bin/python -m defensive_intelligence.contextual_cli ...`.
+The optional `--download-events-confirmed` flag authorizes only the Dynamic Events
+CSV for the single `--match` argument. Normal analysis performs no downloads.
+`--coverage-thresholds 0.5,0.75,0.9,0.95,1.0` sets descriptive transition scenarios.
+All commands work from the cloned directory; the app and engines also have tests
+for a different current working directory.
+
+Results live under `<external cache>/derived/contextual-quality/<identity>/<run>/`:
+three JSON summaries, ten CSV tables, a manifest with output hashes, and execution
+metrics. Identity includes input hashes, revision, analyzer version and settings.
+The same reports can be downloaded from Streamlit. No new dependency was added.
+
+Exact event matching uses match + period + frame; temporal fallback remains within
+the period, with explicit tolerance (zero by default). Phase intervals are
+`[start,end)` and paired offensive/defensive roles do not duplicate observations.
+Clock conflicts are reported, and excluded from spatial comparisons. Spatial
+differences remain descriptive under the documented transform; engagement-event
+orientation is unresolved. Conditional nulls and gaps between phases are not
+automatically defects. Coverage thresholds do not establish scientific sufficiency.
+
+- [Observed schemas and official contracts](docs/contextual-data-contracts.md)
+- [Synchronization, denominators and performance limits](docs/contextual-synchronization.md)
+- [F1.3 execution results and limitations](results-F1.3.md)
+
+F1.3 is the completed scope. Stop here; F1.4 requires new authorization.
 
 ## Upstream sources
 
