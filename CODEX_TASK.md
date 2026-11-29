@@ -1,4 +1,16 @@
-# Codex handoff — Defensive Intelligence, F0 Explorer
+# Codex handoff — Defensive Intelligence
+
+## Current authorized scope
+
+F0 was accepted on Windows. F1.1 consolidates the baseline, reproducible dependencies,
+external provenance, structural/integrity inspection, and configurable catalog eligibility.
+The official small Body Pose sample declared in MANIFEST.json is authorized. Full tracking
+and full Body Pose downloads remain disabled. No tactical metrics, external databases,
+credentials, remotes, or publication. Stop after F1.1 and await authorization for F1.2.
+
+See `docs/data-integrity.md`, `docs/decisions.md`, and `results-F1.1.md` for this phase.
+
+## Historical F0 setup instructions
 
 Set up and run this repository from its cloned or extracted project directory.
 

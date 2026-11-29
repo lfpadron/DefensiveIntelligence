@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -15,6 +16,10 @@ from defensive_intelligence.catalog import (
 )
 from defensive_intelligence.download import download_asset
 from defensive_intelligence.profiler import profile
+from defensive_intelligence.audit import audit_catalog, load_eligibility
+from defensive_intelligence.download import BLOCKED_KINDS
+from defensive_intelligence.provenance import inspect_asset, provenance_history
+from defensive_intelligence.quality import report_csv, report_json
 
 st.set_page_config(page_title="Defensive Intelligence | SkillCorner Explorer", layout="wide", page_icon="⚽")
 st.title("⚽ Defensive Intelligence")
@@ -40,6 +45,19 @@ if not matches:
     st.error("No match catalog available. Check your connection and select 'Refresh online catalog'.")
     st.stop()
 rows = match_table(matches, manifest, tree, cache)
+eligibility_path = Path(os.environ.get("DI_ELIGIBILITY_FILE", str(ROOT / "config" / "eligibility.json"))).expanduser()
+if not eligibility_path.is_absolute():
+    eligibility_path = ROOT / eligibility_path
+try:
+    eligibility = load_eligibility(eligibility_path)
+except (OSError, ValueError) as exc:
+    st.warning(f"Eligibility configuration could not be loaded; all matches remain Unverified: {exc}")
+    eligibility = {}
+audit_rows = audit_catalog(matches, manifest, tree, eligibility)
+audit_by_id = {row["ID"]: row for row in audit_rows}
+for row in rows:
+    row["Eligibility"] = audit_by_id[row["ID"]]["Eligibility"]
+    row["Metadata anomaly"] = audit_by_id[row["ID"]]["Anomaly"]
 st.subheader("1 · Match catalog")
 cols = st.columns(4)
 cols[0].metric("Matches in matches.json", len(matches))
@@ -49,6 +67,13 @@ cols[3].metric("Local data directory", "Ready" if cache.is_dir() else "Not creat
 st.caption("X = present in official source; ? = status unknown. Each source has a separate local availability column. The catalog does not imply cup eligibility.")
 st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 st.download_button("Export catalog to CSV", pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"), file_name="skillcorner_catalog.csv", mime="text/csv")
+with st.expander("Catalog audit and eligibility"):
+    st.caption("Catalog membership does not confirm competition eligibility. Confirmed/Excluded require evidence in the eligibility configuration.")
+    st.dataframe(pd.DataFrame(audit_rows), hide_index=True, width="stretch")
+    st.download_button("Export catalog audit (CSV)", pd.DataFrame(audit_rows).to_csv(index=False).encode("utf-8-sig"),
+                       file_name="catalog_audit.csv", mime="text/csv")
+    if tree.get("_source"):
+        st.json(tree["_source"], expanded=False)
 
 st.subheader("2 · Inspect a match")
 labels = {str(m["id"]): f"{str(m.get('date_time', ''))[:10]} · {m.get('home_team', {}).get('short_name', '?')} vs {m.get('away_team', {}).get('short_name', '?')} [{m['id']}]" for m in matches}
@@ -79,10 +104,12 @@ if kind == "pose":
         st.caption(f"Official compressed archive: {attrs.get('size_bytes', 0) / 1e6:.1f} MB; SHA-256 documented in MANIFEST.json. Full uncompressed pose data is ~3.3 GB per match.")
 if not exists:
     st.info("This dataset is listed remotely but has not been downloaded to the local cache. Record counts require the complete file.")
-    if st.button(f"Download {KINDS[kind]}", type="primary"):
+    if kind in BLOCKED_KINDS:
+        st.warning("Full tracking and Body Pose downloads are disabled during F1.1.")
+    if st.button(f"Download {KINDS[kind]}", type="primary", disabled=kind in BLOCKED_KINDS):
         try:
             with st.spinner("Downloading file to local cache and validating... (large downloads may take time)"):
-                path = download_asset(selected, kind, manifest, cache)
+                path = download_asset(selected, kind, manifest, cache, tree=tree)
             st.success(f"Downloaded {path.name} ({path.stat().st_size / 1e6:.1f} MB)")
             st.rerun()
         except Exception as exc:
@@ -123,5 +150,40 @@ else:
                 st.write(info["column_names"])
         st.download_button("Export preview (CSV)", pd.DataFrame(info["preview"]).to_csv(index=False).encode("utf-8-sig"), file_name=f"{selected}_{kind}_preview.csv", mime="text/csv")
 
+st.subheader("3 · Data Quality Inspector")
+st.caption("Read-only content checks. Missing files are NOT_EVALUATED. A PASS applies only to the checks actually completed; eligibility is separate.")
+quality_full = st.checkbox("Complete quality scan", value=True,
+                           help="Reads the full selected local file, verifies available hashes and counts records. Preview mode does not certify full integrity.")
+if st.button("Run quality inspection", type="primary"):
+    try:
+        with st.spinner("Validating local file..."):
+            quality = inspect_asset(selected, kind, manifest, tree, cache, full=quality_full)
+        st.session_state["quality"] = (selected, kind, quality)
+    except Exception as exc:
+        st.error(f"Quality inspection failed: {exc}")
+saved_quality = st.session_state.get("quality")
+if saved_quality and saved_quality[:2] == (selected, kind):
+    quality = saved_quality[2]
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Quality status", quality["status"])
+    c2.metric("Verified records", quality["records"] if quality["count_exact"] else "Not verified")
+    c3.metric("Malformed records", quality["malformed_records"])
+    st.caption(f"Result mode: {quality['mode']} · Checked: {quality['checked_at_utc']}. Run again after changing the file or scan options.")
+    st.dataframe(pd.DataFrame(quality["checks"]), hide_index=True, width="stretch")
+    st.json(quality, expanded=False)
+    st.download_button("Export quality (JSON)", report_json(quality),
+                       file_name=f"{selected}_{kind}_quality.json", mime="application/json")
+    st.download_button("Export quality (CSV)", report_csv(quality),
+                       file_name=f"{selected}_{kind}_quality.csv", mime="text/csv")
+if path:
+    try:
+        history = provenance_history(path.relative_to(cache).as_posix(), cache)
+        with st.expander("File provenance"):
+            if history:
+                st.json(history, expanded=False)
+            else:
+                st.caption("No recorded receipt. Existing F0 files retain an unknown download time; inspection records a validation reference without inventing their history.")
+    except (OSError, ValueError, KeyError) as exc:
+        st.warning(f"Provenance could not be read: {exc}")
 st.divider()
 st.caption("Source: SkillCorner Open Data · Original data remains owned and credited to SkillCorner. No statistical conclusions are computed in this exploratory version.")
