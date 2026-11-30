@@ -9,7 +9,7 @@ from .quality import fingerprint, utc_now
 from .replay_graphics import render_svg
 
 
-def export_replay(engine, descriptor, rows, config, root):
+def export_replay(engine, descriptor, rows, config, root, *, episode=None):
     if len(rows)>engine.index.config.max_sequence_records:
         raise ValueError('Export sequence exceeds configured limit')
     if any(r['period']!=descriptor['period'] for r in rows):
@@ -35,7 +35,7 @@ def export_replay(engine, descriptor, rows, config, root):
             if size>64*1024*1024: raise ValueError('Sequence export exceeds 64 MiB limit; narrow interval')
             f.write((',' if i else '')+value)
         f.write(']\n')
-    metadata=dict(schema_version=1,created_at_utc=utc_now(),match_id=engine.index.mid,
+    metadata=dict(schema_version=1,created_at_utc=utc_now(),match_id=engine.index.mid,episode_selection=episode,
         period=descriptor['period'],selected_frame=descriptor,sequence_records=len(rows),
         first_record=rows[0] if rows else None,last_record=rows[-1] if rows else None,
         units='metres',coordinates='Original centred XY; x length, y width. SVG y=-original y.',

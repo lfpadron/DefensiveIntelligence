@@ -67,6 +67,8 @@ def main(project_root):
     # Leaving replay or changing match pauses playback but preserves compatible state.
     for saved_mid,model in st.session_state.get('_replays',{}).items():
         if saved_mid!=mid or view!=EXPLORER_VIEWS[0]: model['playback'].playing=False
+    for (saved_mid,scope),model in st.session_state.get('_pose_replays',{}).items():
+        if saved_mid!=mid or view!=EXPLORER_VIEWS[1]: model['playback'].playing=False
     if view=='Match Catalog':
         from .quality_ui import render_catalog
         render_catalog(matches,manifest,tree,root,project_root)
@@ -84,6 +86,9 @@ def main(project_root):
     elif view==EXPLORER_VIEWS[0]:
         from .replay_ui import render_replay
         render_replay(mid,manifest,tree,root)
+    elif view==EXPLORER_VIEWS[1]:
+        from .pose_explorer_ui import render_pose_explorer
+        render_pose_explorer(mid,manifest,tree,root)
     else:
         st.subheader(view)
         st.info('Future increment — not implemented in F2.1.')

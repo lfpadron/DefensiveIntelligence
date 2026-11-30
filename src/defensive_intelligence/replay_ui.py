@@ -26,7 +26,9 @@ def render_replay(mid, manifest, tree, root):
     if not ready:
         st.info('All four inputs must already be local. Replay does not download data.')
     model = st.session_state.get('_replays',{}).get(mid)
-    if model is None: return
+    if model is None:
+        st.info('Open local replay to see Key moments and select an official interval with 5 seconds before and after.')
+        return
     engine = model['engine']
     try:
         engine.unchanged()
@@ -38,36 +40,59 @@ def render_replay(mid, manifest, tree, root):
 
 def _replay_controls(model, root):
     engine = model['engine']; periods = engine.index.periods()
+    from .moment_picker import render_moment_picker
+    render_moment_picker(model)
+    from .episode_ui import consume_episode
+    episode_rows=consume_episode(model)
+    from .pose_replay_engine import map_shared
+    shared=st.session_state.get('_shared_replay',{}).get(engine.index.mid,{}).get('Body Pose')
+    if episode_rows is None and shared and shared['source']=='Body Pose':
+        st.caption(f"Shared Body Pose time: period {shared['period']} · clock {shared['clock_us']} µs. Original frame IDs are separate.")
+        if st.button('Use shared Body Pose time'):
+            target=map_shared(engine.index,shared)
+            if target is None:
+                st.warning('No unique exact XY clock in this period. Keep or select an independent XY interval.')
+            else:
+                model['handoff']=target;model['playback'].playing=False
     if not periods:
         st.warning('No indexed records.'); return
-    selectors=st.columns(3)
-    with selectors[0]:
-        period = st.selectbox('Replay period',sorted([p['period'] for p in periods],key=lambda p:(p=='unassigned',p)))
-    bounds = next(p for p in periods if p['period']==period)
-    with selectors[1]:
-        mode = st.selectbox('Replay sequence',['Time window','Phase','Frame interval'])
-    phases = {p['phase_key']:p for p in engine.context.phases if str(p['period'])==period and p['interval_valid']}
-    if mode=='Phase':
-        if not phases: st.info('No valid phases in this period.'); return
-        with selectors[2]:
-            key = st.selectbox('Replay phase',list(phases),format_func=lambda k:f"{phases[k]['index']} · {phases[k]['defensive_phase']} · [{phases[k]['frame_start']}, {phases[k]['frame_end']})")
-        rows = engine.index.phase(phases[key])
-    elif mode=='Time window':
-        if period=='unassigned' or bounds['first_us'] is None:
-            st.info('Use a frame interval for unassigned period or missing clocks.'); return
-        lo,hi=bounds['first_us']/1e6,bounds['last_us']/1e6+.1
-        window=st.slider('Replay time window (seconds, end exclusive)',min_value=lo,max_value=hi,
-                         value=(lo,min(lo+15,hi)),step=.1,key='window_'+period)
-        rows=engine.index.times(period,*window)
+    if episode_rows is not None:
+        rows=episode_rows
+        period=str(model['episode_metadata']['selection']['period']);mode='Shared episode'
     else:
-        lo,hi=bounds['first_frame'],bounds['last_frame']
-        if lo is None:
-            rows=engine.index.query('period=?',(period,))
+        selectors=st.columns(3)
+        with selectors[0]:
+            period = st.selectbox('Replay period',sorted([p['period'] for p in periods],key=lambda p:(p=='unassigned',p)))
+        bounds = next(p for p in periods if p['period']==period)
+        with selectors[1]:
+            mode = st.selectbox('Replay sequence',['Time window','Phase','Frame interval'])
+        phases = {p['phase_key']:p for p in engine.context.phases if str(p['period'])==period and p['interval_valid']}
+        if mode=='Phase':
+            if not phases: st.info('No valid phases in this period.'); return
+            with selectors[2]:
+                key = st.selectbox('Replay phase',list(phases),format_func=lambda k:f"{phases[k]['index']} · {phases[k]['defensive_phase']} · [{phases[k]['frame_start']}, {phases[k]['frame_end']})")
+            rows = engine.index.phase(phases[key])
+        elif mode=='Time window':
+            if period=='unassigned' or bounds['first_us'] is None:
+                st.info('Use a frame interval for unassigned period or missing clocks.'); return
+            lo,hi=bounds['first_us']/1e6,bounds['last_us']/1e6+.1
+            window=st.slider('Replay time window (seconds, end exclusive)',min_value=lo,max_value=hi,
+                             value=(lo,min(lo+15,hi)),step=.1,key='window_'+period)
+            rows=engine.index.times(period,*window)
         else:
-            first=st.number_input('First frame (inclusive)',min_value=lo,max_value=hi,value=lo,step=1,key='first_'+period)
-            last=st.number_input('Last frame (exclusive)',min_value=lo,max_value=hi+1,value=min(lo+150,hi+1),step=1,key='last_'+period)
-            rows=engine.index.frames(period,first,last)
-    signature=(period,mode,tuple(r['ordinal'] for r in rows))
+            lo,hi=bounds['first_frame'],bounds['last_frame']
+            if lo is None:
+                rows=engine.index.query('period=?',(period,))
+            else:
+                first=st.number_input('First frame (inclusive)',min_value=lo,max_value=hi,value=lo,step=1,key='first_'+period)
+                last=st.number_input('Last frame (exclusive)',min_value=lo,max_value=hi+1,value=min(lo+150,hi+1),step=1,key='last_'+period)
+                rows=engine.index.frames(period,first,last)
+    signature=(period,mode,tuple(r['ordinal'] for r in rows),model['episode_metadata']['token'] if model.get('episode_metadata') else None)
+    if episode_rows is None and model.get('handoff'):
+        st.info('Using exact Body Pose time. Clear it to use the selected XY interval.')
+        if st.button('Clear shared Body Pose time'): model.pop('handoff');st.rerun()
+        rows=[model['handoff']]
+        signature=('handoff',rows[0]['ordinal'])
     if signature!=model['signature']:
         model.update(signature=signature,position=0,exports=None)
         model['playback'].playing=False
@@ -135,6 +160,8 @@ def _player(model, rows, config, speed, step, root):
                     else:
                         st.warning('Frame absent or ambiguous in this sequence; choose an original record ordinal or adjust the interval.')
         started=time.perf_counter(); row=rows[model['position']]; state=engine.state(row)
+        from .pose_replay_engine import shared_position
+        st.session_state.setdefault('_shared_replay',{}).setdefault(engine.index.mid,{})['XY']=shared_position(dict(state,clock_us=row['clock_us']),'XY')
         trails=engine.trails(row,config.trail_seconds) if config.player_trails or config.ball_trail else []
         svg=render_svg(state,config,trails)
         st.markdown(f"**Period {state['period']} · frame {state['frame']} · {state['timestamp']}** · record {model['position']+1}/{len(rows)}")
@@ -154,7 +181,7 @@ def _player(model, rows, config, speed, step, root):
             st.json(state['context']['events'],expanded=False)
         if st.button('Prepare replay exports'):
             playback.playing=False
-            model['exports']=export_replay(engine,row,rows,config,root)
+            model['exports']=export_replay(engine,row,rows,config,root,episode=model.get('episode_metadata'))
             st.rerun()
         if model.get('exports'):
             st.caption('Prepared export snapshot: '+str(model['exports']))

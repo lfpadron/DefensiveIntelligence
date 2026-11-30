@@ -3,10 +3,17 @@ name = "defensive-intelligence"
 version = "0.2.0"
 description = "Reproducible explorer for SkillCorner Open Data"
 requires-python = ">=3.12"
-dependencies = ["streamlit>=1.50,<2", "pandas>=2.2,<3"]
+dependencies = [
+    "streamlit>=1.50,<2",
+    "pandas>=2.2,<3",
+    "plotly>=6,<7",
+]
 
 [dependency-groups]
-dev = ["pytest>=8,<10"]
+dev = [
+    "pytest>=8,<10",
+    "ty>=0.0.114",
+]
 
 [tool.uv]
 package = false

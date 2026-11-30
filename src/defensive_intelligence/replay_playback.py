@@ -13,6 +13,7 @@ class Playback:
     skipped: int = 0
     last_wall: float = 0
     speed: float = 1.0
+    nominal_rate: float = 10.0
 
     def start(self, now, position, speed=1.0):
         if not math.isfinite(speed) or speed<=0: raise ValueError('Positive finite speed required')
@@ -24,7 +25,7 @@ class Playback:
         if count<1: self.playing=False; return 0
         if not self.playing: return min(self.last_position,count-1)
         # Original record order, nominal 10 Hz; missing records are not synthesized.
-        position=min(count-1,self.anchor_position+int(max(0,now-self.anchor_wall)*10*self.speed))
+        position=min(count-1,self.anchor_position+int(max(0,now-self.anchor_wall)*self.nominal_rate*self.speed))
         if position!=self.last_position:
             self.skipped+=max(0,position-self.last_position-1); self.presented+=1
         self.last_position=position; self.last_wall=now

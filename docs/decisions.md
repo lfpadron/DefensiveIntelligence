@@ -225,3 +225,34 @@ asserting simultaneous views now visit each view and retain the same assertions.
 source/configuration metadata, index and measurements stay in the configured
 cache. No new data downloads, Body Pose processing, tactical metrics, publication
 or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecuted.
+# F2.2 decisions — 2026-11-29
+
+- F2.1 was consolidated in local commit `f611f5c` after its 285-test baseline.
+  F2.2 does not rewrite historical analysis results or publish Git history.
+- Benchmark the local sample before choosing lossless 25-frame zlib blocks in
+  SQLite. Raw numeric lexemes and null/missing fields survive. ZIP offsets are
+  never treated as random access. See [cache contract](pose-replay-cache.md).
+- Use a portable one-shot Python subprocess with external heartbeat/log/cancel
+  files and an OS-released SQLite writer lock. Recovery restarts safely; it does
+  not claim resumable compressed offsets or a diagnosed F1.4 interruption cause.
+- Require exact period/frame/clock/player correspondence for XY comparisons.
+  Keep pose XY independent and continue pose display if XY becomes unavailable.
+- Reuse the documented 29 joints/28 edges and verify absolute joint XY on the
+  entire sample before plotting. Z and provider errors retain their limitations.
+- Add Plotly for local interactive 3D and browser PNG export; native Streamlit
+  remains the UI. Add `ty` only to development dependencies. Regenerate portable
+  uv lock and hashed pip exports; no mandatory CDN or proprietary dependency.
+- Export bounded explicit selections. Decimal serializes original joint numbers;
+  complete selected-frame JSONL preserves raw bytes. Static XZ SVG is labelled
+  separately from arbitrary interactive 3D camera views.
+- F2.2 addendum (2026-11-30): receive external match-scoped episode selections in
+  both explorers with a mandatory frame domain. Use rational interval boundaries,
+  original period clocks and existing bounded indexes. Keep exact synchronization
+  independent of interval conversion; preserve provenance in exports. No F2.3
+  catalogue, tactical filters or analytical engine changes are introduced.
+- Follow-up explicitly authorized on 2026-11-30: add a visible official-moment
+  picker in both explorers, defaulting to five-second margins, and make the
+  individual skeleton the visible default. This supersedes deferral of that
+  picker alone. No importance ranking or tactical detection is inferred. Keep
+  zero-duration events as points with padded windows. See
+  [UX correction validation](../results-F2.2-UX.md).

@@ -2,6 +2,29 @@
 
 ## Current authorized scope
 
+2026-11-30 follow-up: the user reports the 3D skeleton option is hard to find and
+explicitly requests a visible list of important moments in both explorers with
+5 seconds before and after. This authorizes a bounded picker of official phases
+and event categories, shared through the existing episode contract, plus visible
+default individual 3D controls. It supersedes the earlier deferral of this picker
+only. No new tactical importance score, analytical engine, downloads or publication.
+
+F2.2 — Body Pose Explorer is authorized. F2.1 is accepted and consolidated locally
+as `f611f5cc2ae4b9023e0c0eb65c5d4a7869f0008e`; its baseline passed 285 tests.
+Implement local pose replay, bounded lossless compressed cache, collective,
+individual 3D and motion views, verified exact XY correspondence and selected exports.
+Use only already-local SkillCorner data. No downloads, source modifications,
+publication, F2.3 or tactical inference. Sample integrity/geometry/recovery must
+pass before building the authorized full local source cache. Preserve F1 results,
+external caches, visual-only transforms and Unverified eligibility.
+The F2.2 addendum authorizes an external shared episode-selection contract for
+both explorers, with explicit frame domain, period/phase, frame/time bounds and
+optional temporal padding. Reuse indexed access and synchronization. Do not build
+the F2.3 catalogue or filters, or change analytical engines.
+See `results-F2.2.md` for validation and the new pose replay documentation.
+
+## Previous authorized scope: F2.1 (historical)
+
 F1 is accepted. The user's F2.1 attachment authorizes **Match Replay Engine** and
 modular application navigation only. Reuse the existing F1.4 + UX-001 baseline
 `6605e8214f76280cb86726085b9fc7f36e7cdd91` (257 offline tests passed before edits,

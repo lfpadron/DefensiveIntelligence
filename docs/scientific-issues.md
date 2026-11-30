@@ -35,3 +35,13 @@ a procesar el completo ni la muestra Body Pose. SCI-001 a SCI-008 se conservan.
 
 Las cuatro cuestiones nuevas permanecen **ABIERTAS**. No se deduce orientación,
 mirada, percepción, intención o causa a partir de estos hallazgos.
+## F2.2 update — 2026-11-29
+
+SCI-001–012 remain **OPEN**. No historical count or eligibility was changed.
+The replay preserves SCI-008 (declared 406, observed 397), SCI-009/010 separate
+product positions/flags, and SCI-011 joints independent of detection flag. The
+sample's joint centroid agrees with delivered pose XY within 0.00021809 m;
+this verifies the coordinate convention for display, not anatomical accuracy.
+Z is not height above the grass. Error thresholds colour observations without
+filtering them or treating provider estimates as ground-truth measurements.
+No orientation, scanning, gaze, pressure model or tactical inference is introduced.

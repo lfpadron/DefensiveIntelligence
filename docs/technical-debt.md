@@ -11,3 +11,21 @@ Los límites de reproducción, la política de caché y la semántica no certifi
 de actividad de eventos se documentan en [Match Replay](match-replay.md) y
 [results-F2.1.md](../results-F2.1.md). Son límites explícitos del incremento, no
 resultados científicos ni defectos atribuidos al proveedor.
+## F2.2 update — 2026-11-29
+
+- **TECH-001 remains open.** The new portable builder completed the full local
+  archive, and synthetic forced process termination/recovery passes. This improves
+  recovery but does not identify the cause of the historical F1.4 interruptions.
+- **TECH-002 remains open.** Windows and execution from another cwd are tested.
+  Linux/macOS and a clean remote clone/CI matrix were not executed or published.
+- **TECH-003 — open: rendering throughput.** Full-data browser observations were
+  ~2.8 collective and ~3.2 individual DOM frame changes/s in short instrumented
+  runs. Server counters were ~4.49 and ~3.52 updates/s. These are not 25 FPS or
+  GPU-paint measurements. Consider a bounded client playback component only in
+  an explicitly authorized future increment; keep measured counters and skipping
+  visible meanwhile.
+- **TECH-004 — open: interrupted build cleanup/resume.** Recovery restarts the
+  source stream, and an abrupt process termination may leave an ignored derived
+  `.part` file. The SQLite lock releases automatically. Future resumable blocks
+  and orphan cleanup require source-safe design; originals are never cleanup
+  targets. No complete uncompressed JSONL is retained.

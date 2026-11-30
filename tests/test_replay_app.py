@@ -98,7 +98,7 @@ def test_only_active_module_runs_and_filters_survive(catalog_fixture):
 def test_future_views_do_not_execute_engines(catalog_fixture):
     at=AppTest.from_file(str(APP),default_timeout=20).run()
     at.selectbox(key='selected_match_id').set_value('11').run()
-    for name in ('Body Pose Explorer — F2.2','Tactical Episode Explorer — F2.3'):
+    for name in ('Tactical Episode Explorer — F2.3',):
         view(at,name)
         assert any('Future increment' in x.value for x in at.info)
         assert not at.get('image') and len(at.button)==1

@@ -1,6 +1,61 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F2.1:** portable SkillCorner quality inspection and indexed XY match replay. F1 analysis engines remain available in separate views. Replay uses already-local inputs and never downloads data. Eligibility remains Unverified; no tactical metrics or Body Pose replay are implemented.
+**Phase F2.2:** portable SkillCorner quality inspection, indexed XY replay and Body Pose Explorer. F1 analysis engines remain available in separate views. Replay uses already-local inputs and never downloads data. Eligibility remains Unverified; no tactical metrics are implemented.
+
+## Body Pose Explorer
+
+**30 November 2026 UX correction:** the visible **Player skeleton (3D) / Full
+pitch / Player motion** buttons are at the top, including before opening data.
+The individual skeleton is the default. If the full source already exists it is
+selected initially; this does not download or build anything automatically.
+
+Choose **Match Replay, Body Pose & Tactical Explorer → Body Pose Explorer — F2.2**.
+Select the local sample or full source, then **Prepare local pose cache** once.
+Progress and safe cancellation are available while a portable background process
+builds the external compressed cache. When complete, **Open prepared Body Pose**
+verifies and reuses it. No source archive is extracted or downloaded.
+
+Choose period and time/phase/frame interval, then **Collective**, **Individual 3D**
+or **Motion sequence**. Filter teams/players, zoom the pitch, rotate the 3D camera,
+review all 29 joints and provider error estimates, or play original observations.
+Missing joints remain explicit; high errors do not remove them. Pose XY and XY
+tracking are separate; the optional overlay requires exact verified 10/25 Hz
+correspondence. Shared-time buttons preserve period/clock without copying frame IDs.
+
+The source is nominally 25 Hz; the UI reports measured updates and skipped frames.
+It does not promise 25 FPS. Export selected joints, bounded original sequences,
+static SVG and provenance with **Prepare pose exports**. The 3D toolbar can save PNG.
+Plotly is bundled locally; no CDN, proprietary service, video or GIF is required.
+Sequences are limited to 1,501 records and 64 MiB per export. Recovery after a hard
+interruption restarts traversal and never accepts an incomplete cache.
+
+Both explorers can receive an external shared episode with explicit XY/pose frame
+domain, period, phase, original boundaries and optional before/after seconds.
+See the [selection contract](docs/episode-selection.md). This prepares F2.3;
+the full Tactical Episode Explorer remains deferred. The subsequent user request
+authorizes the small visible **Key moments** picker described below.
+
+### Select an official moment in either explorer
+
+After **Open local replay** or **Open prepared Body Pose**, use **Key moments**.
+The default list contains official defensive transitions and defending quick
+breaks, ordered by period and time. Other lists expose all official phases and
+the four delivered event categories. Choose **Select moment**, leave **Seconds
+before moment** and **Seconds after moment** at **5**, and click **Open selected
+moment**. Switch explorers to inspect the same interval; each retains its own
+frame grid. **Release shared episode** returns to independent interval controls.
+See [the verified UX correction](results-F2.2-UX.md).
+
+These lists do not rank tactical importance. Point events retain zero duration
+and receive the exact requested temporal margins. Only available observations in
+the same period are shown. The short sample may not contain the selected moment;
+use the already-local full source for the rest of the match. The record limits
+still apply and oversized intervals fail explicitly. When opening a new interval,
+the 3D player selector chooses an available player if the previous player has no
+joints at that frame; ordinary frame navigation preserves the chosen player.
+
+See [cache format](docs/pose-replay-cache.md), [pose engine](docs/body-pose-replay.md),
+[geometry](docs/body-pose-geometry.md) and [F2.2 results](results-F2.2.md).
 
 ## Match replay and navigation
 
@@ -8,7 +63,7 @@ Select a match once, then use the horizontal workspace navigation. **Data Qualit
 Inspector** contains Match Catalog, Data Explorer, Data Integrity, Tracking
 Quality, Contextual Quality and Body Pose Quality. **Match Replay, Body Pose &
 Tactical Explorer → Match Replay — F2.1** opens the new replay. Other explorer
-increments, Defensive Intelligence and Scientific Evaluation are future views.
+increment F2.3, Defensive Intelligence and Scientific Evaluation are future views.
 Only the active view executes. Compatible filters, prepared reports, selected
 frame and visual settings survive tab changes within the session.
 
@@ -314,7 +369,8 @@ pinned phases CSV. Both findings are recorded without changing originals.
 - [Open scientific issues](docs/scientific-issues.md)
 - [F1.4 results, measured resources and limitations](results-F1.4.md)
 
-F1.4 is the current authorized scope. Stop after F1.4; F2 requires new authorization.
+The section above documents the accepted F1.4 workflow. Current authorization is
+F2.2 using already-local data; no new downloads are part of this increment.
 
 ## Upstream sources
 
