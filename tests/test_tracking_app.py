@@ -17,6 +17,7 @@ def test_tracking_analysis_exports_and_no_automatic_rescan(catalog_fixture,monke
     monkeypatch.chdir(tmp_path)
     with patch('defensive_intelligence.tracking_ui.analyze_tracking',wraps=analyze_tracking) as scans:
         at=AppTest.from_file(str(APP),default_timeout=20).run()
+        at.selectbox(key='selected_match_id').set_value('11').run()
         assert scans.call_count==0
         button(at,'Analyze complete XY tracking').click().run()
         assert not at.exception and not at.error
@@ -44,6 +45,7 @@ def test_tracking_confirmation_scoped_to_match(catalog_fixture,monkeypatch):
         return p,{'status':'PASS'}
     with patch('defensive_intelligence.tracking_ui.resolve_tracking',return_value=descriptor),patch('defensive_intelligence.tracking_ui.download_tracking',side_effect=download) as transfer:
         at=AppTest.from_file(str(APP),default_timeout=20).run()
+        at.selectbox(key='selected_match_id').set_value('11').run()
         assert not button(at,'Prepare XY download').disabled
         button(at,'Prepare XY download').click().run()
         assert button(at,'Download confirmed XY').disabled
@@ -51,7 +53,7 @@ def test_tracking_confirmation_scoped_to_match(catalog_fixture,monkeypatch):
         next(x for x in at.checkbox if x.label.startswith('I confirm downloading')).check().run()
         button(at,'Download confirmed XY').click().run()
         assert transfer.call_count==1 and not at.exception and not at.error
-        next(x for x in at.selectbox if x.label=='Tracking match').set_value('22').run()
+        at.selectbox(key='selected_match_id').set_value('22').run()
         assert button(at,'Prepare XY download').disabled
         assert transfer.call_count==1
 
@@ -59,6 +61,7 @@ def test_tracking_confirmation_scoped_to_match(catalog_fixture,monkeypatch):
 def test_tracking_no_default_download_authorization(catalog_fixture,monkeypatch):
     monkeypatch.delenv('DI_TRACKING_MATCH_IDS',raising=False)
     at=AppTest.from_file(str(APP),default_timeout=20).run()
+    at.selectbox(key='selected_match_id').set_value('11').run()
     assert button(at,'Prepare XY download').disabled
     assert button(at,'Analyze complete XY tracking').disabled
     assert not at.exception and not at.error

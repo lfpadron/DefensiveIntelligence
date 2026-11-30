@@ -5,6 +5,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from .catalog import local_path
+from .match_ui import selected_match_id
 from .download import download_asset
 from .contextual_contracts import ContextConfig,fraction
 from .contextual_pipeline import run_contextual,save_contextual,summary_json,table_csv,SUMMARIES,TABLES
@@ -16,16 +17,20 @@ def _issues(rows):
     st.dataframe(frame,hide_index=True)
 
 
-def render_contextual(labels,selected,manifest,tree,root):
+def render_contextual(manifest,tree,root):
     st.subheader('5 · Contextual Data Quality')
     st.caption('Match + period + frame. Phase gaps and missing conditional metrics are not automatically data loss. Eligibility is unchanged.')
-    mid=st.selectbox('Contextual match',list(labels),index=list(labels).index(selected),format_func=lambda x:labels[x],key='contextual_match')
+    mid=selected_match_id()
+    if mid is None:
+        st.info('Please select a match.')
+        return
     paths={k:local_path(mid,k,manifest,root) for k in ('match','tracking','events','phases')}
     st.dataframe(pd.DataFrame([{'dataset':k,'local':p.is_file(),'bytes':p.stat().st_size if p.is_file() else None,
         'integrity':'Not evaluated in this table; press Analyze for verification'} for k,p in paths.items()]),hide_index=True)
     allowed={x.strip() for x in os.environ.get('DI_CONTEXT_MATCH_IDS','').split(',') if x.strip()}
     if not paths['events'].is_file():
-        confirmed=st.checkbox('Confirm downloading the Dynamic Events CSV for this match',disabled=mid not in allowed)
+        confirmed=st.checkbox('Confirm downloading the Dynamic Events CSV for this match',disabled=mid not in allowed,
+                              key=f'confirm_events_{mid}')
         if st.button('Download contextual events CSV',disabled=not confirmed or mid not in allowed):
             try:
                 download_asset(mid,'events',manifest,root,tree=tree);st.rerun()

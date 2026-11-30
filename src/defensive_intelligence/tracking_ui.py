@@ -6,17 +6,20 @@ import os
 import pandas as pd
 import streamlit as st
 from .catalog import local_path
+from .match_ui import selected_match_id
 from .tracking_inputs import load_tracking_inputs
 from .tracking_download import resolve_tracking, download_tracking
 from .tracking_quality import TrackingConfig, analyze_tracking
 from .tracking_exports import TABLES, save_report, summary_json, table_csv
 
 
-def render_tracking(labels, selected, manifest, tree, root):
+def render_tracking(manifest, tree, root):
     st.subheader('4 · Tracking Quality')
-    st.caption('Full XY analysis is explicit. Generic inspection stays independent. Body Pose full downloads remain blocked.')
-    mid = st.selectbox('Tracking match', list(labels), index=list(labels).index(selected),
-                       format_func=lambda x: labels[x], key='tracking_match')
+    st.caption('Full XY analysis is explicit. Generic inspection stays independent. Body Pose downloads use the separately authorized Body Pose Quality workflow.')
+    mid = selected_match_id()
+    if mid is None:
+        st.info('Please select a match.')
+        return
     path = local_path(mid, 'tracking', manifest, root)
     metadata_path = local_path(mid, 'match', manifest, root)
     present = path.is_file()

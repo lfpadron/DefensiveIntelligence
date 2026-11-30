@@ -125,3 +125,67 @@ for Arrow rendering without altering source values.
 and actual data in AppTest. Windows is the executed platform; F1.3 manual browser
 review and Linux/macOS execution are not claimed. Eligibility stays Unverified.
 No F1.4, new matches, full Body Pose, remote changes or repository publication.
+
+## F1.4 — Body Pose Quality
+
+29. **Reuse the accepted F1.3 baseline.** The equivalent independent commit
+`445b8c3613821046bd534848a70d2a922cbbad5d` already exists. The 187 baseline tests,
+compileall, pip check, uv lock check and diff check passed. Do not duplicate the
+commit, rewrite history or invoke publication scripts. The F1.4 attachment now
+authorizes exactly one full Body Pose match after the sample gate; historical
+scope restrictions above describe their respective phases.
+
+30. **Resolve provenance before transfer.** Discover the match ZIP from the
+official manifest, verify the pinned Git blob, resolve an immutable Hugging Face
+commit, and require matching LFS size/SHA-256. Display size, require explicit
+confirmation and an authorized match parameter, check disk space, stream to a
+same-filesystem temporary file, validate size/hash/CRC and publish without
+replacement. Existing originals are verified and reused. No full JSON extraction.
+
+31. **Accept only the observed bounded ZIP companion.** The official ZIP includes
+the expected JSONL and a small `__MACOSX/._<member>` AppleDouble entry. An initial
+strict single-member validation correctly withheld publication. Permit only this
+exact optional companion, capped at 64 KiB and CRC-checked; still reject other or
+duplicate entries, ambiguous members and excessive directory/decompressed sizes.
+This explicit compatibility decision does not weaken the content hash check.
+
+32. **Separate counting from interpretation.** Raw joint dictionary entries match
+the official sample counting definition (309 frames / 143637 entries). Report
+player observations, detected exposure, complete missing joint containers, missing
+joint keys and invalid coordinates separately. Provider error estimates are not
+measured truth; error scenarios are configurable descriptions, never validity rules.
+Z is relative to the centroid and cannot establish height above the pitch.
+
+33. **Use bounded distributions with stated precision.** Retain fixed logarithmic
+histograms and exact counts, means, extrema and configured threshold counts.
+Quantiles are bucket midpoint approximations with exported interval bounds.
+Aggregate sufficient statistics after streaming instead of retaining every joint.
+Anatomical segment changes are review candidates; left/right correctness remains
+not evaluated without an independent reference. No reconstruction or correction.
+
+34. **Prove temporal coincidence beyond a nominal grid.** Use `2P = 5T`, then
+check match, period, clocks and player identity. Export nominal and clock-verified
+matches, presence asymmetries, detection flags and XY differences separately.
+Do not round frame identifiers, compare across periods or introduce interpolation.
+Use half-open phase intervals and separate event/source denominators. OBE spatial
+coordinates remain excluded; delivered EPV/pressure fields remain unchanged.
+
+35. **Keep the sample phase discrepancy visible.** Counts and integrity pass,
+but the manifest's phase 406 label disagrees with the pinned phase CSV: all sample
+frames fall in phase 397. Record SCI-008 and both references; neither edit originals
+nor silently relabel the sample. This contextual warning does not block the
+integrity/count gate. SCI-001 through SCI-007 remain open and historical reports
+are preserved.
+
+36. **Separate calculation from interaction.** Explicit analysis creates external
+hash/configuration/version identified bundles. Filters and the 29-node aggregate
+schematic use saved aggregates, without scanning the original again. The schematic
+uses arbitrary drawing coordinates and cannot represent a real player's pose,
+orientation or gaze. Reuse existing dependencies and expose progress/cancellation.
+
+37. **Report measured behavior and limits.** Measure wall time, process peak memory
+and export bytes on the executed platform. Preserve logs of two interrupted full
+analysis attempts; a detached process retry reuses the verified ZIP. Their unknown
+termination cause is not claimed as a data defect. Offline tests block network;
+real-data checks are separate. Eligibility remains Unverified, no F2 is started,
+and no scientific sufficiency, causal effect or tactical metric is asserted.

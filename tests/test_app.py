@@ -25,6 +25,7 @@ def test_ui_preview_full_quality_exports_and_cwd(catalog_fixture, tmp_path, monk
     monkeypatch.setenv("DI_ELIGIBILITY_FILE", "config/eligibility.json")
     with patch("streamlit.download_button", wraps=st.download_button) as exports:
         at = AppTest.from_file(str(APP), default_timeout=15).run()
+        at.selectbox(key="selected_match_id").set_value("11").run()
         assert not at.exception and not at.error
         assert not at.warning
         assert any("Data Quality Inspector" in item.value for item in at.subheader)
@@ -49,6 +50,7 @@ def test_ui_preview_full_quality_exports_and_cwd(catalog_fixture, tmp_path, monk
 
 def test_ui_missing_file_and_full_download_guard(catalog_fixture):
     at = AppTest.from_file(str(APP), default_timeout=15).run()
+    at.selectbox(key="selected_match_id").set_value("11").run()
     for kind, label in [("tracking", "XY tracking"), ("pose", "Body Pose (full)")]:
         at.selectbox[1].set_value(kind).run()
         assert button(at, "Download " + label).disabled
@@ -63,6 +65,7 @@ def test_ui_null_json_and_invalid_eligibility(catalog_fixture, monkeypatch, tmp_
     bad_config.write_text('{"matches":{"11":{"status":"Confirmed"}}}', encoding="utf-8")
     monkeypatch.setenv("DI_ELIGIBILITY_FILE", str(bad_config))
     at = AppTest.from_file(str(APP), default_timeout=15).run()
+    at.selectbox(key="selected_match_id").set_value("11").run()
     assert any("all matches remain Unverified" in warning.value for warning in at.warning)
     button(at, "Inspect selected file").click().run()
     button(at, "Run quality inspection").click().run()

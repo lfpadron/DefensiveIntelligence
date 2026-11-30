@@ -1,6 +1,6 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F1.2:** explore SkillCorner Open Data, inspect integrity, and analyze full XY tracking incrementally. Large XY downloads require match-specific authorization and explicit confirmation. Full Body Pose stays blocked. No tactical metrics or competition eligibility assumptions.
+**Phase F1.4:** portable SkillCorner exploration and incremental quality analysis of XY tracking, contextual data and Body Pose. Full-file downloads require match-specific authorization and explicit confirmation. No tactical metrics or competition eligibility assumptions.
 
 ## Run locally (Windows 11)
 
@@ -98,7 +98,7 @@ The rule `not_started_with_data` flags any match marked `not_started` that has p
 - Data/cache default: `~/.cache/defensive-intelligence`, outside the repo. Set `DI_DATA_DIR` to an external path to override; a location inside the project is rejected.
 - A new user can clone and run without preloading multi-GB assets. Initial catalog connection required; cached catalog works offline afterwards.
 - Large files are never committed to the analysis repository; `.gitignore` protects them.
-- The generic explorer keeps a 20 MiB small-asset ceiling and discovers the Body Pose sample from the manifest. Full XY uses the separate confirmed Tracking Quality workflow below. Full Body Pose is blocked at the UI and API.
+- The generic explorer keeps a 20 MiB small-asset ceiling and discovers the Body Pose sample from the manifest. Its full-file guards remain unchanged. Full XY and full Body Pose use their separate confirmed quality workflows below.
 - ZIP/GZIP inspection is incremental and never extracts archives. Downloaded originals are never rewritten; failed transfers are rejected and recorded. Existing corrupt files remain available for review.
 - Git Blob SHA-1, content SHA-256 and Git LFS OID SHA-256 are separate fields. Unknown expected values remain unverified. Later catalog refreshes do not change the reference in an existing download receipt.
 - Cache subdirectories: `metadata/catalog.json` (snapshot), `data/` (original small assets), `provenance/` (event JSON), and optional external verification exports. F0 metadata remains readable with a warning that its source revision is unknown.
@@ -123,7 +123,7 @@ Tests use tiny synthetic fixtures and block application network calls; no remote
 - Network downloading is synchronous. Do not interrupt a transfer; `.part` files signal incomplete attempts.
 - Exact counts require a full parse. Structurally valid truncation cannot be proven without a trusted expected size/hash/count.
 - The preview intentionally flattens frame-level descriptors instead of displaying giant nested per-player JSON blobs; richer per-player views belong in F1.
-- Generic structural checks remain unchanged. The separate F1.2 Tracking Quality engine evaluates XY timing, coverage, coordinates, apparent movement and possession. Pose anatomy and tactical interpretation remain out of scope.
+- Generic structural checks remain unchanged. Separate engines evaluate XY, context and descriptive pose quality. Tactical interpretation remains out of scope.
 
 ## Documentation
 
@@ -152,7 +152,7 @@ Press **Prepare XY download**, review the pinned source, expected size and SHA-2
 check the explicit confirmation and press **Download confirmed XY**. The downloader
 checks disk space and atomic no-replace publication support before transferring.
 Originals are preserved on failure. A valid existing file is verified and reused.
-Body Pose full has no enabled download path. The Git LFS executable is not required.
+This XY workflow cannot download Body Pose. The Git LFS executable is not required.
 
 The metadata JSON must be local and match the tracking source revision. Download
 that small file through the original explorer if needed. For local analysis via CLI:
@@ -227,7 +227,64 @@ automatically defects. Coverage thresholds do not establish scientific sufficien
 - [Synchronization, denominators and performance limits](docs/contextual-synchronization.md)
 - [F1.3 execution results and limitations](results-F1.3.md)
 
-F1.3 is the completed scope. Stop here; F1.4 requires new authorization.
+## F1.4 Body Pose Quality
+
+Select **Body Pose Quality**, a match, and **sample** or **full**. Existing metadata,
+XY, Dynamic Events and phases are required from one verified GitHub revision.
+Press **Analyze Body Pose quality** to validate and stream the chosen file. The
+sample must pass its manifest frame/joint counts before the full download is
+enabled. A successful saved analysis can be reopened with **Load saved Body Pose
+report**, without scanning originals again. The interface clearly identifies the
+saved validation date; loading a report does not revalidate original files.
+
+For an explicitly authorized match only, set `DI_POSE_MATCH_IDS` before starting
+Streamlit. Analyze its sample successfully, prepare the full source, review size
+and immutable Hub revision, confirm, then download. The transfer checks manifest
+size/SHA-256, available space, expected ZIP member, decompression bounds and CRC.
+It publishes atomically without replacing originals. No second match is downloaded
+automatically. The contextual and generic explorers cannot trigger this transfer.
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m defensive_intelligence.pose_cli --match MATCH_ID --scope sample
+.\.venv\Scripts\python.exe -m defensive_intelligence.pose_cli --match MATCH_ID --scope full
+```
+
+For an authorized full download, add `--download-confirmed` to the second command.
+That flag applies only to its single match and first reruns the sample gate.
+On POSIX use `PYTHONPATH=src .venv/bin/python -m defensive_intelligence.pose_cli ...`.
+The final F1.4 reference execution authorizes only match 1925299; other IDs require
+separate authorization. Eligibility remains **Unverified**.
+
+Options include `--bin-seconds 5`, `--error-thresholds-cm 10,20,40` and
+`--segment-change-review-m 0.2`. Thresholds generate review scenarios, not validated
+scientific cutoffs. Ctrl+C interrupts CLI work safely; Streamlit Stop is checked
+at progress updates. Interrupted work does not certify a new complete report.
+
+Body Pose is at 25 Hz, XY at 10 Hz. Exact grid matching uses `2P=5T`, then checks
+period, timestamp and player identity. The app never invents interpolated positions.
+It separates missing pose, missing joints, invalid coordinates and estimated error.
+The 29-node skeleton is an **aggregate quality schematic**, not an actual pose.
+Colors can show availability, approximate median/p90 error, or an exact threshold
+proportion. Period/window and schematic filters do not rerun full analysis.
+
+Results are stored under `<external cache>/derived/body-pose-quality/<identity>/<run>/`:
+two summary JSONs, thirteen CSVs, a reloadable aggregate JSON snapshot, output hash
+manifest and execution metrics. Original ZIPs remain compressed; no full JSON or
+per-joint observation table is written. No new library is required. Quantiles use
+bounded deterministic histograms, with method and bounds included in reports.
+
+The initial official archive contains a small AppleDouble companion alongside the
+expected JSONL; only that bounded companion is admitted and CRC-checked. The
+sample's declared phase index also differs from the interval association in the
+pinned phases CSV. Both findings are recorded without changing originals.
+
+- [Body Pose contracts and official sources](docs/body-pose-data-contracts.md)
+- [Quality, synchronization, denominators and resource limits](docs/body-pose-quality.md)
+- [Open scientific issues](docs/scientific-issues.md)
+- [F1.4 results, measured resources and limitations](results-F1.4.md)
+
+F1.4 is the current authorized scope. Stop after F1.4; F2 requires new authorization.
 
 ## Upstream sources
 

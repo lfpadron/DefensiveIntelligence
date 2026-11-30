@@ -6,23 +6,31 @@ F1.1 is preserved in `055528b` (parent F0 `9a1eeac`). F1.2 was accepted by the u
 after Windows manual review and consolidated independently as local commit
 `b7db3d92826e69d4623450d444e8d1f7a4e71176` after all 144 baseline tests passed.
 
-The user's F1.3 attachment authorizes contextual data quality and synchronization
-for match 1925299 (Brisbane Roar / Perth Glory, 2024-12-21), source revision
-`4340d274572876239c154c90bc507a9b3250a656`. Only its Dynamic Events CSV and necessary
-official documentation may be downloaded in F1.3. Reuse metadata, phases and full
-XY already authorized in F1.2. Inspect the existing Body Pose sample for preservation
-only. IDs are execution parameters, never business-rule constants. Eligibility stays
-Unverified. Full Body Pose and other match downloads remain unauthorized.
+F1.3 is accepted by the user, including Windows graph prevalidation, and preserved
+in existing commit `445b8c3613821046bd534848a70d2a922cbbad5d`. Its 187 tests and
+environment checks passed before F1.4. Reuse this equivalent baseline; do not
+duplicate it or rewrite history.
 
-F1.3 adds independent engines, explicit UI analysis, conditional field quality,
-period-safe joins, spatial differences under documented conventions, timeline,
-offline tests and external reports. Read existing EPV/pressure fields only; no
-recalculation, tactical metrics, pressure models, smoothing, correction, animation,
-external databases or predictive models. Do not modify originals or remotes,
-execute `subir_repo.bat`, or publish. Stop after F1.3; await F1.4 authorization.
+The user's F1.4 attachment authorizes Body Pose quality only, using SkillCorner
+Open Data for match 1925299 (Brisbane Roar / Perth Glory, 2024-12-21). GitHub source:
+`4340d274572876239c154c90bc507a9b3250a656`. Reuse metadata, XY, Dynamic Events, phases
+and sample. Full Body Pose for this match is explicitly authorized **after** sample
+integrity and processing pass, including 309 frames / 143637 joint observations.
+Resolve immutable Hugging Face provenance and validate the ZIP before publication.
+No second Body Pose match or new XY match is authorized. IDs are execution
+parameters, never business-rule constants. Eligibility stays Unverified.
 
-See `docs/contextual-data-contracts.md`, `docs/contextual-synchronization.md`,
-`docs/decisions.md`, and `results-F1.3.md`. F1.1/F1.2 engines remain unchanged.
+Implement incremental pose quality, descriptive anatomy, exact 10/25 Hz joins,
+contextual coverage, explicit UI controls and aggregate schematic, offline tests
+and external reports. Preserve originals. Do not use unresolved OBE coordinates,
+recalculate EPV, correct joints, estimate tactical orientation/scanning/gaze,
+infer perception/intention/decisions, smooth, animate or develop predictive models.
+Do not alter remotes, execute `subir_repo.bat`, or publish. Stop after F1.4;
+await explicit authorization for F2.
+
+See `docs/body-pose-data-contracts.md`, `docs/body-pose-quality.md`,
+`docs/scientific-issues.md`, `docs/decisions.md`, and `results-F1.4.md`.
+Historical F1.1/F1.2/F1.3 results and engines remain unchanged.
 
 ## Historical F0 setup instructions
 

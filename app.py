@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import sys
 import os
+from importlib import import_module, reload
+from inspect import signature
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -20,6 +22,21 @@ from defensive_intelligence.audit import audit_catalog, load_eligibility
 from defensive_intelligence.download import BLOCKED_KINDS
 from defensive_intelligence.provenance import inspect_asset, provenance_history
 from defensive_intelligence.quality import report_csv, report_json
+from defensive_intelligence.match_ui import render_match_selector, render_selected_match
+
+
+def render_match_section(module_name, function_name, manifest, tree, root):
+    """Refresh a pre-UX-001 UI import without clearing the active session."""
+    module = import_module(f"defensive_intelligence.{module_name}")
+    renderer = getattr(module, function_name)
+    try:
+        signature(renderer).bind(manifest, tree, root)
+    except TypeError:
+        # A running server can retain the former five-argument UI functions.
+        # Keep this bridge in the entry point so it cannot itself be a stale import.
+        renderer = getattr(reload(module), function_name)
+    renderer(manifest, tree, root)
+
 
 st.set_page_config(page_title="Defensive Intelligence | SkillCorner Explorer", layout="wide", page_icon="⚽")
 st.title("⚽ Defensive Intelligence")
@@ -42,7 +59,9 @@ with st.spinner("Reading catalog metadata..."):
 for warning in warnings:
     st.warning(warning)
 if not matches:
+    render_selected_match(None, manifest, cache)
     st.error("No match catalog available. Check your connection and select 'Refresh online catalog'.")
+    st.info("Please select a match.")
     st.stop()
 rows = match_table(matches, manifest, tree, cache)
 eligibility_path = Path(os.environ.get("DI_ELIGIBILITY_FILE", str(ROOT / "config" / "eligibility.json"))).expanduser()
@@ -76,9 +95,12 @@ with st.expander("Catalog audit and eligibility"):
         st.json(tree["_source"], expanded=False)
 
 st.subheader("2 · Inspect a match")
-labels = {str(m["id"]): f"{str(m.get('date_time', ''))[:10]} · {m.get('home_team', {}).get('short_name', '?')} vs {m.get('away_team', {}).get('short_name', '?')} [{m['id']}]" for m in matches}
-selected = st.selectbox("Select match", options=list(labels), format_func=lambda x: labels[x])
-match = next(m for m in matches if str(m["id"]) == selected)
+selected = render_match_selector(matches)
+match = next((m for m in matches if str(m["id"]) == selected), None)
+render_selected_match(match, manifest, cache)
+if selected is None:
+    st.info("Please select a match.")
+    st.stop()
 st.json(match, expanded=False)
 
 asset_rows = []
@@ -185,9 +207,8 @@ if path:
                 st.caption("No recorded receipt. Existing F0 files retain an unknown download time; inspection records a validation reference without inventing their history.")
     except (OSError, ValueError, KeyError) as exc:
         st.warning(f"Provenance could not be read: {exc}")
-from defensive_intelligence.tracking_ui import render_tracking
-render_tracking(labels, selected, manifest, tree, cache)
-from defensive_intelligence.contextual_ui import render_contextual
-render_contextual(labels, selected, manifest, tree, cache)
+render_match_section("tracking_ui", "render_tracking", manifest, tree, cache)
+render_match_section("contextual_ui", "render_contextual", manifest, tree, cache)
+render_match_section("pose_ui", "render_pose", manifest, tree, cache)
 st.divider()
 st.caption("Source: SkillCorner Open Data · Original data remains owned and credited to SkillCorner. No statistical conclusions are computed in this exploratory version.")

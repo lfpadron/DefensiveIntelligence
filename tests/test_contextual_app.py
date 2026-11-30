@@ -27,6 +27,7 @@ def test_contextual_analysis_filters_exports_and_other_cwd(contextual_inputs, mo
     with patch('defensive_intelligence.contextual_ui.run_contextual', wraps=run_contextual) as scans, \
          patch('streamlit.download_button', wraps=st.download_button) as exports:
         at = AppTest.from_file(str(APP), default_timeout=25).run()
+        at.selectbox(key='selected_match_id').set_value('11').run()
         assert not at.exception and not at.error and scans.call_count == 0
         button(at, 'Analyze contextual quality').click().run()
         assert not at.exception and not at.error
@@ -58,11 +59,12 @@ def test_contextual_download_requires_explicit_match_and_confirmation(catalog_fi
         return path
     with patch('defensive_intelligence.contextual_ui.download_asset', side_effect=download) as transfer:
         at = AppTest.from_file(str(APP), default_timeout=20).run()
+        at.selectbox(key='selected_match_id').set_value('11').run()
         assert button(at, 'Download contextual events CSV').disabled
         next(x for x in at.checkbox if x.label.startswith('Confirm downloading the Dynamic')).check().run()
         button(at, 'Download contextual events CSV').click().run()
         assert transfer.call_count == 1 and not at.exception and not at.error
-        select(at, 'Contextual match').set_value('22').run()
+        at.selectbox(key='selected_match_id').set_value('22').run()
         assert button(at, 'Download contextual events CSV').disabled
         assert button(at, 'Analyze contextual quality').disabled
 
@@ -70,6 +72,7 @@ def test_contextual_download_requires_explicit_match_and_confirmation(catalog_fi
 def test_contextual_default_is_no_download(catalog_fixture, monkeypatch):
     monkeypatch.delenv('DI_CONTEXT_MATCH_IDS', raising=False)
     at = AppTest.from_file(str(APP), default_timeout=20).run()
+    at.selectbox(key='selected_match_id').set_value('11').run()
     assert button(at, 'Download contextual events CSV').disabled
     assert button(at, 'Analyze contextual quality').disabled
     assert not at.exception and not at.error

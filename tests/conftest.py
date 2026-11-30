@@ -16,6 +16,7 @@ def offline_and_external_cache(monkeypatch, tmp_path):
     monkeypatch.setattr("defensive_intelligence.catalog.urlopen", forbidden)
     monkeypatch.setattr("defensive_intelligence.download.urlopen", forbidden)
     monkeypatch.setattr("defensive_intelligence.tracking_download.urlopen", forbidden)
+    monkeypatch.setattr("defensive_intelligence.pose_download.urlopen", forbidden)
     monkeypatch.setenv("DI_DATA_DIR", str(tmp_path / "external cache"))
 
 
