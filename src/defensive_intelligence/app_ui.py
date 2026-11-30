@@ -1,0 +1,90 @@
+"""Navigation shell: only the selected module executes."""
+import importlib
+from inspect import signature
+import streamlit as st
+
+from .catalog import cache_root
+from . import catalog
+from .match_ui import render_match_selector, render_selected_match
+from .ui_state import remember_results
+
+MAIN_VIEWS = ['Data Quality Inspector','Match Replay, Body Pose & Tactical Explorer',
+              'Defensive Intelligence','Scientific Evaluation']
+QUALITY_VIEWS = ['Match Catalog','Data Explorer','Data Integrity','Tracking Quality','Contextual Quality','Body Pose Quality']
+EXPLORER_VIEWS = ['Match Replay — F2.1','Body Pose Explorer — F2.2','Tactical Episode Explorer — F2.3']
+
+
+def render_match_section(module_name, function_name, manifest, tree, root):
+    module = importlib.import_module(f'defensive_intelligence.{module_name}')
+    renderer = getattr(module,function_name)
+    try:
+        signature(renderer).bind(manifest,tree,root)
+    except TypeError:
+        renderer = getattr(importlib.reload(module),function_name)
+    renderer(manifest,tree,root)
+
+
+def navigation(label, options, key):
+    # A durable value survives removal of a secondary navigation widget.
+    memory = '_nav_'+key
+    if st.session_state.get(key) is None:
+        st.session_state[key] = st.session_state.get(memory,options[0])
+    value = st.segmented_control(label,options,key=key,selection_mode='single',width='stretch')
+    value = value or options[0]
+    st.session_state[memory] = value
+    return value
+
+
+def main(project_root):
+    st.set_page_config(page_title='Defensive Intelligence',layout='wide',page_icon='⚽')
+    st.header('⚽ Defensive Intelligence')
+    st.caption('SkillCorner Open Data · quality and match replay · Eligibility: Unverified')
+    root = cache_root()
+    with st.sidebar:
+        st.header('Data settings'); st.code(str(root),language=None)
+        st.caption('Override this path with the DI_DATA_DIR environment variable.')
+        refresh = st.button('Refresh online catalog',help='Explicitly refresh the small source catalog')
+        st.caption('Data stays local. No automatic tracking or Body Pose downloads.')
+        st.markdown('[Official dataset](https://github.com/SkillCorner/opendata)')
+    matches,manifest,tree,warnings = catalog.load_catalog(root,refresh=refresh)
+    for warning in warnings: st.warning(warning)
+    if not matches:
+        render_selected_match(None,manifest,root)
+        st.error("No match catalog available. Check your connection and select 'Refresh online catalog'.")
+        st.info('Please select a match.'); return
+    mid = render_match_selector(matches)
+    match = next((m for m in matches if str(m['id'])==mid),None)
+    render_selected_match(match,manifest,root)
+    remember_results(mid)
+    main_view = navigation('Workspace',MAIN_VIEWS,'main_view')
+    if main_view==MAIN_VIEWS[0]:
+        view = navigation('Quality view',QUALITY_VIEWS,'quality_view')
+    elif main_view==MAIN_VIEWS[1]:
+        view = navigation('Explorer view',EXPLORER_VIEWS,'explorer_view')
+    else:
+        view = main_view
+    st.session_state['_active_view'] = view
+    # Leaving replay or changing match pauses playback but preserves compatible state.
+    for saved_mid,model in st.session_state.get('_replays',{}).items():
+        if saved_mid!=mid or view!=EXPLORER_VIEWS[0]: model['playback'].playing=False
+    if view=='Match Catalog':
+        from .quality_ui import render_catalog
+        render_catalog(matches,manifest,tree,root,project_root)
+        if mid is None: st.info('Please select a match.')
+    elif mid is None:
+        st.info('Please select a match.')
+    elif view in ('Data Explorer','Data Integrity'):
+        from .quality_ui import render_asset
+        render_asset(mid,manifest,tree,root,view)
+    elif view in ('Tracking Quality','Contextual Quality','Body Pose Quality'):
+        module,function = {'Tracking Quality':('tracking_ui','render_tracking'),
+            'Contextual Quality':('contextual_ui','render_contextual'),
+            'Body Pose Quality':('pose_ui','render_pose')}[view]
+        render_match_section(module,function,manifest,tree,root)
+    elif view==EXPLORER_VIEWS[0]:
+        from .replay_ui import render_replay
+        render_replay(mid,manifest,tree,root)
+    else:
+        st.subheader(view)
+        st.info('Future increment — not implemented in F2.1.')
+    remember_results(mid)

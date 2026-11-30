@@ -20,3 +20,18 @@ No se modifican resultados históricos ni elegibilidad.
 F1.4 añade evidencia de calidad de pose y sus asociaciones, sin resolver estas
 cuestiones ni introducir orientación corporal táctica, mirada, percepción,
 intención o toma de decisiones.
+
+## Evidencia F1.4 registrada al iniciar F2.1
+
+Se reutilizan los resultados aceptados de [F1.4](../results-F1.4.md), sin volver
+a procesar el completo ni la muestra Body Pose. SCI-001 a SCI-008 se conservan.
+
+| ID | Evidencia | Impacto potencial | Tratamiento provisional | Criterio futuro de resolución |
+|---|---|---|---|---|
+| SCI-009 | Diferencias XY–pose en instantes/jugadores comparables: detectados P1 media 0,2876 m y máximo 31,5407 m; P2 media 0,3280 m y máximo 21,5104 m; flags distintos P1 máximo 55,7184 m | Los productos no son espacialmente intercambiables ni una referencia independiente del otro | F2.1 representa solo XY original; no fusiona, ajusta ni corrige posiciones usando pose | Contrato de centroides y transformaciones verificado, estudio de diferencias por condiciones y validación independiente |
+| SCI-010 | 9.890 flags diferentes entre 527.318 observaciones presentes en ambos productos en la sincronización F1.4 | Una observación puede estar detectada en un producto y extrapolada en otro | Conservar y etiquetar flags por fuente; replay usa únicamente el flag XY, sin transferir el de pose | Definición del proveedor y análisis reproducible de discrepancias por producto y sincronización |
+| SCI-011 | Dos observaciones Body Pose extrapoladas contienen joints; frames 130295/jugador 795533 y 131495/jugador 560989 en resultados aceptados | No es válido asumir equivalencia absoluta entre is_detected y disponibilidad de articulaciones | Mantener ambas propiedades; no descartar ni reclasificar automáticamente estas observaciones | Aclaración del contrato y validación de los dos registros y de la regla general |
+| SCI-012 | 23.018 candidatos de cambios de longitud de segmento >0,2 m en el completo | Posibles discontinuidades anatómicas o de estimación; umbral aún no validado | Tratar como candidatos de revisión, no como defectos certificados ni señal táctica; F2.1 no los procesa | Protocolo anatómico y temporal validado, revisión de referencias independientes y sensibilidad al umbral |
+
+Las cuatro cuestiones nuevas permanecen **ABIERTAS**. No se deduce orientación,
+mirada, percepción, intención o causa a partir de estos hallazgos.

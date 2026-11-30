@@ -1,6 +1,36 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F1.4:** portable SkillCorner exploration and incremental quality analysis of XY tracking, contextual data and Body Pose. Full-file downloads require match-specific authorization and explicit confirmation. No tactical metrics or competition eligibility assumptions.
+**Phase F2.1:** portable SkillCorner quality inspection and indexed XY match replay. F1 analysis engines remain available in separate views. Replay uses already-local inputs and never downloads data. Eligibility remains Unverified; no tactical metrics or Body Pose replay are implemented.
+
+## Match replay and navigation
+
+Select a match once, then use the horizontal workspace navigation. **Data Quality
+Inspector** contains Match Catalog, Data Explorer, Data Integrity, Tracking
+Quality, Contextual Quality and Body Pose Quality. **Match Replay, Body Pose &
+Tactical Explorer → Match Replay — F2.1** opens the new replay. Other explorer
+increments, Defensive Intelligence and Scientific Evaluation are future views.
+Only the active view executes. Compatible filters, prepared reports, selected
+frame and visual settings survive tab changes within the session.
+
+Press **Open local replay** after metadata, XY tracking, dynamic events and phases
+are available locally with verified provenance. This verifies the four source
+hashes and prepares or reuses a small external SQLite offset index. Select a
+period and time window, phase or frame interval; use First/Last, ±1, configurable
+steps, original-record navigation, original-frame jump or Play/Pause. Frames
+are original observations, including empty frames. Show names/numbers, selection,
+possession and optional trails; rotate only the view explicitly.
+
+Tracking is nominally 10 Hz. The current UI schedules playback around 5 updates/s
+and reports measured updates and skipped records. It does not interpolate or
+promise 10 FPS. Export an SVG, frame CSV, selected sequence JSON and provenance
+metadata with **Prepare replay exports**. All derived files remain external.
+The default sequence limit is 6,001 records; narrow long intervals when requested.
+
+See [index format](docs/replay-index.md), [replay engine](docs/match-replay.md),
+[graphics](docs/replay-graphics.md), [F2.1 results](results-F2.1.md),
+[scientific issues](docs/scientific-issues.md) and [technical debt](docs/technical-debt.md).
+Existing sessions running an older source version may require a server restart
+after updating code. No new dependency was introduced in F2.1.
 
 ## Run locally (Windows 11)
 

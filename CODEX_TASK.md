@@ -2,6 +2,28 @@
 
 ## Current authorized scope
 
+F1 is accepted. The user's F2.1 attachment authorizes **Match Replay Engine** and
+modular application navigation only. Reuse the existing F1.4 + UX-001 baseline
+`6605e8214f76280cb86726085b9fc7f36e7cdd91` (257 offline tests passed before edits,
+including all 242 F1.4 tests). Do not duplicate it or rewrite history.
+
+Use existing SkillCorner metadata, XY tracking, events, phases and F1.2/F1.3
+reports for match 1925299 at revision `4340d274572876239c154c90bc507a9b3250a656`.
+No new data downloads and no reprocessing of Body Pose sample/full in this phase.
+Implement an external persistent binary-offset index, independent replay states,
+2D pitch/players/ball/trails, period-safe context, nonblocking playback, exports,
+measurements and tests. Preserve original coordinates, hashes and Unverified
+eligibility. Main navigation must render only the active module and preserve
+compatible match/filter/result state. Keep existing quality engines unchanged.
+
+Preserve SCI-001..008; add SCI-009..012 and TECH-001..002 without claiming to
+resolve them. No OBE spatial interpretation, EPV/pressure recalculation, body-pose
+replay, tactical metrics, video/GIF, F2.2/F2.3/F3/F4 or repository publication.
+Do not execute `subir_repo.bat` or modify remotes. Stop after F2.1 and report
+tested versus untested behavior, performance and deviations.
+
+## Historical accepted F1 scope
+
 F1.1 is preserved in `055528b` (parent F0 `9a1eeac`). F1.2 was accepted by the user
 after Windows manual review and consolidated independently as local commit
 `b7db3d92826e69d4623450d444e8d1f7a4e71176` after all 144 baseline tests passed.

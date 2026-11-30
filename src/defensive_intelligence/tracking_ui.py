@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 import pandas as pd
-import streamlit as st
+from .ui_state import persistent_streamlit as st
 from .catalog import local_path
 from .match_ui import selected_match_id
 from .tracking_inputs import load_tracking_inputs

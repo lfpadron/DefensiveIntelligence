@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 
 from defensive_intelligence.catalog import local_path, write_json_atomic
 from defensive_intelligence.match_ui import SELECTED_MATCH_KEY
-from test_app import APP, button, metric
+from test_app import APP, button, metric, view
 from test_contextual import contextual_inputs, contextual_metadata
 from test_pose_quality import pose_inputs
 
@@ -176,12 +176,18 @@ def test_shared_context_all_sections_and_persistence(catalog_fixture, explicit_w
             for spy in paths:
                 spy.reset_mock()
             choose(at, mid)
+            for name in ('Tracking Quality','Contextual Quality','Body Pose Quality'):
+                view(at,name)
             assert all(spy.called and {c.args[0] for c in spy.call_args_list} == {mid} for spy in paths)
+            view(at,'Data Explorer')
             assets = next(d.value for d in at.dataframe if 'Path / file' in d.value)
             assert f'data/matches/{mid}/{mid}_match.json' in set(assets['Path / file'])
             assert f'Match ID: {mid}' in sidebar_text(at)
-            assert {'4 · Tracking Quality', '5 · Contextual Data Quality', '6 · Body Pose Quality'} <= {x.value for x in at.subheader}
-        for label in ('Tracking timeline interval (seconds)', 'Contextual bin size (seconds)', 'Body Pose bin size (seconds)'):
+            for name,title in [('Tracking Quality','4 · Tracking Quality'),('Contextual Quality','5 · Contextual Data Quality'),('Body Pose Quality','6 · Body Pose Quality')]:
+                view(at,name)
+                assert title in {x.value for x in at.subheader}
+        for name,label in [('Tracking Quality','Tracking timeline interval (seconds)'), ('Contextual Quality','Contextual bin size (seconds)'), ('Body Pose Quality','Body Pose bin size (seconds)')]:
+            view(at,name)
             next(x for x in at.selectbox if x.label == label).set_value(10).run()
             assert at.session_state[SELECTED_MATCH_KEY] == '22'
         at.run()
@@ -253,7 +259,8 @@ def test_download_confirmations_do_not_cross_matches(catalog_fixture, monkeypatc
                          'Confirm downloading the Dynamic Events CSV for this match',
                          'I confirm this full Body Pose ZIP download')
         downloads = ('Download confirmed XY', 'Download contextual events CSV', 'Download confirmed Body Pose')
-        for label in confirmations:
+        for name,label in zip(('Tracking Quality','Contextual Quality','Body Pose Quality'),confirmations):
+            view(at,name)
             next(x for x in at.checkbox if x.label == label).check().run()
         assert all(not button(at, label).disabled for label in downloads)
         choose(at, '22')
@@ -261,7 +268,9 @@ def test_download_confirmations_do_not_cross_matches(catalog_fixture, monkeypatc
         assert not {'Download confirmed XY', 'Download confirmed Body Pose'} & {x.label for x in at.button}
         for label in ('Prepare XY download', 'Prepare Body Pose download'):
             button(at, label).click().run()
-        assert all(not next(x for x in at.checkbox if x.label == label).value for label in confirmations)
+        for name,label in zip(('Tracking Quality','Contextual Quality','Body Pose Quality'),confirmations):
+            view(at,name)
+            assert not next(x for x in at.checkbox if x.label == label).value
         assert all(button(at, label).disabled for label in downloads)
         assert not at.exception and not at.error
         for transfer in transfers:
@@ -285,16 +294,19 @@ def test_open_session_refreshes_legacy_ui_imports_without_losing_results(catalog
         monkeypatch.setattr(module, 'render_' + module_name.removesuffix('_ui'), legacy_renderer)
 
     with patch('importlib.reload', wraps=reload) as refresh:
-        at.run()
+        for name in ('Tracking Quality','Contextual Quality','Body Pose Quality'):
+            view(at,name)
         assert not at.exception and not at.error
         assert [c.args[0].__name__ for c in refresh.call_args_list] == [
             'defensive_intelligence.' + name for name in modules]
         assert at.session_state[SELECTED_MATCH_KEY] == '11'
         assert at.session_state['profile'] == saved
         assert metric(at, 'Records') == original_count
-        assert {'4 · Tracking Quality', '5 · Contextual Data Quality', '6 · Body Pose Quality'} <= {
-            x.value for x in at.subheader}
+        for name,title in [('Tracking Quality','4 · Tracking Quality'),('Contextual Quality','5 · Contextual Data Quality'),('Body Pose Quality','6 · Body Pose Quality')]:
+            view(at,name)
+            assert title in {x.value for x in at.subheader}
         assert len([x for x in at.selectbox if '[11]' in ' '.join(x.options)]) == 1
+        view(at,'Tracking Quality')
         next(x for x in at.selectbox if x.label == 'Tracking timeline interval (seconds)').set_value(10).run()
         choose(at, '22')
         choose(at, '11')

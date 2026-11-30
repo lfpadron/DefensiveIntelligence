@@ -189,3 +189,39 @@ analysis attempts; a detached process retry reuses the verified ZIP. Their unkno
 termination cause is not claimed as a data defect. Offline tests block network;
 real-data checks are separate. Eligibility remains Unverified, no F2 is started,
 and no scientific sufficiency, causal effect or tactical metric is asserted.
+
+38. **Reuse the accepted baseline.** Commit `6605e82` already contains F1.4 and
+UX-001, with 257 offline tests (the 242 F1.4 tests plus 15 shared-selection cases).
+F2.1 does not duplicate that commit or rewrite history. SCI-009..012 and
+TECH-001..002 record accepted evidence without reprocessing pose.
+
+39. **Index original binary offsets.** Standard-library SQLite stores bounded
+descriptors, match/period/frame and clocks. Hash/version/configuration identity,
+completion receipt and atomic replacement allow persistent reuse and recovery.
+Source JSONL stays read-only. Decoded payloads use a 512-record LRU; sequences
+are bounded to 6,001 records. No new dependency or Body Pose random-access layer.
+
+40. **Render original states in SVG.** Metadata supplies pitch dimensions; y is
+negated only on screen, optional rotation is explicit. Missing observations are
+not carried forward, out-of-pitch points expand the view, detection has shapes
+as well as colours, and trails break on discontinuities. Streamlit's native
+image element displays SVG; the initial HTML approach was invisible in browser.
+
+41. **Make replay scheduling explicit.** Nonblocking fragments target five
+updates per second and select existing records using elapsed time and nominal
+10 Hz. Record skips and measured server rate are visible. Browser DOM observations
+are measured separately; neither CPU SVG timing nor source frequency proves
+10 FPS. Context preserves period identity, ambiguities and endpoint conflicts;
+interior event candidates are not certified active intervals.
+
+42. **Execute one view and retain compatible state.** Conditional segmented
+navigation replaces the stacked page. Native tabs' default eager execution is
+unsuitable; page navigation would introduce a different routing model. Existing
+quality engines are unchanged. Persistent widget values are separate from
+widget lifetime; reports and replay objects are match-scoped. Tests formerly
+asserting simultaneous views now visit each view and retain the same assertions.
+
+43. **Keep evidence and exports external.** SVG, frame CSV, original sequence JSON,
+source/configuration metadata, index and measurements stay in the configured
+cache. No new data downloads, Body Pose processing, tactical metrics, publication
+or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecuted.

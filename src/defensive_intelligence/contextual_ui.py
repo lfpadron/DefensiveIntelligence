@@ -3,7 +3,7 @@ import json
 import os
 import altair as alt
 import pandas as pd
-import streamlit as st
+from .ui_state import persistent_streamlit as st
 from .catalog import local_path
 from .match_ui import selected_match_id
 from .download import download_asset

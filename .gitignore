@@ -23,6 +23,8 @@ data/
 *.zip
 *.gz
 *.parquet
+*.sqlite
+*.sqlite-journal
 *.egg-info/
 build/
 dist/

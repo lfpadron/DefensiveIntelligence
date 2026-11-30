@@ -11,11 +11,31 @@ APP = Path(__file__).resolve().parents[1] / "app.py"
 
 
 def button(at, label):
+    if not any(item.label == label for item in at.button):
+        target = ('Body Pose Quality' if 'Body Pose' in label else 'Contextual Quality' if 'contextual' in label else
+                  'Tracking Quality' if 'XY' in label else 'Data Integrity' if 'quality inspection' in label else 'Data Explorer')
+        view(at,target)
     return next(item for item in at.button if item.label == label)
 
 
 def metric(at, label):
+    if not any(item.label == label for item in at.metric):
+        target = ('Body Pose Quality' if label.startswith('Body Pose') else 'Contextual Quality' if label.startswith(('Contextual','Dynamic','Phase')) else
+                  'Tracking Quality' if label.startswith('Tracking') else 'Data Explorer' if label=='Records' else 'Data Integrity')
+        view(at,target)
     return next(item for item in at.metric if item.label == label).value
+
+
+def view(at, name):
+    from defensive_intelligence.app_ui import MAIN_VIEWS, QUALITY_VIEWS
+    main = MAIN_VIEWS[0] if name in QUALITY_VIEWS else MAIN_VIEWS[1]
+    if at.segmented_control(key='main_view').value != main:
+        at.segmented_control(key='main_view').set_value(main).run()
+    key = 'quality_view' if name in QUALITY_VIEWS else 'explorer_view'
+    if at.segmented_control(key=key).value != name:
+        at.segmented_control(key=key).set_value(name).run()
+    assert not at.exception
+    return at
 
 
 def test_ui_preview_full_quality_exports_and_cwd(catalog_fixture, tmp_path, monkeypatch):
@@ -28,10 +48,11 @@ def test_ui_preview_full_quality_exports_and_cwd(catalog_fixture, tmp_path, monk
         at.selectbox(key="selected_match_id").set_value("11").run()
         assert not at.exception and not at.error
         assert not at.warning
-        assert any("Data Quality Inspector" in item.value for item in at.subheader)
+        assert at.segmented_control(key='main_view').value == 'Data Quality Inspector'
         catalog = next(d.value for d in at.dataframe if "Eligibility" in d.value and "Fecha" in d.value)
         assert set(catalog["Eligibility"]) == {"Unverified"}
         assert catalog.loc[catalog["ID"] == "22", "Metadata anomaly"].item() == "not_started_with_data"
+        view(at,'Data Explorer')
         at.selectbox[1].set_value("phases").run()
         button(at, "Inspect selected file").click().run()
         assert metric(at, "Records") == "Not counted (preview)"
@@ -52,6 +73,7 @@ def test_ui_missing_file_and_full_download_guard(catalog_fixture):
     at = AppTest.from_file(str(APP), default_timeout=15).run()
     at.selectbox(key="selected_match_id").set_value("11").run()
     for kind, label in [("tracking", "XY tracking"), ("pose", "Body Pose (full)")]:
+        view(at,'Data Explorer')
         at.selectbox[1].set_value(kind).run()
         assert button(at, "Download " + label).disabled
         button(at, "Run quality inspection").click().run()
