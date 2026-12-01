@@ -42,3 +42,13 @@ an already-open Pose explorer; it does not read/open/build Pose during analysis.
 Exact cross-product synchronization remains the responsibility of the existing
 F2 mechanisms. Actual Pose handoff was not exercised in F3.2 validation because
 the authorization forbids Pose reads.
+
+## Additive F3.3 product
+
+Recovery uses the same 1.0.0 common envelope through `recovery_navigation`.
+Historical contract code is unchanged because F3.2 provenance hashes include it.
+Recovery evidence adds originating candidate/analysis identities, frozen onset
+references, requested/effective windows, separate temporal anchors and peaks,
+combined and independent indicator states, censoring, metrics, observation quality
+and original context. `authorized_selection` remains separate from the narrower
+observed navigation interval. See [integration](defensive-recovery-integration.md).

@@ -49,6 +49,14 @@ def clear(mid):
 
 def explorer_toolbar(mid):
     """Available even before an engine opens, so a missing product never traps navigation."""
+    recovery = st.session_state.get('_recovery_origins', {}).get(mid)
+    if recovery:
+        from .episode_selection import parse_selection
+        shared_recovery = st.session_state.get('_episode_selections', {}).get(mid)
+        if shared_recovery and parse_selection(shared_recovery).token == recovery.get('navigation_token'):
+            from .recovery_ui import request_recovery
+            st.caption('Defensive Recovery Candidate · '+recovery['episode']['id']+' · geometric criterion only')
+            st.button('Back to Defensive Recovery', on_click=request_recovery, args=(mid,), key='back_recovery')
     state = st.session_state.get('_tactical', {}).get(mid)
     origin = st.session_state.get('_defensive_origins', {}).get(mid)
     if origin:

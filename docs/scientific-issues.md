@@ -76,3 +76,11 @@ its start is explicitly uncertain. An evaluated threshold end is not confirmed
 defensive recovery. Delivered EPV/pressure values remain association context and
 were excluded from candidate definition, preserving the possibility of a later
 noncircular association study without performing it now.
+# F3.3 update — 2026-12-01
+
+SCI-001–016 remain **OPEN**. No historical counts or eligibility are changed.
+
+| ID | Evidence | Potential impact | Provisional treatment | Future resolution criterion |
+|---|---|---|---|---|
+| SCI-017 — OPEN | The same two historical candidates produce different geometric return/confirmation states under symmetric tolerance, ANY/ALL and persistence; an undershoot can exceed 100% scalar recovery while failing a symmetric band | Geometric return to one frozen reference does not establish restored tactical organization or reduced danger; observation/composition can also condition geometry | Keep independent indicators/peaks, exact parameters, signed timings, quality warnings and unclipped ratios; never optimize against EPV or label tactical success | Independently specified football interpretation and external validation under a future scientific authorization |
+| SCI-018 — OPEN | Candidate B has only 4.8 s after its representative peak inside the authorized interval; all 16 ALL scenarios are selection-censored without combined return | Finite follow-up cannot establish that recovery never occurred; first observed return after a gap does not identify crossing time | Export requested/effective horizons, positive evidence separately from censoring, and crossing/start uncertainty; no automatic extension or survival-model inference | Explicitly authorized follow-up and an independently justified observation/censoring model |

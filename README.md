@@ -1,6 +1,45 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F3.2:** portable SkillCorner quality inspection, indexed replay, tactical episode selection, descriptive defensive geometry and configurable geometric breakdown candidates. F1/F2 engines remain available in separate views. Eligibility stays Unverified; candidates are not confirmed tactical errors.
+**Phase F3.3:** portable SkillCorner inspection, indexed replay, tactical episodes,
+defensive geometry, breakdown candidates and frozen-reference geometric recovery.
+Eligibility remains Unverified; geometric return is not tactical success.
+
+## Defensive Recovery
+
+From an executed **Defensive Breakdown** candidate, choose **Open Defensive
+Recovery**. Or open **3 · Defensive Intelligence → Defensive Recovery — F3.3**,
+open local XY inputs, list compatible breakdown analyses and explicitly load one.
+No breakdown or recovery analysis starts merely by opening the view. Select one
+or more candidates, original triggering indicators (empty indicator selection)
+or an explicit subset of the originating indicators, horizon, tolerance,
+symmetric/upper band, ANY/ALL and persistence. Press **Analyze defensive recovery**.
+The original team, population and onset-frozen reference remain fixed.
+
+The summary separates first observed return, persistence confirmation, stability,
+quality qualifications and censoring. Timeline points and real-frame anchor
+buttons synchronize the spatial comparison. Per-indicator peaks, signed timing,
+unclipped recovery proportions, common-player diagnostics and four-population
+sensitivity remain available under **Metrics and quality**. Frozen reference and
+original phase/event/EPV/pressure context have separate panels. Missing values
+are unavailable, never zero; EPV and pressure do not define the criterion.
+
+Search stays within the authorized shared interval. If a requested horizon
+extends beyond it, the view shows the exact extra interval and **Confirm extended
+shared selection**. Only after this explicit confirmation and another analysis
+submission are missing XY metrics prepared. No such extension was performed in
+the real F3.3 validation. Period/source limits and gaps remain censored.
+
+Open Shape, Breakdown, Match Replay or the tactical catalog while retaining
+compatible state. Replay/Shape show **Back to Defensive Recovery** for the shared
+recovery interval. Pose routing requires an already-open explorer and was tested
+with fixtures only; no Pose files are opened by Recovery.
+
+**Exports** produces six CSVs, summary/configuration JSON and a hash manifest in
+the external cache. A selected-candidate export adds the common episode envelope
+and real-frame SVGs. No new dependency or proprietary service is required.
+See [methodology](docs/defensive-recovery-methodology.md),
+[references, persistence and censoring](docs/defensive-recovery-engine.md),
+[integration](docs/defensive-recovery-integration.md) and [validation](results-F3.3.md).
 
 ## Defensive Breakdown
 
@@ -75,7 +114,7 @@ selected-frame SVG and a checksum manifest to the external cache. No download,
 Body Pose read, quality rerun or index rebuild is performed by F3.1. A compatible
 historical catalog snapshot can show previous Pose context, explicitly unreverified
 in this XY-only session. The ordinary F2.3 **Open local episode catalog** retains its
-separate all-product verification behavior. F3.3/F3.4 remain future views.
+separate all-product verification behavior. F3.4 remains a future view.
 
 See [methodology and formulas](docs/defensive-shape-methodology.md),
 [populations and denominators](docs/defensive-shape-populations.md),

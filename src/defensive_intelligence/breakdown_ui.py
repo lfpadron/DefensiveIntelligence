@@ -247,6 +247,11 @@ def render_result(mid, model, root):
                     try: navigate(mid, target, candidate); st.rerun()
                     except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
         st.caption('Body Pose navigation is available only for an already-open explorer. F3.2 never opens Pose files or prepares its cache.')
+        if st.button('Open Defensive Recovery', key='breakdown_open_recovery'):
+            try:
+                from .recovery_ui import open_from_breakdown
+                open_from_breakdown(mid, chosen); st.rerun()
+            except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
     elif result['candidates']: st.info('No candidates match these display filters.')
     st.button('Back to Tactical Episode Explorer', on_click=request_view, args=('Tactical Episode Explorer — F2.3',))
     panel = st.segmented_control('Breakdown panel', ['Timeline and space', 'Evidence and quality', 'Context', 'Exports'], default='Timeline and space', key='breakdown_panel_'+mid, persist_state='session')

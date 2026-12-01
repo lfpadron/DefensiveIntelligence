@@ -2,6 +2,25 @@
 
 ## Current authorized scope
 
+F3.3 — Defensive Recovery Engine is authorized by the 2026-12-01 attachment and
+the user's completion of sections 19–22. F3.2 is already consolidated in local
+commit `7dfe294dbd0aa8c7b16fe2b89923ccc7f9a42f2e`; reuse it, with no history rewrite.
+Its 464 offline tests passed before F3.3. Implement frozen-onset references,
+bounded geometric recovery, persistence/stability, explicit censoring, independent
+per-indicator metrics, observation/context diagnostics, exports and navigation.
+Methodology was established before the engine. Only compatible previously
+executed F3.2 candidates and local XY/context derivatives are eligible. No automatic
+extension beyond the shared authorization; explicit UI confirmation is required
+before preparing only missing indexed F3.1 metrics for an extra interval.
+Real validation uses match 1925299 and its two historical phase-4 candidates.
+No downloads, Body Pose reads, original changes, historical QC reruns, remote
+changes or publication. Eligibility remains Unverified. Keep SCI-001–016 and
+TECH-001–005 open. No Readiness, Alternative Reorganization, F3.5 or F4.
+See `results-F3.3.md` and the recovery methodology/engine/integration documents.
+Stop after F3.3 and await authorization; do not execute subir_repo.bat.
+
+## Previous authorized scope: F3.2 (historical)
+
 F3.2 — Defensive Breakdown Engine is authorized by the 2026-11-30 attachment.
 F3.1 was consolidated independently as local commit
 `86d7fbb1ca4397783db1186323fec40082d8211e`, after 412 offline tests, compileall,

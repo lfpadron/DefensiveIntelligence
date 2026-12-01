@@ -55,3 +55,22 @@ bounded episode selections, explicit loads/calculations, checksum/identity check
 reported measured process peak and result sizes. Future resolution: measured
 long-session workload, a user-defined storage/memory policy and safe derivative-only
 eviction; never delete originals or historical reports as cleanup targets.
+# F3.3 update — 2026-12-01
+
+TECH-001–005 remain **OPEN**. Recovery introduces no eviction/deletion policy.
+Serialized 128 MiB and 6,001-record limits do not cap Python process memory.
+Parameter scenarios and earlier implementation iterations remain in the external
+cache. The inventory distinguishes current compatible results from all retained
+artifacts. No originals or historical derivatives were removed.
+
+Warm Recovery analysis still verifies and loads its originating F3.2/F3.1 chain;
+this dominates the measured ~0.47–0.50 s warm access versus ~0.003 s detection.
+Preparation/reference diagnostics and cursor/layer changes reuse stored values.
+Incremental tail reuse is supported within a session; after restart, exact saved
+tail identities are reusable, but subset discovery across different historical
+extension identities is not implemented. This is an optimization limit, not
+permission to read outside the authorized horizon.
+
+Windows local execution and a different working directory were tested. A clean
+Linux/macOS clone/CI deployment and actual Body Pose navigation remain untested.
+No claim of real-time playback throughput is made. Prior issues remain unchanged.

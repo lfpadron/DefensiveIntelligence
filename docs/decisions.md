@@ -357,3 +357,24 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
   separately from the 48 evaluated scenarios with no candidates.
 - Retain scientific/technical limitations and report Windows-only checks. F3.3,
   Readiness, F3.5 and F4 remain unauthorized and unimplemented.
+# F3.3 decisions — 2026-12-01
+
+* Reuse existing F3.2 commit `7dfe294dbd0aa8c7b16fe2b89923ccc7f9a42f2e` after
+  464 baseline tests; no duplicate commit, history rewrite or remote operation.
+* Write recovery methodology before the engine. Freeze the actual per-indicator
+  reference at original candidate onset, including retrospective rolling values.
+* Add the Recovery product through the existing common-envelope constructor;
+  leave historical contract/engine code hashes unchanged so real F3.2 IDs remain
+  compatible. No candidate identities are application business constants.
+* Use geometric criteria with independent per-indicator evidence and ANY/ALL;
+  retain signed timing, unclipped percentages, missingness and composition warnings.
+* Preserve positive observations and independent censoring reasons together.
+  A censored negative observation never becomes 'defense never recovered'.
+* Require explicit extra-interval confirmation in UI. Calculate only missing
+  indexed tail metrics through existing F3.1 code, reuse prepared tails, and cap
+  processing at the effective horizon. Real validation uses no extension.
+* Retain the established Plotly/pitch renderer, native Streamlit forms and common
+  state. No dependencies, cloud requirement, CSS or new scientific model.
+* Validate real cases only on match 1925299. Block transfers, Pose/archive reads,
+  raw XY reads after input verification, index rebuilding and historical reruns.
+  Preserve all older derivative iterations; TECH-005 remains open.
