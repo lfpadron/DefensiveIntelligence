@@ -256,3 +256,28 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
   picker alone. No importance ranking or tactical detection is inferred. Keep
   zero-duration events as points with padded windows. See
   [UX correction validation](../results-F2.2-UX.md).
+
+# F2.3 decisions — 2026-11-30
+
+- Consolidate accepted F2.2 locally as `bc868d6` after 341 baseline tests. Do not
+  push, alter remotes or revise historical results.
+- Use one catalogue record per official phase source row. Keep paired roles
+  together and preserve unknown categories. Duplicate phase identities are
+  visible but cannot be sent through an ambiguous shared contract.
+- Adapt checksum-verified F1.3/F1.4 tables instead of rescanning originals or
+  rerunning quality engines. Keep the F1.2 legacy provenance limitation visible.
+  All historical input hashes must be locally verifiable for current reuse.
+- Distinguish source declarations, local files, prepared cache manifests and
+  evaluated coverage. Keep sample/full report scopes and team/all-player
+  denominators separate. Defender all-joint coverage remains unknown because
+  historical team aggregates cannot supply it.
+- Make quality filters optional, with explicit unknown inclusion. Never silently
+  replace an empty quick-filter result or claim a scientific acceptance cutoff.
+- Preserve original timeline bins and endpoint warnings. Do not apportion
+  aggregate bins, fill gaps, use OBE coordinates or infer tactical importance.
+- Reuse the shared selection and bounded indexes. F2.3 opens existing caches
+  directly, without builder calls; period/source clipping is descriptor-based.
+  Preserve the distinction between rational bounds and exact synchronization.
+- Keep external, identity/checksum-bound catalogue caches and descriptive exports.
+  Invalidate stale downloads after filter/selection changes. No dependency or
+  proprietary service is introduced; SCI-001..012 and TECH-003/004 stay open.

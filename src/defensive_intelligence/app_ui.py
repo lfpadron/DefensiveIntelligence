@@ -56,6 +56,12 @@ def main(project_root):
     match = next((m for m in matches if str(m['id'])==mid),None)
     render_selected_match(match,manifest,root)
     remember_results(mid)
+    requested = st.session_state.pop('_requested_explorer_view', None)
+    if requested in EXPLORER_VIEWS:
+        st.session_state['main_view'] = MAIN_VIEWS[1]
+        st.session_state['_nav_main_view'] = MAIN_VIEWS[1]
+        st.session_state['explorer_view'] = requested
+        st.session_state['_nav_explorer_view'] = requested
     main_view = navigation('Workspace',MAIN_VIEWS,'main_view')
     if main_view==MAIN_VIEWS[0]:
         view = navigation('Quality view',QUALITY_VIEWS,'quality_view')
@@ -89,6 +95,9 @@ def main(project_root):
     elif view==EXPLORER_VIEWS[1]:
         from .pose_explorer_ui import render_pose_explorer
         render_pose_explorer(mid,manifest,tree,root)
+    elif view==EXPLORER_VIEWS[2]:
+        from .tactical_ui import render_tactical
+        render_tactical(mid,manifest,tree,root)
     else:
         st.subheader(view)
         st.info('Future increment — not implemented in F2.1.')

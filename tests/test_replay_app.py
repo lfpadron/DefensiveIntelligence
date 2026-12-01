@@ -98,10 +98,9 @@ def test_only_active_module_runs_and_filters_survive(catalog_fixture):
 def test_future_views_do_not_execute_engines(catalog_fixture):
     at=AppTest.from_file(str(APP),default_timeout=20).run()
     at.selectbox(key='selected_match_id').set_value('11').run()
-    for name in ('Tactical Episode Explorer — F2.3',):
-        view(at,name)
-        assert any('Future increment' in x.value for x in at.info)
-        assert not at.get('image') and len(at.button)==1
+    view(at,'Tactical Episode Explorer — F2.3')
+    assert any('Local match metadata and phases' in x.value for x in at.info)
+    assert not at.get('image') and button(at,'Open local episode catalog') is not None
     for name in ('Defensive Intelligence','Scientific Evaluation'):
         at.segmented_control(key='main_view').set_value(name).run()
         assert any('Future increment' in x.value for x in at.info)

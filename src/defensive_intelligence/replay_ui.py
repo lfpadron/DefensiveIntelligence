@@ -13,6 +13,8 @@ from .replay_exports import export_replay
 
 def render_replay(mid, manifest, tree, root):
     st.subheader('Match Replay — F2.1')
+    from .tactical_ui import explorer_toolbar
+    explorer_toolbar(mid)
     ready = all((p:=local_path(mid,k,manifest,root)) and p.is_file() for k in ('match','tracking','events','phases'))
     st.caption('Local metadata · XY tracking · events · phases. Preparation verifies source hashes and builds or reuses an external index.')
     if st.button('Open local replay',disabled=not ready,type='primary'):

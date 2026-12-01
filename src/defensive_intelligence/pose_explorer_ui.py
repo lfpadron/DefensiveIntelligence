@@ -27,13 +27,18 @@ def _job_status(folder):
 
 def render_pose_explorer(mid,manifest,tree,root):
     st.subheader('Body Pose Explorer — F2.2')
+    from .tactical_ui import explorer_toolbar
+    explorer_toolbar(mid)
     st.caption('Local SkillCorner Body Pose · 25 Hz original frames · independent XY and 3D joints · Eligibility: Unverified')
     view_name=streamlit.segmented_control('Pose view',['Individual 3D','Collective','Motion sequence'],
         format_func=lambda v:{'Individual 3D':'Player skeleton (3D)','Collective':'Full pitch','Motion sequence':'Player motion'}[v],
         default='Individual 3D',key=f'pose_view_{mid}',persist_state='session',width='stretch') or 'Individual 3D'
     st.caption('Player skeleton (3D) shows one player: choose Individual player below, drag to rotate, and scroll to zoom.')
     full_path=local_path(mid,'pose',manifest,root)
-    scope=st.selectbox('Body Pose source',['sample','full'],index=1 if full_path is not None and full_path.is_file() else 0)
+    scope_key=f'pose_source_{mid}'
+    default_scope=None if scope_key in streamlit.session_state else (1 if full_path is not None and full_path.is_file() else 0)
+    scope=streamlit.selectbox('Body Pose source',['sample','full'],index=default_scope,
+                             key=scope_key,persist_state='session')
     for (saved_mid,saved_scope),saved_model in st.session_state.get('_pose_replays',{}).items():
         if saved_mid!=mid or saved_scope!=scope:saved_model['playback'].playing=False
     kind='pose_sample' if scope=='sample' else 'pose'

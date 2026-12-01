@@ -1,6 +1,34 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F2.2:** portable SkillCorner quality inspection, indexed XY replay and Body Pose Explorer. F1 analysis engines remain available in separate views. Replay uses already-local inputs and never downloads data. Eligibility remains Unverified; no tactical metrics are implemented.
+**Phase F2.3:** portable SkillCorner quality inspection, indexed XY replay, Body Pose Explorer and Tactical Episode Explorer. F1 analysis engines remain available in separate views. Replay uses already-local inputs and never downloads data. Eligibility remains Unverified; no tactical metrics are implemented.
+
+## Tactical Episode Explorer
+
+Choose **Match Replay, Body Pose & Tactical Explorer → Tactical Episode Explorer — F2.3**,
+then **Open local episode catalog**. Each row is one official phase, with original
+period, frame identifiers, team roles and categories. The initial quick filter is
+**Defensive transitions**; choose **Transitions & quick breaks**, **Defensive
+blocks** or **All tactical phases** to broaden it. Counts precede advanced filters.
+Optional quality filters are off initially; unknown values remain separate from zero.
+
+Choose **Select episode**. The Episode Summary shows explicit coverage denominators
+and an original-resolution timeline. Margins default to **5 seconds before and
+after**, with 0/2/3/5/10/custom options. **Inspect indexed window** checks available
+observations, period/source clipping and gaps without filling missing records.
+**Open in Match Replay** and **Open in Body Pose Explorer** share this selection;
+**Back to episode catalog** restores filters and margins. Previous/Next follows
+the current filtered order. No index or pose cache is automatically built here.
+
+Only metadata and phases are required to browse. Missing products, incompatible
+reports and unavailable coverage remain explicit. Historical F1 reports are
+reused without rerunning their analyses. **Prepare episode exports** produces
+full/filtered CSV, selected summary, filter configuration, selection contract,
+provenance and checksums in the external cache. Original tracking/joints are not
+part of these catalogue exports.
+
+See [catalogue and filters](docs/tactical-episodes.md),
+[indicator definitions](docs/episode-indicators.md),
+[explorer integration](docs/tactical-integration.md) and [F2.3 results](results-F2.3.md).
 
 ## Body Pose Explorer
 
@@ -31,9 +59,9 @@ interruption restarts traversal and never accepts an incomplete cache.
 
 Both explorers can receive an external shared episode with explicit XY/pose frame
 domain, period, phase, original boundaries and optional before/after seconds.
-See the [selection contract](docs/episode-selection.md). This prepares F2.3;
-the full Tactical Episode Explorer remains deferred. The subsequent user request
-authorizes the small visible **Key moments** picker described below.
+See the [selection contract](docs/episode-selection.md). F2.3 now publishes this
+contract from the catalogue. The small **Key moments** picker described below
+also remains available for official phases and dynamic events.
 
 ### Select an official moment in either explorer
 
@@ -62,8 +90,9 @@ See [cache format](docs/pose-replay-cache.md), [pose engine](docs/body-pose-repl
 Select a match once, then use the horizontal workspace navigation. **Data Quality
 Inspector** contains Match Catalog, Data Explorer, Data Integrity, Tracking
 Quality, Contextual Quality and Body Pose Quality. **Match Replay, Body Pose &
-Tactical Explorer → Match Replay — F2.1** opens the new replay. Other explorer
-increment F2.3, Defensive Intelligence and Scientific Evaluation are future views.
+Tactical Explorer → Match Replay — F2.1** opens the replay. Body Pose and Tactical
+Episode Explorer are available beside it. Defensive Intelligence and Scientific
+Evaluation remain future views.
 Only the active view executes. Compatible filters, prepared reports, selected
 frame and visual settings survive tab changes within the session.
 

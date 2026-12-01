@@ -2,6 +2,20 @@
 
 ## Current authorized scope
 
+F2.3 — Tactical Episode Explorer is authorized by the 2026-11-30 attachment.
+F2.2 is accepted and consolidated as local commit
+`bc868d687bd73aa5db29ef33c1abaddfa9835cf4` (341 offline tests passed).
+Implement one episode per official phase, descriptive QC adapters, optional
+filters, selected timeline, shared padded selection, indexed explorer handoffs,
+exports and validation. Reuse only existing local inputs, reports and caches.
+No downloads, F1 analysis reruns, source changes, new tactical metrics, F3/F4,
+remote changes or publication. Preserve SCI-001..012 and TECH-003/004.
+The F2.3 attachment supersedes the earlier catalogue deferral below.
+Implementation and evidence are documented in `results-F2.3.md`. F2.3 remains
+reviewable in the working tree; do not start F3 or publish without new authorization.
+
+## Previous authorized scope: F2.2 (historical)
+
 2026-11-30 follow-up: the user reports the 3D skeleton option is hard to find and
 explicitly requests a visible list of important moments in both explorers with
 5 seconds before and after. This authorizes a bounded picker of official phases

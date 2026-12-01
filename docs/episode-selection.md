@@ -4,7 +4,8 @@ This receiving contract is shared by Match Replay and Body Pose Explorer.
 The 30 November 2026 follow-up explicitly authorizes a visible **Key moments**
 picker over delivered official phases/events with default margins of 5 seconds.
 It uses this contract; it does not infer importance, discover tactical episodes,
-or change analytical calculations. The broader F2.3 module remains deferred.
+or change analytical calculations. F2.3 now uses this unchanged contract from the
+[official phase catalogue](tactical-episodes.md), with explicit indexed handoffs.
 
 `episode_selection.EpisodeSelection` accepts a JSON-compatible dictionary with:
 
