@@ -1,6 +1,50 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F3.1:** portable SkillCorner quality inspection, indexed replay, tactical episode selection and descriptive defensive XY geometry. F1/F2 engines remain available in separate views. Defensive Shape uses existing local XY inputs and indexes. Eligibility remains Unverified; geometric compactness does not establish defensive effectiveness.
+**Phase F3.2:** portable SkillCorner quality inspection, indexed replay, tactical episode selection, descriptive defensive geometry and configurable geometric breakdown candidates. F1/F2 engines remain available in separate views. Eligibility stays Unverified; candidates are not confirmed tactical errors.
+
+## Defensive Breakdown
+
+Use **Tactical Episode Explorer → Open catalog for Defensive Shape** for the
+existing XY-only session. Select a phase and its margins, then **Open Defensive
+Breakdown**. The module also opens directly under **3 · Defensive Intelligence →
+Defensive Breakdown — F3.2** with **Open local XY inputs** and a custom interval.
+Choose the fixed analyzed team, population, temporal reference, indicators,
+thresholds and persistence, then press **Detect breakdown candidates** explicitly.
+All new controls are in English. No detection runs automatically over the match.
+
+The initial population is all-valid outfield; unknown goalkeeper roles remain
+unevaluated. References can be fixed before the episode, rolling retrospective,
+or a selected preceding interval. They use only the selected padded observations;
+increase the explicit episode margins if more reference context is required.
+Window and threshold presets are exploratory, not scientifically validated.
+An insufficient reference displays **NOT_EVALUATED**, distinct from no candidates.
+
+The candidate catalog supports indicator/end filters and sorting. **Timeline and
+space** shows original metrics, references, thresholds, candidate boundaries,
+observation counts and composition changes. Click a chart point or select start,
+confirmation, peak or evaluated end to move the spatial cursor. The reference
+formation is an explicitly identified real frame, never an invented median shape.
+**Evidence and quality** exposes common-player and separate-population temporal
+comparisons. **Context** retains delivered EPV/pressure independently of detection.
+
+**Open in Match Replay**, **Open Defensive Shape** and **Back to Tactical Episode
+Explorer** preserve shared selection and catalog margins. Derived candidates have
+their own identity and no official phase ID. Candidate navigation margins must
+fit inside the analyzed parent interval. Body Pose routing is enabled only for an
+already-open explorer; F3.2 does not read or prepare Pose. Previously executed
+sets appear separately under **Derived Breakdown Candidates**. Across sessions,
+use **Saved compatible breakdown analyses → List saved analyses → Load saved
+analysis**; loading verifies derivatives and does not rerun detection.
+
+**Exports** writes the seven requested CSV/JSON products plus manifest outside
+the repository; a selected-candidate export adds its versioned navigation contract.
+Changing thresholds reuses compatible F3.1 geometry; changing layers/cursor does
+not calculate metrics or detect candidates. No new dependencies were added.
+
+See [breakdown methodology](docs/defensive-breakdown-methodology.md),
+[references and detectors](docs/defensive-breakdown-engine.md),
+[common result contract](docs/defensive-intelligence-contract.md), and
+[F3.2 validation](results-F3.2.md).
 
 ## Defensive Shape
 
@@ -31,7 +75,7 @@ selected-frame SVG and a checksum manifest to the external cache. No download,
 Body Pose read, quality rerun or index rebuild is performed by F3.1. A compatible
 historical catalog snapshot can show previous Pose context, explicitly unreverified
 in this XY-only session. The ordinary F2.3 **Open local episode catalog** retains its
-separate all-product verification behavior. F3.2/F3.3/F3.4 remain future views.
+separate all-product verification behavior. F3.3/F3.4 remain future views.
 
 See [methodology and formulas](docs/defensive-shape-methodology.md),
 [populations and denominators](docs/defensive-shape-populations.md),

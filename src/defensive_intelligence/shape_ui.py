@@ -86,8 +86,11 @@ def render_shape(mid, manifest, tree, root):
             f'{selection.start_timestamp}–{selection.end_timestamp} · margins −{selection.seconds_before:g} / +{selection.seconds_after:g} s')
     else: st.info('Choose an episode from the catalog, or publish a custom interval above.')
     cols = st.columns(2)
-    with cols[0]: mode = st.selectbox('Analyzed team mode', TEAM_MODES, index=0 if selection and selection.phase_id is not None else 1,
+    with cols[0]: mode = st.selectbox('Analyzed team mode', TEAM_MODES,
+        index=None if 'shape_mode_'+mid in st.session_state else 0 if selection and selection.phase_id is not None else 1,
         key='shape_mode_'+mid, persist_state='session')
+    if mode is None:
+        st.info('Select an analyzed-team mode to continue.'); return
     teams = runtime.xy.teams
     def team_name(v):
         return next((t.get('name') or t.get('short_name') or str(v) for t in teams if t['id'] == v), str(v))

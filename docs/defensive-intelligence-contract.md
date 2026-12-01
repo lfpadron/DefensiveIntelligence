@@ -1,0 +1,44 @@
+# Common defensive-intelligence result envelope
+
+Schema version **1.0.0**, implemented in `defensive_contracts.py`. This is an
+interchange envelope, not the integrated F3.5 product or a unified performance
+index. It can wrap Shape and Breakdown now, and future authorized products using
+their own evidence schemas. Recovery and Readiness are not implemented.
+
+| Field | Meaning |
+|---|---|
+| schema_version / engine_version | Separate interchange and analytical versions |
+| product / eligibility | Named producer; eligibility remains Unverified |
+| match_id / analyzed_team / period | Explicit source match, fixed team and single period |
+| episode | Kind and identity; official phase versus derived candidate are distinct |
+| frame_domain / interval | Existing EpisodeSelection fields; XY never becomes a Pose ID |
+| configuration / indicators | Exact executed settings and named indicators, no implicit defaults |
+| evidence / observation_quality / warnings | Product evidence, denominator/availability records and limitations |
+| provenance / analysis_identity | Source/implementation hashes and content-bound analysis identity |
+
+`defensive_result` constructs the common envelope. `shape_envelope` is an optional
+adapter over an unchanged F3.1 bundle; it does not rewrite historical outputs.
+`envelope(result, candidate)` adds parent_selection and interval_semantics for
+Breakdown. The original official phase is parent metadata, not the candidate ID.
+
+Candidate navigation publishes a normal `EpisodeSelection` with `phase_id=None`
+and `frame_domain='xy'`. It retains match, period, original start frame, exclusive
+end frame, original-clock bounds and optional margins. The navigation interval
+includes the last observed true record using a nominal following XY slot; this
+endpoint does not replace a null/unknown analytical candidate end. A separate
+match-scoped `_defensive_origins` sidecar binds the envelope to the exact selection
+token. Stale sidecars are not treated as current candidate origins after selection
+changes. Existing `_episode_selections` consumers remain compatible.
+
+Opening Shape creates a subset view of stored F3.1 metrics, with an explicit
+fixed user-selected team and recomputed descriptive summaries only. It does not
+recalculate player geometry or modify the original bundle. Candidate margins are
+limited to the explicitly analyzed parent interval; expanding it requires a new
+explicit analysis. Catalog filters and official margins remain independently
+preserved. The original official-phase catalog is never modified by candidates.
+
+Body Pose remains a distinct frame domain. The Breakdown action only routes to
+an already-open Pose explorer; it does not read/open/build Pose during analysis.
+Exact cross-product synchronization remains the responsibility of the existing
+F2 mechanisms. Actual Pose handoff was not exercised in F3.2 validation because
+the authorization forbids Pose reads.

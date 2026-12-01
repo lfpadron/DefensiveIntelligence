@@ -63,6 +63,11 @@ def main(project_root):
         st.session_state['_nav_main_view'] = MAIN_VIEWS[2]
         st.session_state['defensive_view'] = DEFENSIVE_VIEWS[0]
         st.session_state['_nav_defensive_view'] = DEFENSIVE_VIEWS[0]
+    if st.session_state.pop('_requested_defensive_breakdown', False):
+        st.session_state['main_view'] = MAIN_VIEWS[2]
+        st.session_state['_nav_main_view'] = MAIN_VIEWS[2]
+        st.session_state['defensive_view'] = DEFENSIVE_VIEWS[1]
+        st.session_state['_nav_defensive_view'] = DEFENSIVE_VIEWS[1]
     requested = st.session_state.pop('_requested_explorer_view', None)
     if requested in EXPLORER_VIEWS:
         st.session_state['main_view'] = MAIN_VIEWS[1]
@@ -110,7 +115,10 @@ def main(project_root):
     elif view==DEFENSIVE_VIEWS[0]:
         from .shape_ui import render_shape
         render_shape(mid,manifest,tree,root)
+    elif view==DEFENSIVE_VIEWS[1]:
+        from .breakdown_ui import render_breakdown
+        render_breakdown(mid,manifest,tree,root)
     else:
         st.subheader(view)
-        st.info('Future increment — not implemented in F3.1.')
+        st.info('Future increment — not implemented in F3.2.')
     remember_results(mid)

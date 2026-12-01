@@ -39,3 +39,19 @@ read. New shape results are bounded by the existing 6,001 XY-record limit and a
 objects before serialization. Long-interval streaming and cache lifecycle management
 were not introduced. Measurements distinguish derivative-cold, disk and memory
 reuse; operating-system filesystem cache state is uncontrolled. See results-F3.1.
+
+## F3.2 update — 2026-11-30
+
+TECH-001–004 remain open. New references/detection operate on bounded existing
+Shape results; there is no change to Pose recovery, playback throughput or the
+unexecuted remote/OS matrix. Actual Body Pose handoff was not exercised because
+F3.2 prohibits reads; routing is available only for an already-open F2 explorer.
+
+**TECH-005 — OPEN: derivative/session memory lifecycle.** The parameter matrix
+creates distinct provenance-bound derivatives, and explicitly reviewed sets can
+remain in session memory. A 128 MiB serialized-file check does not cap peak Python
+memory, and there is no automatic external-cache eviction. Current treatment:
+bounded episode selections, explicit loads/calculations, checksum/identity checks,
+reported measured process peak and result sizes. Future resolution: measured
+long-session workload, a user-defined storage/memory policy and safe derivative-only
+eviction; never delete originals or historical reports as cleanup targets.

@@ -60,3 +60,19 @@ The inherited inclusive participation-window endpoint assumption remains explici
 Unknown metadata completeness cannot establish an expected roster by itself.
 Consecutive frames are correlated; descriptive episode summaries do not create
 independent statistical observations. F3.1 makes no causal or effectiveness claim.
+
+## F3.2 update — 2026-11-30
+
+SCI-001–014 remain **OPEN**. Historical counts, eligibility and original products
+are unchanged. SCI-008 is historical context only; no Pose source was accessed.
+
+| ID | Evidence | Potential impact | Provisional treatment | Future resolution criterion |
+|---|---|---|---|---|
+| SCI-015 — OPEN | Phase 4 yields no hull-area candidates in the 72 configured scenarios; an explicit ANY of 16 indicators yields two geometric candidates. Fixed 3/5 s references cannot meet initial coverage with only 2 s of selected pre-context | Candidate meaning depends on reference, metric, thresholds, persistence and availability; neither count nor geometric expansion identifies a tactical error | Publish exact configurations, evaluable denominators, uncertainty and per-indicator evidence; no automatic parameter optimization, EPV selection or universal threshold | Independently specified football interpretation and external validation protocol in a future authorized scientific phase |
+| SCI-016 — OPEN | Detected-only membership and missing/changed IDs can alter geometric distributions and the common-player intersection | A common subset controls membership only for that diagnostic; it can be small/selective and does not establish the original full-team geometry or individual responsibility | Preserve candidates with composition warnings, report intersected IDs and reference/pair denominators, compare each population to its own temporal reference; never call sensitivity ground-truth error | Validated observation/composition model and independently verified player participation/roles |
+
+The first real ANY candidate begins at the first evaluable post-reference instant;
+its start is explicitly uncertain. An evaluated threshold end is not confirmed
+defensive recovery. Delivered EPV/pressure values remain association context and
+were excluded from candidate definition, preserving the possibility of a later
+noncircular association study without performing it now.

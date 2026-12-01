@@ -50,6 +50,19 @@ def clear(mid):
 def explorer_toolbar(mid):
     """Available even before an engine opens, so a missing product never traps navigation."""
     state = st.session_state.get('_tactical', {}).get(mid)
+    origin = st.session_state.get('_defensive_origins', {}).get(mid)
+    if origin:
+        from .episode_selection import parse_selection
+        shared = st.session_state.get('_episode_selections', {}).get(mid)
+        if shared and parse_selection(shared).token == origin.get('navigation_token'):
+            from .breakdown_ui import request_breakdown, navigate_origin
+            with st.container(horizontal=True):
+                st.caption('Derived Breakdown Candidate · '+origin['episode']['id']+' · not an official phase')
+                st.button('Back to Defensive Breakdown', on_click=request_breakdown, args=(mid,), key='back_breakdown')
+                if st.session_state.get('_active_view') == 'Match Replay — F2.1':
+                    if st.button('Open candidate in Defensive Shape', key='replay_candidate_shape'):
+                        try: navigate_origin(mid); st.rerun()
+                        except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
     if state is None:
         st.button('Open tactical episode catalog', on_click=request_view, args=(VIEW,), key='open_catalog_link')
         return
@@ -183,6 +196,9 @@ def render_tactical(mid, manifest, tree, root):
     runtime = state['runtime']
     try: runtime.unchanged()
     except (OSError, ValueError) as exc: st.error(str(exc)); return
+    from .breakdown_ui import derived_catalog
+    derived_catalog(mid)
+    st.markdown('### Official SkillCorner Phases')
     catalog = runtime.data; rows = catalog['episodes']
     for notice in runtime.notices: st.caption(notice)
     config, size = filters_ui(mid, state, rows)
@@ -273,6 +289,9 @@ def render_summary(runtime, state, row):
     with st.container(horizontal=True):
         if st.button('Open Defensive Shape', disabled=not row['selectable'] or 'xy' not in runtime.databases):
             open_defensive_shape(runtime.mid, state, row); st.rerun()
+        if st.button('Open Defensive Breakdown', disabled=not row['selectable'] or 'xy' not in runtime.databases, key='official_open_breakdown'):
+            from .breakdown_ui import request_breakdown
+            request_breakdown(runtime.mid, selection_for_episode(row, state['before'], state['after'])); st.rerun()
         if st.button('Inspect indexed window', disabled=not row['selectable']):
             for domain in ('xy', pose_scope):
                 try:

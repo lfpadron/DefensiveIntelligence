@@ -2,6 +2,21 @@
 
 ## Current authorized scope
 
+F3.2 — Defensive Breakdown Engine is authorized by the 2026-11-30 attachment.
+F3.1 was consolidated independently as local commit
+`86d7fbb1ca4397783db1186323fec40082d8211e`, after 412 offline tests, compileall,
+pip check, offline lock check, ty and Git/source-exclusion audit.
+Implement bounded observation-aware geometric candidates, retrospective references,
+common-player diagnostics, a versioned defensive-result envelope, exports and
+integrated navigation. Methodology was written before the engine. Use existing
+local SkillCorner XY/context sources, indexes and compatible F3.1 derivatives only.
+No downloads, Body Pose reads, historical QC reruns, original changes, publication,
+Recovery, Readiness or F3.5/F4. Eligibility stays Unverified. Preserve SCI-001–014
+and existing technical issues. See `results-F3.2.md` and the breakdown documents.
+Do not execute subir_repo.bat or modify remotes. Stop after F3.2 validation.
+
+## Previous authorized scope: F3.1 (historical)
+
 F3.1 — Defensive Shape Engine is authorized by the 2026-11-30 attachment.
 F2 is accepted, including user visual review. F2.3 is consolidated locally as
 `d90754a76f57db264a342061e0c55a823e802a5d` after 377 offline tests and environment checks.

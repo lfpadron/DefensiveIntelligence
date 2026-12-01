@@ -317,3 +317,43 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 - Verify geometry independently using supporting-edge enumeration, unshifted shoelace
   and direct moments/distances. Tolerances are numerical (1e-8 absolute, 1e-10 relative),
   not scientific acceptance cutoffs. Windows-only validation does not close TECH-002.
+
+# F3.2 decisions — 2026-11-30
+
+- Consolidate F3.1 as `86d7fbb1ca4397783db1186323fec40082d8211e` after the exact
+  412-test baseline and required environment checks. No history rewrite, push,
+  remote change or subir_repo.bat execution. F3.2 changes remain reviewable locally.
+- Write the operational methodology before engine code. Use the term Defensive
+  Breakdown Candidate throughout; do not equate expansion, separation or a threshold
+  end with error, pressure, threat or recovery. Keep Unverified eligibility.
+- Make every reference retrospective, including user-selected references. This is
+  a conservative documented choice: no selected reference may end after the evaluated
+  clock. Reference context must already be inside the explicitly selected margins.
+- Preserve four F3.1 populations and original metric definitions. Separate temporal
+  changes within each population from simultaneous population sensitivity. Recalculate
+  only diagnostic common-player subsets from stored coordinates, with explicit
+  intersection and per-metric/reference denominators; never reread originals for this.
+- Use signed absolute change, relative change only with a nonzero reference, and
+  backward original-clock rates. Reject nonfinite derived values. Combine enabled
+  criteria within an indicator by AND and indicators by explicit three-valued ANY/ALL.
+- Confirm persistence using elapsed original clocks, excluding an unproven terminal
+  slot. Never bridge unknown/discontinuous/other-period observations. Minimum-separation
+  grouping retains separate confirmed runs and does not count false gaps as persistence.
+- Record known threshold ends separately from nominal navigation endpoints and unknown
+  ends. Choose a labelled representative peak from the first triggering indicator;
+  chart stars track the displayed indicator's own maximum change. Do not sum mixed units.
+- Add a versioned common envelope without altering EpisodeSelection or F3.1 historical
+  results. Derived phase_id is null; parent official identity stays in the sidecar.
+  Candidate Shape views reuse original metrics and only rebuild descriptive summaries.
+- Extend the existing native Streamlit/Plotly/SVG stack without dependencies. Detection
+  is submitted explicitly through a form; result inspection never triggers detection.
+  Keep saved analyses distinguishable by phase, population, reference and indicator count.
+- Reuse only verified XY/context inputs and completed derivatives. No Pose reads,
+  index rebuilds, historical QC, new downloads or automatic whole-match detection.
+  No Body Pose transfer was tested; the action routes only to an already-open explorer.
+- Evaluate a predeclared 72-scenario hull matrix and an explicit 16-indicator ANY
+  configuration. Use its candidates to exercise navigation; do not select parameters
+  by maximizing candidate count or EPV association. Report the 24 unevaluable scenarios
+  separately from the 48 evaluated scenarios with no candidates.
+- Retain scientific/technical limitations and report Windows-only checks. F3.3,
+  Readiness, F3.5 and F4 remain unauthorized and unimplemented.
