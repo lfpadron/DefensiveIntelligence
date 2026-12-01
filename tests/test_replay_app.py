@@ -101,6 +101,10 @@ def test_future_views_do_not_execute_engines(catalog_fixture):
     view(at,'Tactical Episode Explorer — F2.3')
     assert any('Local match metadata and phases' in x.value for x in at.info)
     assert not at.get('image') and button(at,'Open local episode catalog') is not None
-    for name in ('Defensive Intelligence','Scientific Evaluation'):
-        at.segmented_control(key='main_view').set_value(name).run()
+    at.segmented_control(key='main_view').set_value('3 · Defensive Intelligence').run()
+    assert any('No calculation starts automatically' in x.value for x in at.info)
+    for name in ('Defensive Breakdown — F3.2', 'Defensive Recovery — F3.3', 'Defensive Readiness — F3.4'):
+        at.segmented_control(key='defensive_view').set_value(name).run()
         assert any('Future increment' in x.value for x in at.info)
+    at.segmented_control(key='main_view').set_value('Scientific Evaluation').run()
+    assert any('Future increment' in x.value for x in at.info)

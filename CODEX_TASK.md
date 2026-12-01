@@ -2,6 +2,23 @@
 
 ## Current authorized scope
 
+F3.1 — Defensive Shape Engine is authorized by the 2026-11-30 attachment.
+F2 is accepted, including user visual review. F2.3 is consolidated locally as
+`d90754a76f57db264a342061e0c55a823e802a5d` after 377 offline tests and environment checks.
+Implement descriptive XY geometry, explicit populations/observation quality,
+bounded episode analysis, summaries, exports and the Defensive Shape UI only.
+Write methodology before metrics. Reuse existing XY indexes, reports/catalogue
+and the shared selection. No downloads, Body Pose reads/reprocessing, historical
+quality reruns, original changes, publication, F3.2 or F4. Eligibility Unverified.
+Preserve all open scientific issues and playback performance limitations.
+
+F3.1 implementation and validation are documented in `results-F3.1.md`.
+The new workflow is Tactical Episode Explorer → Open catalog for Defensive Shape
+→ Open Defensive Shape → Calculate defensive shape. Direct XY custom intervals
+are also supported. All F3.1 work remains local and reviewable; no F3.2 is authorized.
+
+## Previous authorized scope: F2.3 (historical)
+
 F2.3 — Tactical Episode Explorer is authorized by the 2026-11-30 attachment.
 F2.2 is accepted and consolidated as local commit
 `bc868d687bd73aa5db29ef33c1abaddfa9835cf4` (341 offline tests passed).

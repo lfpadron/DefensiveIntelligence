@@ -1,6 +1,42 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F2.3:** portable SkillCorner quality inspection, indexed XY replay, Body Pose Explorer and Tactical Episode Explorer. F1 analysis engines remain available in separate views. Replay uses already-local inputs and never downloads data. Eligibility remains Unverified; no tactical metrics are implemented.
+**Phase F3.1:** portable SkillCorner quality inspection, indexed replay, tactical episode selection and descriptive defensive XY geometry. F1/F2 engines remain available in separate views. Defensive Shape uses existing local XY inputs and indexes. Eligibility remains Unverified; geometric compactness does not establish defensive effectiveness.
+
+## Defensive Shape
+
+In **Match Replay, Body Pose & Tactical Explorer → Tactical Episode Explorer — F2.3**,
+choose **Open catalog for Defensive Shape** for an XY-only session. Select an
+official episode, set margins (default 5 seconds before/after), then **Open Defensive
+Shape**. This opens **3 · Defensive Intelligence → Defensive Shape — F3.1**.
+Select **Phase defending team** or **User-selected team**, then explicitly press
+**Calculate defensive shape**. The team stays fixed through the entire padded interval.
+
+You can also open Defensive Shape directly with **Open local XY inputs** and publish
+a **Custom XY interval (one period)** using original frame IDs and timestamps.
+All four populations are calculated separately: full team, outfield, detected full
+team and detected outfield. Goalkeeper exclusion uses explicit metadata roles;
+unknown identities/roles never become inferred player positions or fixed 10/11-player
+coverage denominators. Empty and unavailable metrics remain distinct from valid zero.
+
+Use **Spatial and temporal**, **Summary**, **Observation sensitivity**, **Context and
+quality**, or **Exports**. Spatial layers include the centroid, bounding rectangle,
+convex hull, player links and ball. Select a temporal point or change **Frame position**
+to move the spatial cursor. Visual aggregates retain original per-frame metrics and
+break at gaps. Changing populations, layers, charts or frames reuses calculated results.
+**Open selection in Match Replay** and **Return to episode catalog** preserve the
+shared match/episode contract and catalog filters.
+
+**Export selected defensive shape** writes interval CSVs, summary/configuration JSON,
+selected-frame SVG and a checksum manifest to the external cache. No download,
+Body Pose read, quality rerun or index rebuild is performed by F3.1. A compatible
+historical catalog snapshot can show previous Pose context, explicitly unreverified
+in this XY-only session. The ordinary F2.3 **Open local episode catalog** retains its
+separate all-product verification behavior. F3.2/F3.3/F3.4 remain future views.
+
+See [methodology and formulas](docs/defensive-shape-methodology.md),
+[populations and denominators](docs/defensive-shape-populations.md),
+[engine, visualizations and exports](docs/defensive-shape-engine.md), and
+[F3.1 validation](results-F3.1.md).
 
 ## Tactical Episode Explorer
 

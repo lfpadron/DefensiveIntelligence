@@ -45,3 +45,18 @@ this verifies the coordinate convention for display, not anatomical accuracy.
 Z is not height above the grass. Error thresholds colour observations without
 filtering them or treating provider estimates as ground-truth measurements.
 No orientation, scanning, gaze, pressure model or tactical inference is introduced.
+
+## F3.1 update — 2026-11-30
+
+SCI-001–012 remain **OPEN**; no historical findings or counts are rewritten.
+SCI-008 appears only as historical catalog context; no Body Pose source was opened.
+
+| ID | Evidence | Potential impact | Provisional treatment | Future resolution criterion |
+|---|---|---|---|---|
+| SCI-013 — OPEN | Reference metadata identifies goalkeepers by name/acronym while their position_group is Other; roles are static match fields and Substitute/unknown roles do not certify outfield status | Broad groups or spatial inference could misidentify a goalkeeper; static roles cannot establish temporary in-match role changes | Require explicit Goalkeeper+GK evidence; unresolved present roles make outfield exclusion not evaluable, while full-team geometry remains available | Provider role/participation contract and independently verified dynamic role changes |
+| SCI-014 — OPEN | In real phase 4, detected-only populations contain fewer players and materially smaller hulls than all-valid populations; detection selection is not random sampling or ground truth | Subset geometry can be misread as equivalent full structure, improved compactness or measured reconstruction error | Export counts/coverage and absolute/relative selection sensitivity separately; no weighting, confidence index or effectiveness ranking | Independently justified observation/error model and external reference, under future authorization |
+
+The inherited inclusive participation-window endpoint assumption remains explicit.
+Unknown metadata completeness cannot establish an expected roster by itself.
+Consecutive frames are correlated; descriptive episode summaries do not create
+independent statistical observations. F3.1 makes no causal or effectiveness claim.

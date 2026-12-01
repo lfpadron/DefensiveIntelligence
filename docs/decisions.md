@@ -281,3 +281,39 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 - Keep external, identity/checksum-bound catalogue caches and descriptive exports.
   Invalidate stale downloads after filter/selection changes. No dependency or
   proprietary service is introduced; SCI-001..012 and TECH-003/004 stay open.
+
+# F3.1 decisions — 2026-11-30
+
+- Consolidate accepted F2.3 as local commit `d90754a76f57db264a342061e0c55a823e802a5d`
+  after all 377 baseline tests and environment checks. No push or remote change.
+- Establish the methodology document before metric implementation. Distinguish
+  mathematical minima from scientific sufficiency, and observed compactness from
+  effectiveness. All new geometry uses original XY metres and equal player weights.
+- Separate contracts, population selection, observation quality, geometry, temporal
+  analysis, summaries, runtime, exports and UI. Reuse F1/F2 contracts without changing
+  historical analytical engines or results. No new dependencies are needed.
+- Fix the analyzed team for the entire selection and margins. Resolve phase defender
+  from official phase possession plus the other metadata team, or explicitly select
+  a team without asserting a defending role in every frame.
+- Compute four populations independently; retain true/extrapolated/unknown flags.
+  Require explicit metadata goalkeeper evidence, preserve incomplete roles/windows
+  as unknown, and never assume expected populations of 10/11. Keep inclusive F1.2
+  participation endpoints as an explicit inherited assumption.
+- Use Andrew monotone-chain hull construction. Point/segment/collinear hulls have
+  valid zero planar area; only a nondegenerate polygon has the reported perimeter.
+  Retain coincident player identities and all nearest-distance ties.
+- Treat detected-only differences as selection sensitivity. Relative differences
+  with zero all-valid denominator are not applicable, including 0/0. No confidence
+  weighting, pressure surrogate, hypothesis test or performance index is introduced.
+- Open only four current sources and the existing XY index. Add an explicit XY-only
+  catalog entry for the new workflow; historical catalog Pose fields remain labelled
+  as previous context. Do not open Pose files or rebuild indexes in F3.1.
+- Bind external interval derivatives to source/implementation hashes and configuration.
+  Keep a 6,001-record index bound and 128 MiB derived-JSON operational cap. Reuse
+  metrics for display changes, preserve gaps and expose per-bin observation counts.
+- Use existing SVG pitch conventions with native `st.image` after browser inspection
+  showed the HTML display path omitted the SVG. Keep Plotly from the existing replay/
+  catalog stack for point selection; shorten the axis title for narrow viewports.
+- Verify geometry independently using supporting-edge enumeration, unshifted shoelace
+  and direct moments/distances. Tolerances are numerical (1e-8 absolute, 1e-10 relative),
+  not scientific acceptance cutoffs. Windows-only validation does not close TECH-002.

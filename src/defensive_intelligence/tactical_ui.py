@@ -25,6 +25,11 @@ def request_view(name):
     st.session_state['_requested_explorer_view'] = name
 
 
+def open_defensive_shape(mid, state, row):
+    publish_episode(st.session_state, selection_for_episode(row, state['before'], state['after']))
+    st.session_state['_requested_defensive_shape'] = True
+
+
 def choose(mid, episode_id):
     state = state_for(mid); state['selected'] = episode_id; state['windows'] = {}; state['exports'] = None
     st.session_state[f'episode_choice_{mid}'] = episode_id
@@ -162,6 +167,16 @@ def render_tactical(mid, manifest, tree, root):
                 runtime = EpisodeCatalog(mid, manifest, tree, root)
             state['runtime'] = runtime; state['exports'] = None; state['windows'] = {}
         except (OSError, ValueError, KeyError) as exc: st.error(f'Catalog unavailable: {exc}')
+    if st.button('Open catalog for Defensive Shape', disabled=not ready,
+                 help='Verify existing XY/context inputs and reuse the catalog. Body Pose is not opened.'):
+        try:
+            from .shape_runtime import ShapeRuntime
+            with st.spinner('Opening the XY-only catalog session...'):
+                runtime = ShapeRuntime(mid, manifest, tree, root)
+            state['runtime'] = runtime; state['exports'] = None; state['windows'] = {}
+            shape = st.session_state.setdefault('_shapes', {}).setdefault(mid, {})
+            shape['runtime'] = runtime; shape.pop('bundle', None); shape.pop('exports', None)
+        except (OSError, ValueError, KeyError) as exc: st.error(f'XY catalog unavailable: {exc}')
     if 'runtime' not in state:
         st.info('Local match metadata and phases are required. Opening verifies local sources once; no download or quality analysis runs.')
         return
@@ -256,6 +271,8 @@ def render_summary(runtime, state, row):
         st.caption('Issue lists above are source-wide report issues. Examples are bounded and do not certify absence in other phases. SCI-001..012 remain open, including SCI-008 sample declared phase versus observed mapping.')
     pose_scope = st.selectbox('Episode pose source', ['full', 'sample'], key=f'episode_pose_scope_{runtime.mid}', persist_state='session')
     with st.container(horizontal=True):
+        if st.button('Open Defensive Shape', disabled=not row['selectable'] or 'xy' not in runtime.databases):
+            open_defensive_shape(runtime.mid, state, row); st.rerun()
         if st.button('Inspect indexed window', disabled=not row['selectable']):
             for domain in ('xy', pose_scope):
                 try:

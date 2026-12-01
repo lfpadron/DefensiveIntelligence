@@ -29,3 +29,13 @@ resultados científicos ni defectos atribuidos al proveedor.
   `.part` file. The SQLite lock releases automatically. Future resumable blocks
   and orphan cleanup require source-safe design; originals are never cleanup
   targets. No complete uncompressed JSONL is retained.
+
+## F3.1 update — 2026-11-30
+
+TECH-001–004 remain open. F3.1 adds selected-interval geometry and does not optimize
+F2 playback or change Pose build/recovery behavior. Original full archives are not
+read. New shape results are bounded by the existing 6,001 XY-record limit and a
+128 MiB JSON cap; large selections can still require substantial in-memory Python
+objects before serialization. Long-interval streaming and cache lifecycle management
+were not introduced. Measurements distinguish derivative-cold, disk and memory
+reuse; operating-system filesystem cache state is uncontrolled. See results-F3.1.
