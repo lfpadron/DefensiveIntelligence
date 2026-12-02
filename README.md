@@ -1,9 +1,47 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F3.4:** portable SkillCorner inspection, indexed replay, tactical episodes,
-defensive geometry, breakdown, geometric recovery and observable body posture.
+**Phase F3.5A:** portable SkillCorner inspection, indexed replay, tactical episodes,
+four independent defensive engines and an integrated episode evidence card.
 Eligibility remains Unverified. Posture and movement do not establish gaze,
 perception, cognitive readiness, reaction time or tactical success.
+
+## Defensive Episode Intelligence
+
+Open **Tactical Episode Explorer → Open catalog for Defensive Shape**, select an
+official phase and margins, then **Open Defensive Episode Intelligence**. It is
+also under **3 · Defensive Intelligence → Defensive Episode Intelligence — F3.5A**.
+Choose **Open existing episode evidence**, **List saved episode results**, explicit
+executed identities for the available engines, and **Load selected episode results**.
+No download, cache reconstruction or missing-engine calculation happens on entry.
+Result choices display their executed configurations and rejection reasons.
+
+Overview/Shape/Breakdown provide **Anatomy of a Defensive Breakdown**, an original
+clock timeline with selectable layers. Key moments distinguish official phases,
+derived candidates, original endpoints and uncertainty. Select a moment or chart
+point and open its evidence. Recovery provides an independent-indicator
+**Defensive Recovery Fingerprint**, with a separate candidate selector and four
+views. Readiness provides a **Defensive Readiness Matrix**, retaining unavailable
+and censored rows beside jointly evaluable points. Axial and directional angles
+use separate scales; missing motion times are never zero. The quality panel keeps
+integrity, observation quality, sensitivity and scientific validity distinct.
+
+Ordinary navigation retains the loaded episode, margins, candidate, player,
+original cursor and compatible result configurations. **Back to Defensive Episode
+Intelligence** restores the prior selection. Readiness handoff initially shows the
+verified executed result; editing its analysis controls is explicit. Different
+intervals remain partial evidence and cannot silently replace a compatible result.
+Existing direct engine views remain available for explicitly requested calculations.
+
+Exports contain eight episode-scoped JSON/CSV files, a checksum manifest and three
+static SVG representations in the external cache. **Release integrated session
+references** releases only this card's references; it deletes no files and may
+leave other engines' session data resident. TECH-005 remains open.
+
+See [contract and compatibility](docs/defensive-episode-contract.md),
+[visualization methodology](docs/defensive-episode-visualizations.md),
+[F3.5A validation](results-F3.5A.md), [approved roadmap](docs/roadmap.md), and
+[future Tactical Workbench state](docs/tactical-workbench-state.md).
+F3.5B, F4 and optional post-release F6 are not implemented.
 
 ## Defensive Readiness
 
@@ -39,7 +77,8 @@ See [methodology](docs/defensive-readiness-methodology.md),
 [engine and quality](docs/defensive-readiness-engine.md),
 [integration](docs/defensive-readiness-integration.md),
 [validation](results-F3.4.md), and the approved
-[F3.5 backlog](docs/f3.5-design-backlog.md), which is documentation only.
+[original F3.5 design backlog](docs/f3.5-design-backlog.md). Its integrated-card
+portion is now authorized as F3.5A; later interfaces remain deferred in the roadmap.
 
 ## Defensive Recovery
 

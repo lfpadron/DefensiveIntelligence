@@ -100,3 +100,20 @@ the existing index query remains separate (~0.13 s for the selected full window)
 Disk result loading (~0.35 s) parses a 26.2 MB derivative. Long-session resource
 policy and FPS optimization remain future work. Linux/macOS clean-clone/remote
 CI execution was not performed or implied by Windows validation.
+
+## F3.5A update — 2026-12-01
+
+TECH-001–005 remain **OPEN**. The integration inventories small manifests and
+loads one chosen historical payload at a time, retaining compact projections.
+The inherited 128 MiB serialized-payload bound is not a RAM budget. Normal view
+and cursor changes reuse projections; explicit engine navigation may retain raw
+engine models, indexed visual observations and additional references.
+
+Separate process measurements and storage inventory are in results-F3.5A.md and
+external intelligence-validation evidence. A lifetime process peak cannot be
+attributed entirely to one engine. Manual reference release is implemented only
+for the integrated card; other engines and Python's allocator may retain memory.
+No automatic eviction, deletion, historical cleanup or playback optimization.
+The future retention design is documented in tactical-workbench-state.md without
+choosing an arbitrary memory budget. Linux/macOS and remote clean-clone CI remain
+untested; direct Windows execution from another working directory was exercised.

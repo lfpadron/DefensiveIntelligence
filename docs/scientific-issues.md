@@ -103,3 +103,12 @@ eight have no evaluable torso orientation in that five-second window. Membership
 and delivered XY do not certify an active eleven. Their missing posture is not
 zero orientation or poor preparation. No historical population difference is
 reinterpreted as temporal recovery. SCI-009/010/011/013/014 remain applicable.
+
+## F3.5A update — 2026-12-01
+
+SCI-001–022 remain **OPEN**, including SCI-008 and the phase-251 frame/clock
+conflict. Integration does not independently validate anatomy or tactical meaning.
+
+| ID | Evidence | Potential impact | Provisional treatment | Future resolution criterion |
+|---|---|---|---|---|
+| SCI-023 — OPEN | The historical 16-player phase-4 Readiness result has 11 confirmed movement changes but only four points jointly meeting prior angular coverage and available confirmation timing for the default matrix | Conditioning on observable posture and motion can change the displayed cohort; visual distribution is not a validated association | Keep all rows, explicit overlapping exclusion reasons, requested-slot denominators, separate populations and no regression/ranking/significance | Separately authorized F4 protocol specifying target population, missingness, correlated observations and independent validity evidence |

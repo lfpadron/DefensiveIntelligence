@@ -124,6 +124,12 @@ def render_readiness(mid, manifest, tree, root):
             model['recovery'] = load_recovery(root, model['recovery_key'], model['parent'])
     except (OSError, ValueError, KeyError) as exc: st.error(str(exc)); return
     p = f'readiness_{mid}_{model["epoch"]}_'
+    if model.get('_integrated_result') and model.get('result') and compatible_selection(model['result']['selection'], selection):
+        st.info('Showing the verified executed result selected in Defensive Episode Intelligence.')
+        st.json(model['result']['configuration'], expanded=False)
+        if st.button('Edit readiness analysis controls', key='readiness_edit_integrated'):
+            model['_integrated_result'] = False; st.rerun()
+        render_result(mid, model, root); return
     with st.expander('Explicit original frame anchor'):
         with st.form(p+'explicit'):
             domain = st.selectbox('Anchor frame domain', ['xy', 'pose']); frame = st.number_input('Original anchor frame', min_value=0, value=selection.start_frame, step=1)
@@ -186,12 +192,12 @@ def render_result(mid, model, root):
     st.json(dict(summary=result['summary'], window=result['window']), expanded=False)
     first_clock = min((r['clock_us'] for r in result['by_frame']), default=None)
     initial_player = next((r['player_id'] for r in result['by_frame'] if r['clock_us'] == first_clock and r['anatomy']['available_joints']), result['players'][0])
-    pid = st.selectbox('Readiness player', result['players'], index=result['players'].index(initial_player),
+    pid = st.selectbox('Readiness player', result['players'], index=None if 'readiness_player_'+key in st.session_state else result['players'].index(initial_player),
         format_func=lambda v: f'{runtime.pose.players[v].get("short_name") or runtime.pose.players[v].get("last_name", "Player")} · {v}',
         key='readiness_player_'+key, persist_state='session'); model['player_id'] = pid
     rows = [r for r in result['by_frame'] if r['player_id'] == pid]
     if not rows: st.info('No original Pose observations inside the bounded window.'); return
-    index = st.slider('Original Pose observation', 0, len(rows)-1, 0, key='readiness_cursor_'+key, persist_state='session') if len(rows) > 1 else 0
+    index = st.slider('Original Pose observation', 0, len(rows)-1, None if 'readiness_cursor_'+key in st.session_state else 0, key='readiness_cursor_'+key, persist_state='session') if len(rows) > 1 else 0
     record = rows[index]; model['cursor_us'] = record['clock_us']
     # Disk-reused analyses prepare only the same authorized indexed selection for raw visual inspection.
     if record['ordinal'] not in runtime.states: runtime.prepare(result['selection'])

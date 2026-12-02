@@ -64,3 +64,14 @@ observation quality, censoring and original-source provenance are retained.
 `anchor_frame_domain` and `pose_frame_domain` are distinct. An exact-clock cursor
 handoff cannot substitute a nearest frame. Recovery and candidates are optional.
 See [F3.4 integration](defensive-readiness-integration.md).
+
+## Additive F3.5A episode integration
+
+The historical common schema and its source are unchanged. A separate versioned
+Integrated Episode Contract references all four verified products, with per-engine
+compatibility, configurations, populations/player cohorts, original intervals,
+frame domains, source/derivative hashes and observation scopes. It does not embed
+full engine payloads. Presentation state and future workbench fields are separate
+from analytical identity. See [contract and resolver](defensive-episode-contract.md)
+and [future shared state](tactical-workbench-state.md). Earlier future-tense
+descriptions in this document are historical phase boundaries, not current status.

@@ -2,6 +2,29 @@
 
 ## Current authorized scope
 
+F3.5A — Defensive Episode Intelligence is authorized by the latest attachment.
+F3.4 was consolidated locally as `88a02c5d96161dda8472b1276744c81be7323618`
+after 547 offline tests (54.37 s), compileall, pip/lock/ty and source audit.
+Build an additive, Streamlit-independent integration contract and evidence resolver,
+compact projections, key moments, timeline, recovery fingerprint and readiness
+matrix. Preserve all historical analytical modules and derivative hashes.
+Reuse local match 1925299 only. No downloads, original/historical modifications,
+automatic analysis, publication, F3.5B UI or F4. Keep SCI-001–022 and TECH-001–005.
+Approved sequence: F3.5A, F3.5B single-screen Tactical Workbench, F4 scientific
+evaluation, F5 competition release, F6 Professional Workbench OPTIONAL after F5.
+All new UI English. Stop after F3.5A and await authorization.
+
+F3.5A is implemented and technically validated: 593 offline tests (547 original
++ 46 integration cases), compileall, pip/lock/ty and diff checks; real match
+1925299 cases A–L, 60 real server interactions for the complete navigation route,
+and inspected screenshots of Anatomy, Fingerprint and Matrix. Six originals and
+seven historical analyses retained their hashes. See results-F3.5A.md and external
+intelligence-validation evidence. TECH-005 remains open; multi-session Streamlit
+memory retention was measured separately from validation. No F3.5B or F4 started.
+F3.5A changes remain local/uncommitted for review. Stop and await authorization.
+
+## Previous authorized scope: F3.4 (historical)
+
 F3.4 — Defensive Readiness Engine is authorized by the 2026-12-01 attachment.
 F3.3 was consolidated locally as `ff7835ebc6d0bee7cb35a1687ee31c99776d02db`
 after 509 offline tests (44.42 s), compileall, pip/lock/ty and source-exclusion

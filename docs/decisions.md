@@ -408,3 +408,29 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 * Retained all original and historical data and all derivative iterations.
   TECH-005 remains open; no eviction policy, dependency, remote change or F3.5
   implementation was introduced. The approved F3.5 concepts are backlog only.
+
+## F3.5A — 2026-12-01
+
+* Consolidated F3.4 in the explicitly authorized local commit
+  `88a02c5d96161dda8472b1276744c81be7323618`, after 547 tests and environment checks.
+  No remotes, publication or historical rewrite.
+* Implemented new contract/resolver/projection modules. Historical engine hash
+  files remain byte-identical; integration has separate adapter hashes.
+* Used manifest-only discovery and explicit identity selection. No automatic
+  preference by recovery count, movement result, EPV association or recency.
+* Verified exact parent dependencies and original sources before evidence reuse.
+  Temporal overlap is partial context; disjoint periods, incompatible populations,
+  anchors/configurations and original frame/clock inconsistencies are rejected.
+* Used native Streamlit controls and the existing Plotly/SVG visualization stack,
+  with only the active view rendered. No new dependency, CSS or cloud service.
+* Kept individual Recovery timing distinct from ANY/ALL timing. Visual review
+  exposed overlapping categories across candidates; added an explicit fingerprint
+  candidate selector and identity-qualified multi-candidate plotting categories.
+* Readiness matrix uses existing prior metrics; relative-target summaries apply
+  the existing circular method and separate target coverage. Four jointly
+  evaluable historical points are not conflated with eleven movement changes.
+* Preserved original domains, exact-clock cursor handoffs, SCI-008, phase-251
+  rejection, missing/censored rows and full executed configurations on return.
+* Instrumented validation and Streamlit processes separately. Manual integration
+  reference release does not evict other engine state or delete files. TECH-005
+  stays open. No future regional/playback/synchronization interface was added.

@@ -13,7 +13,7 @@ MAIN_VIEWS = ['Data Quality Inspector','Match Replay, Body Pose & Tactical Explo
 QUALITY_VIEWS = ['Match Catalog','Data Explorer','Data Integrity','Tracking Quality','Contextual Quality','Body Pose Quality']
 EXPLORER_VIEWS = ['Match Replay — F2.1','Body Pose Explorer — F2.2','Tactical Episode Explorer — F2.3']
 DEFENSIVE_VIEWS = ['Defensive Shape — F3.1', 'Defensive Breakdown — F3.2',
-                   'Defensive Recovery — F3.3', 'Defensive Readiness — F3.4']
+                   'Defensive Recovery — F3.3', 'Defensive Readiness — F3.4', 'Defensive Episode Intelligence — F3.5A']
 
 
 def render_match_section(module_name, function_name, manifest, tree, root):
@@ -78,6 +78,11 @@ def main(project_root):
         st.session_state['_nav_main_view'] = MAIN_VIEWS[2]
         st.session_state['defensive_view'] = DEFENSIVE_VIEWS[3]
         st.session_state['_nav_defensive_view'] = DEFENSIVE_VIEWS[3]
+    if st.session_state.pop('_requested_defensive_intelligence', False):
+        st.session_state['main_view'] = MAIN_VIEWS[2]
+        st.session_state['_nav_main_view'] = MAIN_VIEWS[2]
+        st.session_state['defensive_view'] = DEFENSIVE_VIEWS[4]
+        st.session_state['_nav_defensive_view'] = DEFENSIVE_VIEWS[4]
     requested = st.session_state.pop('_requested_explorer_view', None)
     if requested in EXPLORER_VIEWS:
         st.session_state['main_view'] = MAIN_VIEWS[1]
@@ -94,6 +99,10 @@ def main(project_root):
     else:
         view = main_view
     st.session_state['_active_view'] = view
+    if mid and view != DEFENSIVE_VIEWS[4] and st.session_state.get('_intelligence_origins', {}).get(mid):
+        from .intelligence_navigation import restore
+        st.button('Back to Defensive Episode Intelligence', on_click=restore,
+            args=(st.session_state, mid), key='back_intelligence')
     # Leaving replay or changing match pauses playback but preserves compatible state.
     for saved_mid,model in st.session_state.get('_replays',{}).items():
         if saved_mid!=mid or view!=EXPLORER_VIEWS[0]: model['playback'].playing=False
@@ -134,6 +143,9 @@ def main(project_root):
     elif view==DEFENSIVE_VIEWS[3]:
         from .readiness_ui import render_readiness
         render_readiness(mid,manifest,tree,root)
+    elif view==DEFENSIVE_VIEWS[4]:
+        from .intelligence_ui import render_intelligence
+        render_intelligence(mid,manifest,tree,root)
     else:
         st.subheader(view)
         st.info('Future increment — not implemented in F3.4.')
