@@ -2,6 +2,33 @@
 
 ## Current authorized scope
 
+F3.4 — Defensive Readiness Engine is authorized by the 2026-12-01 attachment.
+F3.3 was consolidated locally as `ff7835ebc6d0bee7cb35a1687ee31c99776d02db`
+after 509 offline tests (44.42 s), compileall, pip/lock/ty and source-exclusion
+audit. Read `docs/defensive-readiness-methodology.md` before implementing metrics.
+Use local SkillCorner only, existing XY and segmented Pose caches, bounded
+selected windows. Body Pose integrity verification and bounded sample/full reads
+are explicitly authorized, including previously pending real navigation tests.
+No downloads, full F1.4 reruns, rebuilding valid caches, original modifications,
+publication/remotes, F3.5 UI or F4. Preserve SCI-001–018 and TECH-001–005.
+Readiness describes posture/orientation/movement; never perception, gaze, intent,
+cognitive reaction, tactical success, biomechanical performance or a composite score.
+Validate sample integrity/geometry before bounded full-match cases. Keep exact
+versus rational frame mapping, frozen prior evidence, circular statistics,
+observation quality, hypothetical sensitivity and censoring explicit.
+All new UI in English; preserve shared navigation and portable clone execution.
+Record the approved F3.5 design backlog without implementing its interface.
+F3.4 is implemented and locally validated: 547 offline tests, 211,286 independent
+arithmetic checks, 15 bounded full cases, 18 sensitivity scenarios and 47 real
+Streamlit interactions including actual Body Pose handoffs. Six originals have
+unchanged hashes. See results-F3.4.md and external readiness-validation evidence.
+SCI-019–022 were added without resolving SCI-001–018; TECH-001–005 remain open.
+The phase-251 inconsistent frame/clock mapping is rejected, not repaired.
+F3.5 design is recorded in docs/f3.5-design-backlog.md only.
+Stop after F3.4 and await authorization. Do not execute subir_repo.bat.
+
+## Previous authorized scope: F3.3 (historical)
+
 F3.3 — Defensive Recovery Engine is authorized by the 2026-12-01 attachment and
 the user's completion of sections 19–22. F3.2 is already consolidated in local
 commit `7dfe294dbd0aa8c7b16fe2b89923ccc7f9a42f2e`; reuse it, with no history rewrite.

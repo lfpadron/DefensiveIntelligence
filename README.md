@@ -1,8 +1,45 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F3.3:** portable SkillCorner inspection, indexed replay, tactical episodes,
-defensive geometry, breakdown candidates and frozen-reference geometric recovery.
-Eligibility remains Unverified; geometric return is not tactical success.
+**Phase F3.4:** portable SkillCorner inspection, indexed replay, tactical episodes,
+defensive geometry, breakdown, geometric recovery and observable body posture.
+Eligibility remains Unverified. Posture and movement do not establish gaze,
+perception, cognitive readiness, reaction time or tactical success.
+
+## Defensive Readiness
+
+Open **Defensive Readiness — F3.4** from Tactical Episode Explorer, Breakdown or
+Recovery. Select an episode and its margins, then **Open existing local readiness
+inputs**. This verifies the local sources and opens the existing segmented Body
+Pose cache and XY index. It does not download data or reconstruct caches.
+
+Choose an original anchor (official phase, Dynamic Event, explicit frame, or a
+compatible historical Breakdown/Recovery state), a fixed team, players, pre/post
+windows and descriptive parameters. Press **Analyze selected readiness window**.
+Pre-event evidence is strictly prior; the analysis never extends the shared
+selection automatically. XY and Pose frame identifiers remain separate, and
+cross-product fallback requires verified original period and exact clock.
+
+The six views provide an orientation map, the original individual 3D skeleton,
+gap-preserving timelines, independent player comparisons, observation quality
+and controlled sensitivity, and exports. Axial orientation and estimated front
+remain distinct. Available joints, detection flags and provider error estimates
+remain separate; a player without joints is explicitly unavailable. The roster
+selector includes metadata team members, including players without observable
+posture in the window; it does not infer an active lineup. No readiness score,
+player ranking or universal performance threshold is produced.
+
+Body Pose and Match Replay accept the shared interval, player and exact cursor
+when available, with **Back to Defensive Readiness**. The existing real
+Breakdown/Recovery → Body Pose handoffs were exercised in F3.4. Eight CSVs,
+summary/configuration JSON, a checksum manifest and optional original-frame SVGs
+are stored only in the external cache. Parameters and views reuse bounded loaded
+observations; TECH-005 (memory/eviction policy) remains open.
+
+See [methodology](docs/defensive-readiness-methodology.md),
+[engine and quality](docs/defensive-readiness-engine.md),
+[integration](docs/defensive-readiness-integration.md),
+[validation](results-F3.4.md), and the approved
+[F3.5 backlog](docs/f3.5-design-backlog.md), which is documentation only.
 
 ## Defensive Recovery
 
@@ -31,8 +68,8 @@ the real F3.3 validation. Period/source limits and gaps remain censored.
 
 Open Shape, Breakdown, Match Replay or the tactical catalog while retaining
 compatible state. Replay/Shape show **Back to Defensive Recovery** for the shared
-recovery interval. Pose routing requires an already-open explorer and was tested
-with fixtures only; no Pose files are opened by Recovery.
+recovery interval. Pose routing requires an already-open explorer; its real
+transfer was subsequently verified in F3.4. Recovery itself does not open Pose.
 
 **Exports** produces six CSVs, summary/configuration JSON and a hash manifest in
 the external cache. A selected-candidate export adds the common episode envelope

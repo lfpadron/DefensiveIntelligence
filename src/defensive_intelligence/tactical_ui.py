@@ -49,6 +49,13 @@ def clear(mid):
 
 def explorer_toolbar(mid):
     """Available even before an engine opens, so a missing product never traps navigation."""
+    readiness = st.session_state.get('_readiness_origins', {}).get(mid)
+    if readiness:
+        from .episode_selection import parse_selection
+        shared = st.session_state.get('_episode_selections', {}).get(mid)
+        if shared and parse_selection(shared).token == readiness.get('navigation_token'):
+            from .readiness_ui import request_readiness
+            st.button('Back to Defensive Readiness', on_click=request_readiness, args=(mid,), key='back_readiness')
     recovery = st.session_state.get('_recovery_origins', {}).get(mid)
     if recovery:
         from .episode_selection import parse_selection
@@ -300,6 +307,9 @@ def render_summary(runtime, state, row):
         if st.button('Open Defensive Breakdown', disabled=not row['selectable'] or 'xy' not in runtime.databases, key='official_open_breakdown'):
             from .breakdown_ui import request_breakdown
             request_breakdown(runtime.mid, selection_for_episode(row, state['before'], state['after'])); st.rerun()
+        if st.button('Open Defensive Readiness', disabled=not row['selectable'], key='official_open_readiness'):
+            from .readiness_ui import request_readiness
+            request_readiness(runtime.mid, selection_for_episode(row, state['before'], state['after'])); st.rerun()
         if st.button('Inspect indexed window', disabled=not row['selectable']):
             for domain in ('xy', pose_scope):
                 try:

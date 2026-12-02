@@ -52,3 +52,15 @@ references, requested/effective windows, separate temporal anchors and peaks,
 combined and independent indicator states, censoring, metrics, observation quality
 and original context. `authorized_selection` remains separate from the narrower
 observed navigation interval. See [integration](defensive-recovery-integration.md).
+
+## Additive F3.4 product
+
+The common schema remains **1.0.0**, with `product="Defensive Readiness"` and a
+separate product schema 1.0.0. The adapter lives in `readiness_navigation.py`;
+historical contract code/hashes are unchanged. An authorized EpisodeSelection,
+optional candidate/recovery identity, fixed team, player IDs, original EventAnchor,
+executed configuration, independent orientation/stance/movement evidence,
+observation quality, censoring and original-source provenance are retained.
+`anchor_frame_domain` and `pose_frame_domain` are distinct. An exact-clock cursor
+handoff cannot substitute a nearest frame. Recovery and candidates are optional.
+See [F3.4 integration](defensive-readiness-integration.md).

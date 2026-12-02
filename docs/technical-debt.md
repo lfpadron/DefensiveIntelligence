@@ -74,3 +74,29 @@ permission to read outside the authorized horizon.
 Windows local execution and a different working directory were tested. A clean
 Linux/macOS clone/CI deployment and actual Body Pose navigation remain untested.
 No claim of real-time playback throughput is made. Prior issues remain unchanged.
+
+## F3.4 update — 2026-12-01
+
+TECH-001–005 remain **OPEN**. The real pending Breakdown/Recovery → Body Pose
+handoffs were exercised in F3.4, but the separate interruption, throughput,
+platform and memory issues are not closed. No automatic memory eviction, cache
+deletion, original cleanup or full-match reprocessing was added.
+
+The final full validation process peaked at 2,057,666,560 bytes (about 1.92 GiB);
+the sample process at 1,073,733,632 bytes. The final source/reuse audit peaked at
+651,923,456 bytes. These are process-lifetime working-set peaks, not isolated
+per-function allocations. Retaining multiple scenario results and raw selected
+observations is material. The 128 MiB serialized-result cap is not a RAM cap.
+
+The final inventory retained 78 Readiness result folders, of which 39 matched
+the final implementation at audit time. Readiness analyses occupied 710,199,793
+bytes and exports 423,285,012 bytes, including earlier implementation iterations.
+Existing Pose replay storage was 702,908,830 bytes and XY index storage 9,404,885
+bytes. No originals or historical derivatives were removed. See the external
+`readiness-validation/2026-12-01/final-audit.json` for the full inventory.
+
+Warm in-memory analysis reused without original observation reads (~0.003 s);
+the existing index query remains separate (~0.13 s for the selected full window).
+Disk result loading (~0.35 s) parses a 26.2 MB derivative. Long-session resource
+policy and FPS optimization remain future work. Linux/macOS clean-clone/remote
+CI execution was not performed or implied by Windows validation.

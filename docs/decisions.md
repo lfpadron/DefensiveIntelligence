@@ -378,3 +378,33 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 * Validate real cases only on match 1925299. Block transfers, Pose/archive reads,
   raw XY reads after input verification, index rebuilding and historical reruns.
   Preserve all older derivative iterations; TECH-005 remains open.
+
+## F3.4 — 2026-12-01
+
+* Consolidated F3.3 locally as `ff7835ebc6d0bee7cb35a1687ee31c99776d02db`
+  after its 509 tests and baseline checks. No history rewrite or publication.
+* Defined Readiness methodology before implementing metrics. Reviewed the pinned
+  official tutorial and `src/features/pose_orientation.py`; preserve its +90°
+  labeled shoulder convention as an estimate, not gaze or verified anatomy.
+* Kept axial/directional domains distinct and used circular statistics. The
+  0.5 s retrospective request uses a reported 0.48 s supported endpoint span at
+  25 Hz. No original smoothing, nearest-frame synchronization or automatic sign
+  selection by ball/motion was adopted.
+* Used only verified local originals and existing indexed/segmented caches,
+  validating the sample first. Kept historical analytical engines and common
+  contract hashes unchanged. Extended the common product through a new adapter.
+* Preserved the phase-251 mapper rejection caused by regressed original Pose
+  clocks; validated a bounded consistent Pose interval separately. Unassigned
+  empty frames remain unassigned. No correction or period assignment was invented.
+* Exposed required joints, detection, source p90, perturbation scenarios and true
+  unknown error as different concepts. No quality weight or composite score.
+* Used native Streamlit forms, persisted state and existing Plotly/SVG skeletons.
+  Real browser inspection led to an available-posture initial player and explicit
+  absence message, plus a guard against rendering a null JSON object. This affects
+  presentation only and does not drop unavailable observations from analysis.
+* Preserved equivalent timestamp spellings during navigation, distinguished a
+  transient first threshold crossing from the onset of a confirmed run, and
+  instrumented anatomical, temporal, movement, sensitivity and indexed-access time.
+* Retained all original and historical data and all derivative iterations.
+  TECH-005 remains open; no eviction policy, dependency, remote change or F3.5
+  implementation was introduced. The approved F3.5 concepts are backlog only.

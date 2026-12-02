@@ -73,6 +73,11 @@ def main(project_root):
         st.session_state['_nav_main_view'] = MAIN_VIEWS[2]
         st.session_state['defensive_view'] = DEFENSIVE_VIEWS[2]
         st.session_state['_nav_defensive_view'] = DEFENSIVE_VIEWS[2]
+    if st.session_state.pop('_requested_defensive_readiness', False):
+        st.session_state['main_view'] = MAIN_VIEWS[2]
+        st.session_state['_nav_main_view'] = MAIN_VIEWS[2]
+        st.session_state['defensive_view'] = DEFENSIVE_VIEWS[3]
+        st.session_state['_nav_defensive_view'] = DEFENSIVE_VIEWS[3]
     requested = st.session_state.pop('_requested_explorer_view', None)
     if requested in EXPLORER_VIEWS:
         st.session_state['main_view'] = MAIN_VIEWS[1]
@@ -126,7 +131,10 @@ def main(project_root):
     elif view==DEFENSIVE_VIEWS[2]:
         from .recovery_ui import render_recovery
         render_recovery(mid,manifest,tree,root)
+    elif view==DEFENSIVE_VIEWS[3]:
+        from .readiness_ui import render_readiness
+        render_readiness(mid,manifest,tree,root)
     else:
         st.subheader(view)
-        st.info('Future increment — not implemented in F3.3.')
+        st.info('Future increment — not implemented in F3.4.')
     remember_results(mid)

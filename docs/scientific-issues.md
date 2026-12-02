@@ -84,3 +84,22 @@ SCI-001–016 remain **OPEN**. No historical counts or eligibility are changed.
 |---|---|---|---|---|
 | SCI-017 — OPEN | The same two historical candidates produce different geometric return/confirmation states under symmetric tolerance, ANY/ALL and persistence; an undershoot can exceed 100% scalar recovery while failing a symmetric band | Geometric return to one frozen reference does not establish restored tactical organization or reduced danger; observation/composition can also condition geometry | Keep independent indicators/peaks, exact parameters, signed timings, quality warnings and unclipped ratios; never optimize against EPV or label tactical success | Independently specified football interpretation and external validation under a future scientific authorization |
 | SCI-018 — OPEN | Candidate B has only 4.8 s after its representative peak inside the authorized interval; all 16 ALL scenarios are selection-censored without combined return | Finite follow-up cannot establish that recovery never occurred; first observed return after a gap does not identify crossing time | Export requested/effective horizons, positive evidence separately from censoring, and crossing/start uncertainty; no automatic extension or survival-model inference | Explicitly authorized follow-up and an independently justified observation/censoring model |
+
+## F3.4 update — 2026-12-01
+
+SCI-001–018 remain **OPEN**. Original counts, labels and eligibility are unchanged.
+Observable orientation is now authorized; gaze, cognition and tactical effectiveness
+remain outside scope. This does not retroactively change earlier scope statements.
+
+| ID | Evidence | Potential impact | Provisional treatment | Future resolution criterion |
+|---|---|---|---|---|
+| SCI-019 — OPEN | Official tutorial defines estimated shoulder front by left→right rotated +90°; hip/shoulder labels and projected geometry can disagree or degenerate | Anatomical front is an estimate, not independently verified facing, visual access or gaze | Preserve axial-only policy, independent pair metrics and ambiguous sign/resultants; never choose front using ball, opponent or future motion | Independent anatomical reference and explicit convention/label validation |
+| SCI-020 — OPEN | At 25 Hz, finite differences amplify jitter; 2/5 cm hypothetical joint perturbations change some angular metrics materially while a common translation preserves them | Raw rates and short-window reorientation can reflect estimation variability; provider p90 is not a calibrated error distribution | Retain originals, explicit retrospective spans, controlled seed/pattern/magnitude and unavailable states; no confidence score or original smoothing | Independently calibrated correlated joint-error model and validated temporal interpretation |
+| SCI-021 — OPEN | Operational movement states depend on prior coverage, speed/turn threshold, persistence, pre-existing movement and finite follow-up | An observed change or delay can be mistaken for attention, perception, preparedness or cognitive reaction | Separate first crossing, confirmed-run start and confirmation; export prior-only baseline and censoring; no ranking or optimized thresholds | Separately authorized scientific protocol with independent behavioral evidence |
+| SCI-022 — OPEN | Real Pose frames 75601/75602 in period 1 have regressed clocks; period 1 and 2 also share clock 2900 s at different original frames | Naive clock-only joins or forced phase conversion can create false continuity or simultaneity | Preserve periods and original identifiers; reject inconsistent whole-phase transfer; validate bounded consistent observations and keep empty/unassigned frames unevaluable | Provider clarification and independently validated time/period contract; no automatic source correction |
+
+Real phase-4 metadata-team analysis includes 16 delivered player identities;
+eight have no evaluable torso orientation in that five-second window. Membership
+and delivered XY do not certify an active eleven. Their missing posture is not
+zero orientation or poor preparation. No historical population difference is
+reinterpreted as temporal recovery. SCI-009/010/011/013/014 remain applicable.

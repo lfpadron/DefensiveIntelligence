@@ -148,6 +148,9 @@ def render_recovery(mid, manifest, tree, root):
     st.warning(candidate['summary']['interpretation'])
     st.json(dict(summary=candidate['summary'], window=candidate['window']), expanded=False)
     extension_ui(mid, model, candidate)
+    if st.button('Open Defensive Readiness', key='recovery_open_readiness'):
+        from .readiness_ui import request_readiness
+        request_readiness(mid, result['selection'], candidate_id=candidate['candidate_id'], parent=model['parent'], recovery=result); st.rerun()
     with st.container(horizontal=True):
         for label, target in [('Open Defensive Shape', 'shape'), ('Open Defensive Breakdown', 'breakdown'), ('Open in Match Replay', 'replay'), ('Open in Body Pose Explorer', 'pose'), ('Back to Tactical Episode Explorer', 'catalog')]:
             available = bool(candidate['timeline']) if target in ('shape', 'replay', 'pose') else True

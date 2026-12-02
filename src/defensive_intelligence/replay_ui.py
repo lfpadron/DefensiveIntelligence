@@ -98,6 +98,8 @@ def _replay_controls(model, root):
     if signature!=model['signature']:
         model.update(signature=signature,position=0,exports=None)
         model['playback'].playing=False
+    from .readiness_navigation import apply_cursor
+    apply_cursor(model, rows)
     if not rows: st.info('No original records in this interval.'); return
     with st.expander('Visual layers and players',expanded=False):
         labels = {pid:f"{p.get('short_name') or p.get('last_name','Player')} · #{p.get('number','?')} · {pid}" for pid,p in engine.players.items() if pid is not None}

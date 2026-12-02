@@ -247,6 +247,9 @@ def render_result(mid, model, root):
                     try: navigate(mid, target, candidate); st.rerun()
                     except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
         st.caption('Body Pose navigation is available only for an already-open explorer. F3.2 never opens Pose files or prepares its cache.')
+        if st.button('Open Defensive Readiness', key='breakdown_open_readiness'):
+            from .readiness_ui import request_readiness
+            request_readiness(mid, result['selection'], candidate_id=chosen, parent=result); st.rerun()
         if st.button('Open Defensive Recovery', key='breakdown_open_recovery'):
             try:
                 from .recovery_ui import open_from_breakdown

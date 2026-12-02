@@ -32,7 +32,7 @@ def render_pose_explorer(mid,manifest,tree,root):
     st.caption('Local SkillCorner Body Pose · 25 Hz original frames · independent XY and 3D joints · Eligibility: Unverified')
     view_name=streamlit.segmented_control('Pose view',['Individual 3D','Collective','Motion sequence'],
         format_func=lambda v:{'Individual 3D':'Player skeleton (3D)','Collective':'Full pitch','Motion sequence':'Player motion'}[v],
-        default='Individual 3D',key=f'pose_view_{mid}',persist_state='session',width='stretch') or 'Individual 3D'
+        default=None if f'pose_view_{mid}' in streamlit.session_state else 'Individual 3D',key=f'pose_view_{mid}',persist_state='session',width='stretch') or 'Individual 3D'
     st.caption('Player skeleton (3D) shows one player: choose Individual player below, drag to rotate, and scroll to zoom.')
     full_path=local_path(mid,'pose',manifest,root)
     scope_key=f'pose_source_{mid}'
@@ -126,6 +126,8 @@ def _controls(model,root,view_name):
         if view_name=='Individual 3D' and episode_rows is None:
             model['position']=next((i for i,r in enumerate(rows) if r.get('joints',0)>0),0)
             if model['position']:st.caption('Opened the first frame with joint data inside this interval.')
+    from .readiness_navigation import apply_cursor
+    apply_cursor(model, rows)
     if not rows:
         st.info('No original pose frames in this interval. The sample covers only a short interval; choose full and open its prepared cache to inspect other moments.')
         return
