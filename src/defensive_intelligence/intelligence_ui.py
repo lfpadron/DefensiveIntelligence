@@ -17,10 +17,10 @@ def model_for(mid):return st.session_state.setdefault('_intelligence',{}).setdef
 
 
 def open_evidence(mid,model,manifest,tree,root):
-    from .shape_runtime import ShapeRuntime
+    from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
     from .pose_replay_engine import verified_source
     from .catalog import local_path
-    shape=st.session_state.get('_shapes',{}).get(mid,{}).get('runtime') or ShapeRuntime(mid,manifest,tree,root)
+    shape=st.session_state.get('_shapes',{}).get(mid,{}).get('runtime') or ShapeRuntime(mid,manifest,tree,root,catalog_pin=st.session_state.get('_catalog_pin'))
     sources=dict(shape.sources);stamps={}
     for kind in ('pose','pose_sample'):
         path=local_path(mid,kind,manifest,root)
@@ -105,8 +105,11 @@ def render_intelligence(mid,manifest,tree,root):
                 if evidence['breakdown'].get('status') in (COMPATIBLE,PARTIAL) and not b.get('candidates'):
                     evidence['recovery']=dict(engine='recovery',status=NOT_APPLICABLE,reasons=['Executed Breakdown has no candidates'])
                 if b.get('candidates'):model['candidate_ids']=list(dict.fromkeys(model.get('candidate_ids',[])+[c['candidate_id'] for c in b['candidates']]))
-                moments=build_moments(request,model['shape'].data['episodes'],evidence)
-                model.update(request=request,evidence=evidence,moments=moments,timeline=integrated_timeline(evidence,moments,request),official=official,exports=None)
+                from .episode_runtime import digest
+                token=(digest(request.plain()),tuple((e,id(r)) for e,r in evidence.items()))
+                if model.get('_timeline_token')!=token:
+                    moments=build_moments(request,model['shape'].data['episodes'],evidence)
+                    model.update(request=request,evidence=evidence,moments=moments,timeline=integrated_timeline(evidence,moments,request),official=official,exports=None,_timeline_token=token)
                 model['measurements'].append(dict(stage='Load selected results',loads=model['resolver'].loads,seconds=time.perf_counter()-started,**memory_snapshot()))
     evidence=model['evidence']
     if not evidence:st.info('No executed results selected. Choose identities and load them explicitly.');return

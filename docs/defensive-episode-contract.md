@@ -92,3 +92,14 @@ combination. A population or source-scope change never relabels loaded evidence.
 Partial intervals retain their executed context and unavailable observations.
 See tactical-workbench-state.md and workbench-playback.md. No F3 engine or
 historical integration result is changed by graphical player/region selection.
+
+## F3.6B operational extension
+
+The scientific selection, population, reference, anchor and censoring contracts
+remain unchanged. Catalog receipt v2, ArtifactReference v2, ResourceProfile and
+TaskIdentity/checkpoint are separate operational contracts. A portable artifact has
+its own representation identity and checksum while retaining its scientific key.
+Profile and runtime location never enter that scientific key. See
+[operational contracts](f3.6b-operational-contracts.md) for verification, ownership,
+invalidation, release and legacy compatibility. A changed catalog pin releases
+incompatible session models; it does not rewrite an executed result's receipt.

@@ -4,7 +4,7 @@ import json
 from dataclasses import asdict, replace
 import streamlit as st
 from .breakdown_ui import model_for as breakdown_model, request_breakdown
-from .breakdown_runtime import BreakdownRuntime
+from .managed_runtime import VerifiedBreakdownRuntime as BreakdownRuntime
 from .recovery_runtime import RecoveryRuntime
 from .recovery_contracts import RecoveryConfig, workflow_status, ANCHORS
 from .recovery_windows import plan, bounds
@@ -68,8 +68,8 @@ def render_recovery(mid, manifest, tree, root):
         if 'runtime' in source: model['runtime'] = RecoveryRuntime(source['runtime'])
         elif st.button('Open local XY inputs for recovery', key='recovery_open_xy'):
             try:
-                from .shape_runtime import ShapeRuntime
-                shape = ShapeRuntime(mid, manifest, tree, root); source['runtime'] = BreakdownRuntime(shape)
+                from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
+                shape = ShapeRuntime(mid, manifest, tree, root, catalog_pin=st.session_state.get('_catalog_pin')); source['runtime'] = BreakdownRuntime(shape)
                 model['runtime'] = RecoveryRuntime(source['runtime'])
             except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
     if 'runtime' not in model:

@@ -133,3 +133,16 @@ No new uncertainty/degradation experiment, parameter search, multi-match inferen
 or outcome classification was performed. F4.1–F4.4 and Data Quality Requirements /
 Sensitivity Map are proposals only; original observations are not ground truth,
 sensitivity ranges are not confidence intervals, and frames/joints are dependent.
+
+## F3.6B update — 2026-12-03
+
+SCI-001–023 remain **OPEN**, without new scientific conclusions. Exact equality of
+the four historical engines and all three operational profiles establishes bounded
+technical reproducibility only. Preserve candidate A's uncertain onset, candidate
+B's available-horizon censoring, unconfirmed combined recovery, Readiness missing
+and non-evaluable states, SCI-008 sample/full distinction and phase-251 clock/frame
+conflict. Existing historical evidence and hashes remain intact; no new experiment
+on those alternate cases was run. Scientific Evidence Inspector and Data Gap
+Analysis are documented future F4 concepts, not executable features or confidence
+scores. “No determination can be made from the available evidence.” remains a valid
+prospective outcome with a documented reason, not an optimization failure.

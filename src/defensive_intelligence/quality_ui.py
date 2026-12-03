@@ -61,7 +61,7 @@ def render_asset(selected, manifest, tree, cache, view):
                            "Path / file": rel or "—", "Size on disk (MB)": round(path.stat().st_size / 1_000_000, 2) if path and path.is_file() else None})
     st.dataframe(pd.DataFrame(asset_rows), hide_index=True, width="stretch")
 
-    available_types = [k for k in KINDS if remote_status(selected, k, manifest, tree) is not False or (local_path(selected, k, manifest, cache) and local_path(selected, k, manifest, cache).exists())]
+    available_types = [k for k in KINDS if remote_status(selected, k, manifest, tree) is not False or ((asset_path := local_path(selected, k, manifest, cache)) is not None and asset_path.exists())]
     if not available_types:
         st.warning("No assets reported for this match. Refresh online catalog.")
         st.stop()

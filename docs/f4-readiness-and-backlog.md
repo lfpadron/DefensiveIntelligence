@@ -1,5 +1,11 @@
 # F4 readiness and scientific backlog — proposal only
 
+F3.6B update: single-task identities, verified checkpoints, cancellation/resume,
+resource profiles and KEEP-only inventory now provide bounded operational building
+blocks. They do not authorize a batch or validate scientific hypotheses. The
+scientific protocol, aggregation, dependence model and eligibility decisions below
+remain future work. No additional uncertainty/degradation experiment was executed.
+
 F3.6A does not authorize F4, additional matches or new downloads. The reference
 match remains **Unverified**. One bounded phase and one laptop cannot establish
 whole-match throughput, multi-match RAM demand or generalizability. No linear
@@ -70,3 +76,38 @@ Record plausible improvements to source coverage, timestamps, joint estimates an
 provider documentation as evidence-backed requests, not automatic source repairs.
 
 Approval of F3.6B optimization would not authorize these experiments or downloads.
+
+## Scientific Evidence Inspector — future F4.3/F4.4
+
+Each finding should expose the research question, hypothesis, protocol and version,
+source identities/revisions, effective sample and population, executed configuration,
+result, justified statistical uncertainty, sensitivity, effective coverage,
+synchronization limits, methodological limits, reproducibility and improvement
+opportunities. Evidence and Workbench links must return to the exact supporting
+episode, population, frame domain and analysis identity. F4.1 must define dependence,
+denominators, inclusion/exclusion and decision rules before evidence is summarized.
+
+Proposed states: SUPPORTED, CONTRADICTED, INCONCLUSIVE, INSUFFICIENT_DATA,
+REQUIRED_DATA_MISSING, NOT_IDENTIFIABLE and NOT_EVALUATED. These are not determined
+by a single quality threshold or a global confidence score. Lack of favorable
+evidence is not automatically contradictory evidence. Sensitivity is not a
+confidence interval. Findings must retain positive, negative and inconclusive
+evidence and distinguish sampling uncertainty from limitations of measurement.
+
+**“No determination can be made from the available evidence.”** is a scientifically
+valuable outcome, with its reason and required evidence visible rather than hidden.
+
+## Data Gap Analysis — future F4.3/F4.4
+
+For an unresolved question record missing variables, effective-coverage gaps,
+measurement and synchronization limits, design/identifiability constraints,
+desired information or experiment, expected benefit and remaining limitations.
+More data does not by itself establish validity; a proposed improvement is not a
+proven causal explanation. Link each gap to the evidence it restricts and to a
+concrete future protocol or provider request, never an automatic repair of originals.
+
+F4.2 must assess positive and negative examples, effective coverage, within-match
+and between-episode dependence and generalization before pooling. F4.4 maintains a
+discovery catalog with favorable, contrary, inconclusive and unanswerable findings,
+limitations, data-improvement proposals and exact Workbench traceability. Neither
+the Inspector nor Gap Analysis is implemented or empirically evaluated in F3.6B.

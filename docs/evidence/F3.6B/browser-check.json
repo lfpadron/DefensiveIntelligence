@@ -1,0 +1,15 @@
+{
+  "views": [
+    "Tactical View",
+    "Orientation View",
+    "Regional Pose View",
+    "Individual Analysis"
+  ],
+  "clockDomains": "XY 296 / Pose 740 at 28.600s",
+  "speeds": [
+    1,
+    4
+  ],
+  "ecoMeasuredHz": 1.05,
+  "logs": []
+}

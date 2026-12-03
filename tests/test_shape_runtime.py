@@ -73,7 +73,7 @@ def test_app_shape_catalog_replay_roundtrip_and_visual_only_reuse(contextual_inp
     root = setup_catalog(contextual_inputs); runtime = local_runtime(contextual_inputs)
     monkeypatch.chdir(tmp_path)
     with patch('defensive_intelligence.shape_ui.ShapeRuntime', return_value=runtime), \
-         patch('defensive_intelligence.shape_runtime.ShapeRuntime', return_value=runtime), \
+         patch('defensive_intelligence.managed_runtime.ManagedShapeRuntime', return_value=runtime), \
          patch.object(runtime, 'analyze', wraps=runtime.analyze) as calculated:
         at = AppTest.from_file(str(APP), default_timeout=30).run()
         at.selectbox(key='selected_match_id').set_value('11').run()

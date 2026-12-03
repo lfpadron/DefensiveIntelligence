@@ -462,3 +462,28 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 * Classified the 168 actual typing findings as triage, not confirmed runtime bugs. New diagnostics receive focused tests and scoped typing. No historical engines are edited to silence warnings.
 * Registered the official slogan, three narratives, one-data/one-engine principle, proposed Eco/Balanced/Performance profiles, F3.6B matrix and F4.1–F4.4 backlog. Coaching Stories stays OPTIONAL F6; no optimization or future scientific work started.
 * Final privacy inspection identified machine-local quality provenance (TECH-008). After exact comparison, normalized only `quality_reference.folder` in two new diagnostic copies and marked their manifests diagnostic-only/non-reusable. Historical results remain untouched; the new evidence tree has no personal path findings.
+# F3.6B decisions — 2026-12-03
+
+- Keep all 38 protected analytical files unchanged. Add preparation, verification,
+  portability and resource adapters; do not create a second numerical engine.
+- Explicitly pin the historical catalog by identity and payload checksum. Ambiguity
+  is an actionable state, never resolved by filesystem timestamp.
+- Rehash derivative dependencies at explicit analysis/load boundaries, including
+  same-timestamp edits; reuse parsed parents only after validation. Original-source
+  full hashes are verified at opening and audit boundaries, not every cursor action.
+- Coalesce one integrated timeline per changed evidence family. Reuse projections
+  only while their request and verified artifact identity remain compatible.
+- Preserve the approved return-to-match behavior with one inactive return context,
+  two retained matches maximum. Clear inactive observation caches; release the oldest
+  context on a third match. Explicit release removes all session model aliases.
+  The first immediate-drop policy failed seven regression checks and was corrected.
+- Two historical test mocks now target the preparation adapter; their behavioral
+  assertions remain unchanged. No original test or acceptance criterion was removed.
+- Portable Readiness v2 initially duplicated the complete per-frame payload and
+  measured 10.206 s in the first worker. Version 2.1 exports small portable provenance
+  with the existing scientific tables. Its paired measurement verifies identical
+  table/configuration checksums. Preserve the first diagnostic export as evidence.
+- Single-task checkpoint location is separate from DATA-relative artifact resolution.
+  Cancellation survives reopening; completion rechecks an external cancellation.
+- No extra profiler run, numerical precision reduction, scientific parameter search,
+  persistent deletion policy, multi-match executor, F4/F6 implementation or publication.

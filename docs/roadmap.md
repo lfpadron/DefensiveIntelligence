@@ -6,7 +6,7 @@
 | F3.5A | Defensive Episode Intelligence | Consolidated locally; immutable independent evidence |
 | F3.5B | Tactical Workbench — Single Screen | Visually approved; consolidated locally as d16d212 |
 | F3.6A | Resource Characterization & Scientific Readiness Audit | Current diagnostic increment; no optimization or scientific change |
-| F3.6B | Evidence-based Optimization | Proposal only; separate authorization required |
+| F3.6B | Targeted Optimization & Scientific Readiness | Authorized bounded implementation; see results-F3.6B.md. F4 remains separate. |
 | F4.1 | Scientific Protocol & Hypotheses | Proposed protocol, populations, denominators and uncertainty |
 | F4.2 | Multi-match Evaluation | Proposed; source authorization and eligibility required |
 | F4.3 | Uncertainty & Robustness Evaluation | Proposed controlled degradation; reference observations are not ground truth |

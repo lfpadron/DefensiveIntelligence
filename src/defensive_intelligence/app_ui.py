@@ -61,6 +61,26 @@ def main(project_root):
         mid = render_match_selector(matches)
     match = next((m for m in matches if str(m['id'])==mid),None)
     render_selected_match(match,manifest,root)
+    from .operational_profiles import PROFILES,profile
+    from .session_resources import maintain_session,release_session
+    from .catalog_selection import discover
+    resource_name=st.session_state.get('_resource_profile',profile().name)
+    if mid:
+        with st.sidebar.expander('Resource settings'):
+            resource_name=st.selectbox('Resource profile',list(PROFILES),index=list(PROFILES).index(profile().name),key='_resource_profile',persist_state='session')
+            st.caption('Operational limits only. Scientific parameters and precision are unchanged.')
+            options,_=discover(root,mid)
+            pin=st.selectbox('Episode catalog pin',[None]+[r['pin'] for r in options],
+                format_func=lambda value:'Unique compatible catalog or official phases' if value is None else value[:12]+' · '+value[65:77],
+                key='_catalog_choice_'+mid,persist_state='session')
+            applied=st.session_state.setdefault('_applied_catalog_pins',{})
+            previous=applied.get(mid,pin)
+            if previous!=pin:release_session(st.session_state,mid)
+            st.session_state['_catalog_pin']=pin;applied[mid]=pin
+            if st.button('Release session memory',key='_release_session_memory'):
+                count=release_session(st.session_state)
+                st.success(f'Released {count} session model references. Reopen local evidence when needed.')
+    maintain_session(st.session_state,mid,resource_name)
     remember_results(mid)
     if st.session_state.pop('_requested_defensive_shape', False):
         st.session_state['main_view'] = MAIN_VIEWS[2]
@@ -168,3 +188,4 @@ def main(project_root):
         st.subheader(view)
         st.info('Future increment — not implemented in F3.4.')
     remember_results(mid)
+    maintain_session(st.session_state,mid,resource_name)

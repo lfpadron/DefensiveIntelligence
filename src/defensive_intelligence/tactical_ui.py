@@ -198,9 +198,9 @@ def render_tactical(mid, manifest, tree, root):
     if st.button('Open catalog for Defensive Shape', disabled=not ready,
                  help='Verify existing XY/context inputs and reuse the catalog. Body Pose is not opened.'):
         try:
-            from .shape_runtime import ShapeRuntime
+            from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
             with st.spinner('Opening the XY-only catalog session...'):
-                runtime = ShapeRuntime(mid, manifest, tree, root)
+                runtime = ShapeRuntime(mid, manifest, tree, root, catalog_pin=st.session_state.get('_catalog_pin'))
             state['runtime'] = runtime; state['exports'] = None; state['windows'] = {}
             shape = st.session_state.setdefault('_shapes', {}).setdefault(mid, {})
             shape['runtime'] = runtime; shape.pop('bundle', None); shape.pop('exports', None)

@@ -5,7 +5,7 @@ from dataclasses import asdict
 import time
 import streamlit as st
 from .breakdown_contracts import BreakdownConfig, ReferenceConfig, Threshold, INDICATORS, REFERENCE_MODES, from_plain
-from .breakdown_runtime import BreakdownRuntime
+from .managed_runtime import VerifiedBreakdownRuntime as BreakdownRuntime
 from .breakdown_exports import export_breakdown
 from .breakdown_graphics import timeline_figure, catalog_rows
 from .breakdown_navigation import publish_for_view, restore_parent, shape_view
@@ -140,8 +140,8 @@ def render_breakdown(mid, manifest, tree, root):
     if model.get('runtime') is None and existing is not None: model['runtime'] = BreakdownRuntime(existing)
     if st.button('Open local XY inputs', key='breakdown_open_xy', type='primary'):
         try:
-            from .shape_runtime import ShapeRuntime
-            shape = ShapeRuntime(mid, manifest, tree, root); model['runtime'] = BreakdownRuntime(shape)
+            from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
+            shape = ShapeRuntime(mid, manifest, tree, root, catalog_pin=st.session_state.get('_catalog_pin')); model['runtime'] = BreakdownRuntime(shape)
             # A newly verified source set must not display a result from an older
             # runtime, even when match/selection/configuration happen to match.
             for field in ('result', 'bundle', 'saved', 'saved_labels'): model.pop(field, None)

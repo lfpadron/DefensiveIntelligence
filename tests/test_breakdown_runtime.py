@@ -116,7 +116,7 @@ def click(at, label):
 def test_app_candidate_roundtrip_parameters_exports_and_reset(breakdown_inputs):
     setup_catalog(breakdown_inputs); shape, _ = prepared(breakdown_inputs)
     with patch('defensive_intelligence.shape_ui.ShapeRuntime', return_value=shape), \
-         patch('defensive_intelligence.shape_runtime.ShapeRuntime', return_value=shape), \
+         patch('defensive_intelligence.managed_runtime.ManagedShapeRuntime', return_value=shape), \
          patch.object(shape, 'analyze', wraps=shape.analyze) as geometry:
         at = AppTest.from_file(str(APP), default_timeout=30).run()
         at.selectbox(key='selected_match_id').set_value('11').run(); view(at, 'Tactical Episode Explorer — F2.3')

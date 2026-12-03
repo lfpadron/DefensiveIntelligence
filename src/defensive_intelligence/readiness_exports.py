@@ -7,8 +7,14 @@ from .episode_runtime import digest
 from .shape_exports import csv_bytes
 
 
-def export_readiness(result, root, visuals=None):
-    started = time.perf_counter(); identity = dict(analysis=result['cache_key'], export_version='1.0.0')
+def export_readiness(result, root, visuals=None, *, source_root=None):
+    from .artifact_contracts import export_portable
+    # Existing tables/configuration already carry the scientific observations.
+    # Export the portable provenance separately, without duplicating that large payload.
+    provenance={k:result[k] for k in ('cache_key','identity','sources','selection','quality_reference') if k in result}
+    provenance['representation_kind']='readiness-provenance; scientific observations are in the accompanying tables'
+    portable=export_portable(provenance,source_root or root,destination=root)
+    started = time.perf_counter(); identity = dict(analysis=result['cache_key'], export_version='2.1.0',portable_artifact=portable.artifact_id)
     folder = root/'derived'/'defensive-readiness-exports'/digest(identity); folder.mkdir(parents=True, exist_ok=True)
     families = {n: [] for n in ('by-frame', 'by-player', 'orientation', 'stance', 'movement', 'sensitivity', 'observation-quality', 'context')}
     for row in result['by_frame']:
@@ -39,6 +45,7 @@ def export_readiness(result, root, visuals=None):
     for name, data in files.items():
         part = folder/(name+'.part'); part.write_bytes(data); part.replace(folder/name)
     write_json_atomic(folder/'manifest.json', dict(complete=True, identity=identity, provenance=result['identity'],
+        portable_artifact=portable.plain(),
         selected_players=result['players'], authorized_selection=result['selection'], analytical_window=result['window'],
         anchor=result['anchor'], semantics=result['semantics'],
         units=dict(coordinates='m', p90_mae_cm='cm, provider estimate; not SD', angles='degrees', speed='m/s', angular_rate='degrees/s, noise-sensitive', clock='microseconds'),

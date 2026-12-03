@@ -58,7 +58,7 @@ def open_pending(mid,manifest,tree,root):
     pending: dict[str,Any]=dict(pending)
     state: WorkbenchState=pending['state'];old=st.session_state.get('_workbenches',{}).get(mid)
     reusable=old and type(old['runtime']) is WorkbenchRuntime and old['runtime'].selection.token==parse_selection(state.selection).token
-    runtime=old['runtime'] if reusable else WorkbenchRuntime(mid,manifest,tree,root,state.selection,shape=pending['shape'] or (old['runtime'].shape if old else None),pose=pending['pose'] or (old['runtime'].pose if old else None))
+    runtime=old['runtime'] if reusable else WorkbenchRuntime(mid,manifest,tree,root,state.selection,catalog_pin=st.session_state.get('_catalog_pin'),shape=pending['shape'] or (old['runtime'].shape if old else None),pose=pending['pose'] or (old['runtime'].pose if old else None))
     if pending['pose'] and runtime.pose is None:runtime.open_pose(pending['pose'].scope)
     # Reuse explicit source result choices only; never search for a favourable default.
     if pending['keys'].get('readiness') and runtime.pose is None:

@@ -37,7 +37,7 @@ def render_selected_match(match, manifest, root):
         metadata = dict(match)
         path = local_path(match["id"], "match", manifest, root)
         try:
-            cached = json.loads(path.read_text(encoding="utf-8"))
+            cached = json.loads(path.read_text(encoding="utf-8")) if path is not None else {}
             if isinstance(cached, dict) and str(cached.get("id")) == str(match["id"]):
                 metadata.update({key: value for key, value in cached.items() if value is not None})
         except (OSError, ValueError):

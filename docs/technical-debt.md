@@ -169,3 +169,31 @@ and set `complete=false, diagnostic_only=true` so analytical loaders reject them
 The privacy audit found no remaining personal path in the new evidence tree.
 Future resolution requires portable quality-reference identifiers and explicit
 version/compatibility treatment, never silent rewriting of historical results.
+
+## F3.6B update — 2026-12-03
+
+TECH-001–008 remain tracked; SCI-001–023 are unchanged. TECH-003 remains open:
+server-rendered playback is not a 10/25 FPS frontend implementation. Eco uses a
+conservative one-second minimum refresh, with measured-render backpressure.
+
+TECH-005: session-owned bounded caches, one Readiness observation window, match
+cleanup and explicit all-model release now mitigate retention. Global byte-aware
+admission, allocator attribution and an automatic persistent-cache lifecycle remain
+unimplemented. No historical or temporary file is deleted. Do not treat RSS retained
+after release as either proof of a leak or proof that live objects remain.
+
+TECH-006: two nullable UI-boundary findings corrected, 166 original findings remain.
+The 38 protected modules remain byte-identical; no suppression or numerical cast.
+See [typing decisions](f3.6b-typing-decisions.md).
+
+TECH-007: deterministic explicit-pin resolution is implemented in production
+preparation adapters and tested against ambiguity, order/mtime, missing/mismatched
+identity and checksum. Legacy protected ShapeRuntime retains its historical loader
+for historical compatibility; direct callers must opt into ManagedShapeRuntime.
+The current receipt and historical result receipt remain distinct. Retain this
+issue as a legacy-API boundary, not as an unresolved selection in the new UI path.
+
+TECH-008: new portable artifacts/Readiness exports have separate v2 identities and
+DATA-relative references, checked under two roots. Historical raw derivatives and
+protected engine serialization remain legacy; do not share raw copies as portable
+exports. No auto-migration or historical checksum rewrite is performed.

@@ -7,7 +7,8 @@ from .episode_selection import parse_selection,resolve_episode
 from .intelligence_contracts import EpisodeRequest,COMPATIBLE,PARTIAL,ENGINES
 from .intelligence_resolver import EvidenceResolver,compatibility
 from .intelligence_moments import build_moments,integrated_timeline
-from .shape_runtime import ShapeRuntime
+from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
+from .episode_runtime import digest
 from .pose_replay_engine import open_pose
 
 
@@ -31,12 +32,13 @@ def frame_reference(rows,period,clock_us,domain,conflict=None):
 
 
 class WorkbenchRuntime:
-    def __init__(self,mid,manifest,tree,root,selection,*,shape=None,pose=None):
+    def __init__(self,mid,manifest,tree,root,selection,*,shape=None,pose=None,catalog_pin=None):
         self.mid=str(mid);self.root=root;self.manifest=manifest;self.tree=tree
-        self.shape=shape or ShapeRuntime(mid,manifest,tree,root);self.pose=pose
+        self.shape=shape or ShapeRuntime(mid,manifest,tree,root,catalog_pin=catalog_pin);self.pose=pose
         self.resolver=PresentationResolver(root,pose.sources if pose else self.shape.sources)
         self.selection=parse_selection(selection);self.rows={};self.windows={};self.errors={};self.states=OrderedDict()
         self.evidence={};self.visual_rows={};self.moments=[];self.timeline=[];self.measurements=[];self.window_queries=0
+        self.presentation_limit=6;self.timeline_rebuilds=0;self._timeline_token=None;self._visual_tokens={};self._batch=False
         phase=next((p for p in self.shape.data['episodes'] if p['phase_id']==self.selection.phase_id and p['period']==self.selection.period),{})
         team=phase.get('defending_team') or self.shape.xy.teams[0]['id']
         self.request=EpisodeRequest(self.selection.__dict__,team);self.prepare();self.rebuild_moments()
@@ -82,37 +84,53 @@ class WorkbenchRuntime:
             engine=self.shape.xy if domain=='xy' else self.pose
             if engine is None:return None
             self.states[key]=engine.state(row)
-            while len(self.states)>12:self.states.popitem(last=False)
+            while len(self.states)>self.presentation_limit:self.states.popitem(last=False)
         self.states.move_to_end(key)
         return self.states[key]
 
     def load_results(self,keys,*,population=None,candidate=None,borrowed=None):
         """Validate the explicitly chosen family, including its cross-result parents."""
         self.request=replace(self.request,parents={e:k for e,k in keys.items() if k})
-        for engine in ENGINES:
-            self.load_result(engine,keys.get(engine),population=population,candidate=candidate,borrowed=(borrowed or {}).get(engine))
+        self._batch=True
+        try:
+            for engine in ENGINES:
+                self.load_result(engine,keys.get(engine),population=population,candidate=candidate,borrowed=(borrowed or {}).get(engine))
+        finally:self._batch=False
+        self.rebuild_moments()
 
     def load_result(self,engine,key,*,population=None,candidate=None,borrowed=None):
         request=replace(self.request,population=population or self.request.population,candidate_id=candidate)
         self.resolver.last_loaded=None
         ref=self.resolver.resolve(engine,key,request);self.evidence[engine]=ref;self.request=request
         if ref['status'] in (COMPATIBLE,PARTIAL) and engine in ('shape','readiness'):
+            visual_token=(key,ref['sha256'],request.population,self.request_bounds)
+            if self._visual_tokens.get(engine)==visual_token:
+                self.resolver.last_loaded=None
+                if not self._batch:self.rebuild_moments()
+                return ref
             loaded=self.resolver.take_loaded()
-            data=borrowed if borrowed and borrowed.get('cache_key')==key else loaded[2] if loaded else None
-            if data is None and engine not in self.visual_rows:data=self.resolver.raw(engine,key)
-            if data is None:self.rebuild_moments();return ref
+            # Retain the payload verified by the resolver, never an unchecked mutable
+            # borrowed object merely because it advertises the same scientific key.
+            data=loaded[2] if loaded else None
+            if data is None:data=self.resolver.raw(engine,key)
             lo,hi=self.request_bounds
             if engine=='shape':
                 self.visual_rows[engine]={(r['period'],r['frame'],r['clock_us']):dict(r['populations'][request.population]) for r in data['frames'] if lo<=r['clock_us']<hi}
             else:
                 self.visual_rows[engine]={(r['period'],r['frame'],r['clock_us'],r['player_id']):{k:v for k,v in r.items() if k!='context'} for r in data['by_frame'] if lo<=r['clock_us']<hi}
-        elif ref['status'] not in (COMPATIBLE,PARTIAL):self.visual_rows.pop(engine,None)
+            self._visual_tokens[engine]=visual_token
+        elif ref['status'] not in (COMPATIBLE,PARTIAL):
+            self.visual_rows.pop(engine,None);self._visual_tokens.pop(engine,None)
         self.resolver.last_loaded=None
-        self.rebuild_moments();return ref
+        if not self._batch:self.rebuild_moments()
+        return ref
 
     def rebuild_moments(self):
+        token=(digest(self.request.plain()),tuple((e,id(r)) for e,r in self.evidence.items()))
+        if token==self._timeline_token:return
         self.moments=build_moments(self.request,self.shape.data['episodes'],self.evidence)
         self.timeline=integrated_timeline(self.evidence,self.moments,self.request)
+        self._timeline_token=token;self.timeline_rebuilds+=1
 
     def manual_moment(self,state):
         ref,_=frame_reference(self.rows.get(state.domain,[]),state.period,state.requested_us,state.domain,self.errors.get(state.domain))
@@ -153,3 +171,4 @@ class WorkbenchRuntime:
 
     def release(self):
         self.states.clear();self.visual_rows.clear();self.evidence.clear();self.timeline=[];self.moments=[];self.resolver.release()
+        self._timeline_token=None;self._visual_tokens.clear();self.resolver.last_loaded=None

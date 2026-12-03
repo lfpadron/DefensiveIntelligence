@@ -2,6 +2,25 @@
 
 ## Current authorized scope
 
+F3.6B is completed locally. See results-F3.6B.md: 690 offline tests passed,
+all four scientific results/profile comparisons matched, and 6/7/38 integrity
+hashes are unchanged. Stop here; F4/F6 and publication require new authorization.
+F3.6B changes remain in the working tree for review.
+
+
+F3.6B — Targeted Optimization & Scientific Readiness is authorized by the latest
+2026-12-03 attachment. F3.6A is consolidated as
+c017220746712cfddf97462c2b82ef6ca681ed8b after 653 combined tests (86.67 s).
+Follow docs/f3.6b-execution-plan.md. Preserve all 38 protected analytical files;
+use additive runtime/provenance adapters, operational profiles, bounded lifecycle,
+test profiles and incremental execution contracts. No formula changes, historical
+rewrites, downloads, deletions, valid-index rebuilds, full QC, multi-match, F4/F6
+implementation or publication. Default Eco, one scientific worker; 180 s / 1.5 GiB
+diagnostic stop limits. Do not stop the user's localhost:8501 server. Full regression
+at start (done) and close, focused tests between. Stop after F3.6B.
+
+## Previous authorized scope: F3.6A (historical)
+
 F3.6A — Resource Characterization & Scientific Readiness Audit is authorized by
 the 2026-12-03 attachment. F3.5B was visually approved by the user and already
 consolidated as d16d2129d370659ad5d15f836d21475d1caa36e3, directly after baseline

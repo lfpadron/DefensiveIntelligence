@@ -68,7 +68,8 @@ def render_workbench(mid,manifest,tree,root):
     with st.container(key='wb_presentation_'+mid):
         # Real browser measurements are about two server updates/second. Avoid
         # queuing 100 ms reruns while an initial Plotly/quality tree is arriving.
-        interval=max(.5,2*model.get('last_render_seconds',0.))
+        from .operational_profiles import profile
+        interval=max(profile(st.session_state.get('_resource_profile')).refresh_seconds,2*model.get('last_render_seconds',0.))
         st.fragment(run_every=interval if state.playing else None,key='wb_fragment_'+mid)(_workbench_panel)(model,mid)
 
 

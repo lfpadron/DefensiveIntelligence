@@ -63,7 +63,7 @@ def navigate(mid,target,manifest,tree,root):
         st.session_state.setdefault('_shapes',{}).setdefault(mid,{}).update(runtime=shape,bundle=resolver.raw('shape',ref['key']),exports=None)
     else:
         from .breakdown_ui import model_for as breakdown_model
-        from .breakdown_runtime import BreakdownRuntime
+        from .managed_runtime import VerifiedBreakdownRuntime as BreakdownRuntime
         bm=breakdown_model(mid);service=bm.get('runtime') or BreakdownRuntime(shape)
         parent_key=ref['key'] if target=='breakdown' else ref['identity']['parent_analysis']
         if bm.get('result',{}).get('cache_key')!=parent_key:

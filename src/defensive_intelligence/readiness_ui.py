@@ -7,7 +7,7 @@ from .episode_selection import parse_selection, publish_episode
 from .contextual_contracts import clock_seconds
 from .readiness_contracts import ReadinessConfig
 from .readiness_anchors import observed_anchor, historical_anchors, load_recovery
-from .readiness_runtime import ReadinessRuntime
+from .managed_runtime import ManagedReadinessRuntime as ReadinessRuntime
 from .readiness_graphics import orientation_svg, individual_figure, timeline_figure
 from .readiness_exports import export_readiness
 from .readiness_navigation import publish, envelope, compatible_selection
@@ -64,11 +64,11 @@ def anchors_for(runtime, selection, model):
 
 
 def open_inputs(mid, model, manifest, tree, root, scope):
-    from .shape_runtime import ShapeRuntime
-    from .breakdown_runtime import BreakdownRuntime
+    from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
+    from .managed_runtime import VerifiedBreakdownRuntime as BreakdownRuntime
     parent_model = st.session_state.get('_breakdowns', {}).get(mid, {})
     shape = parent_model['runtime'].shape if 'runtime' in parent_model else st.session_state.get('_shapes', {}).get(mid, {}).get('runtime')
-    shape = shape or ShapeRuntime(mid, manifest, tree, root)
+    shape = shape or ShapeRuntime(mid, manifest, tree, root, catalog_pin=st.session_state.get('_catalog_pin'))
     previous = st.session_state.get('_pose_replays', {}).get((mid, scope), {}).get('engine')
     runtime = ReadinessRuntime(shape, manifest, tree, scope, pose=previous)
     model['runtime'] = runtime; register_pose(mid, runtime)
@@ -118,7 +118,7 @@ def render_readiness(mid, manifest, tree, root):
         runtime.unchanged()
         # Re-entering from another candidate verifies its historical identity before use.
         if model.get('parent_key') and model.get('parent', {}).get('cache_key') != model['parent_key']:
-            from .breakdown_runtime import BreakdownRuntime
+            from .managed_runtime import VerifiedBreakdownRuntime as BreakdownRuntime
             model['parent'] = BreakdownRuntime(runtime.shape).load(model['parent_key'])
         if model.get('recovery_key') and model.get('recovery', {}).get('cache_key') != model['recovery_key']:
             model['recovery'] = load_recovery(root, model['recovery_key'], model['parent'])

@@ -102,10 +102,12 @@ class EvidenceResolver:
         m = self.manifest(engine, key); i = m['identity']; path = self.folder(engine, key)/'analysis.json'
         stat = path.stat(); stamp = (stat.st_size, stat.st_mtime_ns, m['sha256'])
         if stat.st_size > MAX_BYTES: raise ValueError('Oversize historical result')
-        if self.verified.get((engine, key)) != stamp:
-            with path.open('rb') as f: sha = hashlib.file_digest(f, 'sha256').hexdigest()
-            if sha != m['sha256']: raise ValueError('Historical result checksum differs')
-            self.verified[engine, key] = stamp
+        # At explicit result-load boundaries rehash even when timestamps match.
+        # Cursor/figure interactions never call resolve and do not rehash results.
+        with path.open('rb') as f: sha = hashlib.file_digest(f, 'sha256').hexdigest()
+        if sha != m['sha256']: raise ValueError('Historical result checksum differs')
+        self.verified[engine, key] = stamp
+        while len(self.verified)>32:self.verified.pop(next(iter(self.verified)))
         for kind, source in i['sources'].items():
             if self.sources.get(kind) != source: raise ValueError('Source hash or revision differs: '+kind)
         trail = (*stack, (engine, key))
@@ -156,9 +158,11 @@ class EvidenceResolver:
             if engine == 'recovery' and not data['candidates']: ref['status'] = NOT_APPLICABLE
             self.projections[engine] = (token, ref)
             self.timings.append(dict(engine=engine, seconds=time.perf_counter()-started, bytes=(self.folder(engine,key)/'analysis.json').stat().st_size))
+            self.timings[:]=self.timings[-64:]
             return ref
         except (OSError, ValueError, KeyError, TypeError) as exc:
+            self.projections.pop(engine,None)
             return dict(engine=engine, key=key, status=INCOMPATIBLE, reasons=[str(exc)])
 
     def release(self):
-        count = len(self.projections); self.projections.clear(); return count
+        count = len(self.projections); self.projections.clear(); self.verified.clear(); self.timings.clear(); return count

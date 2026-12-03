@@ -646,3 +646,22 @@ F2.2 using already-local data; no new downloads are part of this increment.
 - https://github.com/SkillCorner/opendata/blob/master/data/matches.json
 - https://github.com/SkillCorner/opendata/blob/master/data/bodypose/MANIFEST.json
 - https://huggingface.co/datasets/SkillCorner/opendata-bodypose
+
+
+### F3.6B — targeted resource controls
+
+The sidebar Resource settings selects **Eco** (default), Balanced or Performance,
+explicitly pins an episode catalog when several compatible catalogs exist, and
+releases this session's loaded models. Profiles change retention and display cadence,
+never scientific precision, populations or parameters. `DI_RESOURCE_PROFILE` sets
+the initial profile. Reopen local evidence after an explicit release.
+
+See [F3.6B operational contracts](docs/f3.6b-operational-contracts.md) for portable
+artifact references, verified parent reuse, memory ownership, single-task checkpoints,
+KEEP-only storage administration and the Smoke / Development / Regression / Scientific
+Validation commands. New Readiness exports include a separately identified portable
+representation. Historical raw derivatives retain their legacy format.
+
+Discover the game. Understand the evidence. Teach the game.
+
+F3.6B validation and limits: [results-F3.6B.md](results-F3.6B.md).

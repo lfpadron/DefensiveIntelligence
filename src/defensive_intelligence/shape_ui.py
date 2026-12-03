@@ -5,7 +5,7 @@ import streamlit as st
 from .contextual_contracts import EPV_FIELDS, PRESSURE_FIELDS, number
 from .episode_selection import EpisodeSelection, parse_selection, publish_episode
 from .shape_contracts import ShapeConfig, TEAM_MODES, POPULATIONS, METRICS, UNITS, analyzed_team
-from .shape_runtime import ShapeRuntime
+from .managed_runtime import ManagedShapeRuntime as ShapeRuntime
 from .shape_graphics import shape_svg, temporal_figure, CHARTS, LAYERS, DEFAULT_LAYERS
 from .shape_summaries import sensitivity
 from .shape_exports import export_shape
@@ -65,7 +65,7 @@ def render_shape(mid, manifest, tree, root):
     if st.button('Open local XY inputs', type='primary'):
         try:
             with st.spinner('Verifying existing XY/context sources and index...'):
-                model['runtime'] = ShapeRuntime(mid, manifest, tree, root)
+                model['runtime'] = ShapeRuntime(mid, manifest, tree, root, catalog_pin=st.session_state.get('_catalog_pin'))
             model.pop('bundle', None); model.pop('exports', None)
             # Reuse the existing catalog filters; this runtime only enables XY handoffs.
             tactical = state_for(mid)
