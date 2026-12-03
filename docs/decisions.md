@@ -450,3 +450,15 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 * TECH-005 remains open. Release removes Workbench references, not other engine sessions or historical files. F6 Coaching Stories is OPTIONAL after F5, without implementation or technology choice.
 
 * Final browser regression completed all four perspectives to the authorized end. The initial 100 ms timer overloaded client delta delivery; playback now requests max(500 ms, twice the prior panel-render duration). Report measured updates and skipped slots, never promise nominal source FPS. Deselecting a segmented perspective retains the active view.
+
+## F3.6A — 2026-12-03
+
+* Reused existing equivalent F3.5B commit `d16d2129d370659ad5d15f836d21475d1caa36e3`; no duplicate commit, remote edit or publication. Ran the 634-test baseline once and reused JUnit durations.
+* Fixed the measurement protocol before workloads; ran science, profiled science, two sequential API sessions and then browser playback. Standard-library/Windows counters only; no dependency, OS or thermal changes.
+* New diagnostic evidence uses new external folders. Source integrity, historical derivatives and protected code are checked before/after. Existing scientific functions and production UI are unchanged.
+* Compared exact scientific payloads including missingness and censoring. Kept both catalog receipts separately after a failed comparison exposed TECH-007; no epsilon or hidden scientific-field exclusion.
+* Measured normal and profiled costs separately. Reported logical I/O, source clocks, server updates and automation latency without claiming physical-disk throughput, GPU FPS or temperature.
+* Used diagnostic-only agent TTL to verify session closure; source caches and allocator capacity are distinct from released projections. Retained TECH-005 and all historical evidence; inventory/retention proposal is dry-run only.
+* Classified the 168 actual typing findings as triage, not confirmed runtime bugs. New diagnostics receive focused tests and scoped typing. No historical engines are edited to silence warnings.
+* Registered the official slogan, three narratives, one-data/one-engine principle, proposed Eco/Balanced/Performance profiles, F3.6B matrix and F4.1–F4.4 backlog. Coaching Stories stays OPTIONAL F6; no optimization or future scientific work started.
+* Final privacy inspection identified machine-local quality provenance (TECH-008). After exact comparison, normalized only `quality_reference.folder` in two new diagnostic copies and marked their manifests diagnostic-only/non-reusable. Historical results remain untouched; the new evidence tree has no personal path findings.

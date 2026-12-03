@@ -1,9 +1,22 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F3.5B:** portable SkillCorner inspection, indexed replay, tactical episodes,
+**Discover the game. Understand the evidence. Teach the game.**
+
+**One Data Foundation. One Analytical Engine.** Research Lab and Tactical Workbench
+share data, contracts and scientific engines. See [project identity](docs/project-identity.md).
+
+**Phase F3.6A:** resource characterization and scientific readiness audit of the
+existing F3.5B product: portable SkillCorner inspection, indexed replay, tactical episodes,
 four independent defensive engines, integrated evidence and a single-screen Tactical Workbench.
 Eligibility remains Unverified. Posture and movement do not establish gaze,
 perception, cognitive readiness, reaction time or tactical success.
+
+The audit adds independent diagnostic scripts and proposals only. See
+[F3.6A results](results-F3.6A.md), [measurement protocol](docs/resource-characterization-methodology.md),
+[memory/storage](docs/resource-memory-and-storage.md), [typing audit](docs/resource-static-typing.md),
+[test/operation profiles](docs/resource-operation-and-tests.md),
+[F3.6B proposal](docs/f3.6b-optimization-plan.md) and [F4 readiness/backlog](docs/f4-readiness-and-backlog.md).
+No general optimization, scientific change, eviction, F3.6B, F4 or F6 is implemented.
 
 ## Tactical Workbench
 

@@ -123,3 +123,13 @@ arrows are display conventions over original/existing evidence, not gaze or inte
 SCI-008 sample/full separation, SCI-022 temporal conflicts and SCI-023 matrix cohort
 restrictions remain explicit. No F4 association, causal interpretation or readiness
 score was introduced. No new scientific method was added.
+
+## F3.6A update — 2026-12-03
+
+SCI-001–023 remain **OPEN**. Exact repetition of bounded historical calculations
+under instrumentation supports technical reproducibility, not scientific validity
+or eligibility. Resource costs, cadence and cache lifetime are operational matters.
+No new uncertainty/degradation experiment, parameter search, multi-match inference
+or outcome classification was performed. F4.1–F4.4 and Data Quality Requirements /
+Sensitivity Map are proposals only; original observations are not ground truth,
+sensitivity ranges are not confidence intervals, and frames/joints are dependent.

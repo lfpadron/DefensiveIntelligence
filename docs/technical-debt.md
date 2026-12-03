@@ -138,3 +138,34 @@ AppTest alone do not test frontend delta paths, client painting or mouse gesture
 Single-point box selection provides a verified path alongside the roster selector.
 OS filesystem caches are uncontrolled. Linux/macOS and remote clean-clone CI remain
 untested; no publication or new environment-specific source paths were introduced.
+
+## F3.6A update — 2026-12-03
+
+TECH-001–006 remain **OPEN**. See [memory/storage characterization](resource-memory-and-storage.md)
+and [typing triage](resource-static-typing.md). Two sequential three-round sessions
+and explicit expiry did not establish a leak; allocator versus live ownership is
+not fully separated. Full-src typing is again 168 diagnostics in 17 files, with
+all 634 baseline tests passing. No automatic eviction/deletion or mass typing fix.
+
+**TECH-007 — OPEN: catalog-context receipt can vary under the same Shape scientific
+identity.** Fresh bounded recomputation chose a newer compatible F2.3 catalog by
+mtime (`shape_runtime.catalog_snapshot`). Historical receipt identity
+`84b3ca20f03d1c2247512ad0d26c31e104a9a2699408bde245c184be3b13d2c0`
+became `a0d3c470c7f6dae1b9466526e73090c6f689fcf55495ff57193c31f2561a06a3`.
+All scientific values, source/implementation identities and parameters matched
+exactly after separating that receipt and top-level timings. Risk: contextual
+provenance is not byte-stable on fresh recomputation even when scientific identity
+is stable. Proposed resolution: explicit catalog-context identity/pinning contract
+and versioned migration; never silently rewrite historical receipts or exclude
+scientific fields from comparisons. No fix is made in F3.6A.
+
+**TECH-008 — OPEN: machine-local folder in Readiness quality provenance.** The
+historical `quality_reference.folder` contains an absolute local cache path. It
+is not a scientific variable, but raw derivative copies are not ready for sharing
+or relocation without a documented provenance representation. No historical
+artifact or engine is changed. The two newly computed diagnostic copies redact
+that field to DATA/HOME only after exact comparison, update their own checksums,
+and set `complete=false, diagnostic_only=true` so analytical loaders reject them.
+The privacy audit found no remaining personal path in the new evidence tree.
+Future resolution requires portable quality-reference identifiers and explicit
+version/compatibility treatment, never silent rewriting of historical results.

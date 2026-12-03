@@ -2,6 +2,26 @@
 
 ## Current authorized scope
 
+F3.6A — Resource Characterization & Scientific Readiness Audit is authorized by
+the 2026-12-03 attachment. F3.5B was visually approved by the user and already
+consolidated as d16d2129d370659ad5d15f836d21475d1caa36e3, directly after baseline
+5f6512000e0d422c338727eabbf1a10ac0ee63ae. Reuse that commit; no duplicate commit.
+Initial complete regression: 634 passed in 80.00 s, executed exactly once.
+Do not rerun it for additional timing statistics. Global src typing: 168 inherited
+diagnostics; scoped F3.5B passed. Diagnostics/proposals only; source engines and
+historical evidence are immutable. Use existing local match 1925299, bounded
+phase-4 historical configurations; no downloads, index rebuilds, full QC reruns,
+cache deletion, OS tuning or publication. Keep eligibility Unverified.
+
+See results-F3.6A.md and docs/resource-characterization-methodology.md. Normal and
+profiled calculations reproduced historical scientific content; catalog receipt
+variation is separately recorded as TECH-007; local quality-folder provenance is
+TECH-008. TECH-001–008 and SCI-001–023 remain
+open. New diagnostic tests supplement, not replace, the 634 historical tests.
+Stop after F3.6A. F3.6B optimization and F4/F6 work require new authorization.
+
+## Previous authorized scope: F3.5B (historical)
+
 F3.5B — Tactical Workbench, Single Screen is authorized by the 2026-12-02
 attachment. F3.5A was consolidated as 5f6512000e0d422c338727eabbf1a10ac0ee63ae
 after 593 offline tests (60.56 s), compileall, pip/lock, scoped ty and diff checks.
