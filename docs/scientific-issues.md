@@ -112,3 +112,14 @@ conflict. Integration does not independently validate anatomy or tactical meanin
 | ID | Evidence | Potential impact | Provisional treatment | Future resolution criterion |
 |---|---|---|---|---|
 | SCI-023 — OPEN | The historical 16-player phase-4 Readiness result has 11 confirmed movement changes but only four points jointly meeting prior angular coverage and available confirmation timing for the default matrix | Conditioning on observable posture and motion can change the displayed cohort; visual distribution is not a validated association | Keep all rows, explicit overlapping exclusion reasons, requested-slot denominators, separate populations and no regression/ranking/significance | Separately authorized F4 protocol specifying target population, missingness, correlated observations and independent validity evidence |
+
+
+## F3.5B update — 2026-12-02
+
+SCI-001–023 remain **OPEN**. Presentation does not resolve scientific questions.
+Regional visibility and selected-player availability are distinct from original
+metric populations; zoom never supplies a new collective estimate. Directional
+arrows are display conventions over original/existing evidence, not gaze or intent.
+SCI-008 sample/full separation, SCI-022 temporal conflicts and SCI-023 matrix cohort
+restrictions remain explicit. No F4 association, causal interpretation or readiness
+score was introduced. No new scientific method was added.

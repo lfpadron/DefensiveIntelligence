@@ -2,6 +2,26 @@
 
 ## Current authorized scope
 
+F3.5B — Tactical Workbench, Single Screen is authorized by the 2026-12-02
+attachment. F3.5A was consolidated as 5f6512000e0d422c338727eabbf1a10ac0ee63ae
+after 593 offline tests (60.56 s), compileall, pip/lock, scoped ty and diff checks.
+Full-src ty reports 168 inherited diagnostics in 17 unchanged historical files;
+do not change hashed analytical engines to silence them. Implement one shared
+clock, four exclusive perspectives, indexed bounded windows, region/player
+selection, contextual evidence, return navigation and exports. New UI English.
+Use existing local match 1925299 only; no downloads, historical changes, valid
+index rebuilds, publication, F4 or F6. Preserve SCI-001–022 and TECH-001–005.
+Record optional Coaching Stories in F6 only. Stop after F3.5B.
+
+F3.5B is implemented and technically validated: 634 offline tests passed in
+61.37 s, four real-browser perspectives/playback, 244 navigation interactions,
+six originals/seven historical results and 38 analytical files unchanged.
+See results-F3.5B.md. TECH-005/006 remain open; no F4 or F6.
+Stop at F3.5B; F4 and F6 remain unauthorized. The F3.5A uncommitted status below
+is historical and was superseded by the baseline commit above.
+
+## Previous authorized scope: F3.5A (historical)
+
 F3.5A — Defensive Episode Intelligence is authorized by the latest attachment.
 F3.4 was consolidated locally as `88a02c5d96161dda8472b1276744c81be7323618`
 after 547 offline tests (54.37 s), compileall, pip/lock/ty and source audit.

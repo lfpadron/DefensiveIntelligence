@@ -81,3 +81,14 @@ three optional SVG views under external `derived/defensive-episode-exports`.
 Null/empty cells remain unavailable. Source-derived observations, existing
 analytical values, partial context and censored states remain distinguished.
 Historical export folders are not copied or modified. No LLM narrative is generated.
+
+
+## F3.5B presentation adapter
+
+WorkbenchState 1.0.0 implements the reserved presentation concepts independently
+of EpisodeRequest and the immutable scientific identities. Four explicit result
+choices are checked together with their Shape/Breakdown parent keys before
+combination. A population or source-scope change never relabels loaded evidence.
+Partial intervals retain their executed context and unavailable observations.
+See tactical-workbench-state.md and workbench-playback.md. No F3 engine or
+historical integration result is changed by graphical player/region selection.

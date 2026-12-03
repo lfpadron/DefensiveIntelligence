@@ -1,9 +1,40 @@
 # Defensive Intelligence — SkillCorner Open Data Explorer
 
-**Phase F3.5A:** portable SkillCorner inspection, indexed replay, tactical episodes,
-four independent defensive engines and an integrated episode evidence card.
+**Phase F3.5B:** portable SkillCorner inspection, indexed replay, tactical episodes,
+four independent defensive engines, integrated evidence and a single-screen Tactical Workbench.
 Eligibility remains Unverified. Posture and movement do not establish gaze,
 perception, cognitive readiness, reaction time or tactical success.
+
+## Tactical Workbench
+
+Open **Tactical Episode Explorer → Open catalog for Defensive Shape**, select a
+phase and margins, then **Open Tactical Workbench**. The same action is available
+from Episode Intelligence, Breakdown, Recovery and Readiness. The main route is
+**3 · Defensive Intelligence → Tactical Workbench — F3.5B**.
+
+In **Sources and executed results**, explicitly open an existing Pose window if
+needed, list saved results, select their identities and load the chosen evidence.
+Tactical View works with XY alone. Missing metrics stay unavailable; use the
+existing engine controls for an explicit bounded analysis. No new download or
+scientific calculation runs when changing perspective.
+
+Choose a **Key moment**, then switch between **Tactical View**, **Orientation
+View**, **Regional Pose View** and **Individual Analysis**. One clock controls all
+four. Box-select the pitch to define a region; click a marker or use **Workbench
+player**. Numeric region controls, presets, zoom/pan, camera and motion sequence
+are under **Player, region and visual layers**. A missing exact observation stays
+empty. Use Next/Previous frame to step on the active source's original grid.
+
+**Show contextual analytics** reveals one metric, Anatomy, Recovery Fingerprint
+or Readiness Matrix at a time. Select a graph point to move the shared clock.
+Observation quality remains accessible below the controller. **Return to origin**
+keeps the originating configuration; **Back to Tactical Workbench** retains the
+presentation state. Export snapshots and release presentation references through
+the final expander. Release deletes no files and is not a process-memory policy.
+
+See [Workbench guide](docs/tactical-workbench.md), [shared state](docs/tactical-workbench-state.md),
+[time controller](docs/workbench-playback.md), [perspectives](docs/workbench-perspectives.md)
+and [F3.5B validation](results-F3.5B.md).
 
 ## Defensive Episode Intelligence
 
@@ -40,8 +71,8 @@ leave other engines' session data resident. TECH-005 remains open.
 See [contract and compatibility](docs/defensive-episode-contract.md),
 [visualization methodology](docs/defensive-episode-visualizations.md),
 [F3.5A validation](results-F3.5A.md), [approved roadmap](docs/roadmap.md), and
-[future Tactical Workbench state](docs/tactical-workbench-state.md).
-F3.5B, F4 and optional post-release F6 are not implemented.
+[Tactical Workbench state](docs/tactical-workbench-state.md).
+F4 and optional post-release F6 are not implemented.
 
 ## Defensive Readiness
 

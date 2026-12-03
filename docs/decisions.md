@@ -434,3 +434,19 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 * Instrumented validation and Streamlit processes separately. Manual integration
   reference release does not evict other engine state or delete files. TECH-005
   stays open. No future regional/playback/synchronization interface was added.
+
+
+## F3.5B — 2026-12-02
+
+* Consolidated F3.5A as local commit `5f6512000e0d422c338727eabbf1a10ac0ee63ae` after 593 offline tests and environment checks. No publication or remote edits.
+* Added independent Workbench state, controller, frame resolver, presentation adapters, navigation and exports. Historical analytical hash files are unchanged.
+* Preserved integer requested clocks, separate original XY/Pose IDs, exact rational association and source-exclusive/absent/conflicting states. Nominal stepping keeps holes visible.
+* Explicitly selected result families validate parent identities together; no default favouring recovery count, EPV or recency. Region affects visibility only.
+* Reused native Streamlit, Plotly, existing SVG and 3D renderers. One active perspective, one optional contextual graph, bounded presentation references, no new dependency.
+* Kept source controls in the sidebar. Separated rectangular region selection from single-player selection, with numeric/roster alternatives. Single-point box selection was exercised in the browser; ambiguous multi-point navigation is rejected.
+* Browser validation exposed a partial-render delta-path failure during playback which API/AppTest did not expose. Playback actions were moved to pre-render callbacks and the panel placed in a stable named container/fragment; browser regression results are recorded in results-F3.5B.md.
+* A delayed browser event from the paused slider reset an active 3D clock. A dedicated live slider plus a playback-ownership guard fixes it; the regression has an offline test and real-browser end-of-window checks. Moment/graph/perspective navigation now runs before rendering, with stable availability placeholders.
+* Existing dataclass instances can outlive module reloads. Workbench converts selection boundaries to dictionaries and explicitly reopens an outdated presentation wrapper. Live replacement of all historical engine classes is not promised: restart the development session after code changes.
+* TECH-005 remains open. Release removes Workbench references, not other engine sessions or historical files. F6 Coaching Stories is OPTIONAL after F5, without implementation or technology choice.
+
+* Final browser regression completed all four perspectives to the authorized end. The initial 100 ms timer overloaded client delta delivery; playback now requests max(500 ms, twice the prior panel-render duration). Report measured updates and skipped slots, never promise nominal source FPS. Deselecting a segmented perspective retains the active view.

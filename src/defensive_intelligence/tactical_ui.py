@@ -313,6 +313,9 @@ def render_summary(runtime, state, row):
         if st.button('Open Defensive Episode Intelligence', disabled=not row['selectable'], key='official_open_intelligence'):
             from .intelligence_navigation import request_intelligence
             request_intelligence(runtime.mid, selection_for_episode(row, state['before'], state['after'])); st.rerun()
+        if st.button('Open Tactical Workbench', disabled=not row['selectable'], key='official_open_workbench'):
+            from .workbench_navigation import request_workbench
+            request_workbench(runtime.mid, selection_for_episode(row,state['before'],state['after']));st.rerun()
         if st.button('Inspect indexed window', disabled=not row['selectable']):
             for domain in ('xy', pose_scope):
                 try:

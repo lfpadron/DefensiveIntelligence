@@ -117,3 +117,24 @@ No automatic eviction, deletion, historical cleanup or playback optimization.
 The future retention design is documented in tactical-workbench-state.md without
 choosing an arbitrary memory budget. Linux/macOS and remote clean-clone CI remain
 untested; direct Windows execution from another working directory was exercised.
+
+
+## F3.5B update — 2026-12-02
+
+TECH-001–005 remain **OPEN**. Workbench adds a 12-observation presentation cache
+and one bounded-window Shape/Readiness map; existing XY/Pose caches and origin
+models remain separate. Explicit release deletes no files. Multi-session retention
+and lifetime peaks are measured, without claiming a leak or guessing a RAM budget.
+See results-F3.5B.md for separate client/server measurements and storage inventory.
+
+**TECH-006 — OPEN: inherited full-source typing diagnostics.** Baseline full-src
+`ty` reports 168 diagnostics in 17 historical files, although F3.5A scoped checks
+passed. New Workbench modules are checked separately. Fixing historical analytical
+files would change source hashes and requires a separately authorized migration;
+this increment preserves them. This issue is not a runtime test failure.
+
+Native Plotly interaction and fragment playback require browser checks: API and
+AppTest alone do not test frontend delta paths, client painting or mouse gestures.
+Single-point box selection provides a verified path alongside the roster selector.
+OS filesystem caches are uncontrolled. Linux/macOS and remote clean-clone CI remain
+untested; no publication or new environment-specific source paths were introduced.
