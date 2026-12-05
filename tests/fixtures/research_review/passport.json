@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "review_passport",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": true,
+  "content": {
+    "base_passport": {
+      "schema_version": "1.0.0",
+      "kind": "passport",
+      "protocol_version": "0.2.0-draft",
+      "synthetic": true,
+      "content": {
+        "passport_id": "SYNTHETIC-REVIEW-PASSPORT-001",
+        "research_question_id": "RQ3",
+        "hypothesis_id": "H3",
+        "protocol_id": "DI-F4",
+        "protocol_scientific_id": "09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9",
+        "data_foundation": {
+          "source_references": [],
+          "eligibility": "Unverified",
+          "scope": "Synthetic incomplete example; no observations"
+        },
+        "selection": {
+          "population": "Synthetic pending population",
+          "inclusion": [],
+          "exclusion": [],
+          "anchor": null,
+          "xy_frame": null,
+          "pose_frame": null,
+          "period": null
+        },
+        "effective_sample": null,
+        "method": "Pending synthetic demonstration",
+        "configuration": {},
+        "status": {
+          "data_feasibility": "NOT_ASSESSED",
+          "execution": "NOT_EVALUATED",
+          "conclusion": "NOT_EVALUATED",
+          "summary_state": "NOT_EVALUATED",
+          "basis": null
+        },
+        "result_references": [],
+        "effects": null,
+        "uncertainty": [
+          {
+            "kind": "CONFIDENCE_INTERVAL",
+            "status": "PENDING",
+            "value": null,
+            "unit": "pending",
+            "method": null,
+            "assumptions": [],
+            "limitations": [
+              "No scientific evaluation"
+            ]
+          }
+        ],
+        "sensitivity": [],
+        "quality": {
+          "status": "NOT_ASSESSED"
+        },
+        "censoring": {
+          "status": "NOT_ASSESSED",
+          "reasons": [],
+          "observed_until_seconds": null,
+          "recovery_observed": null,
+          "onset_uncertain": false
+        },
+        "limitations": [
+          "Synthetic contract example, not scientific evidence"
+        ],
+        "data_gaps": [
+          "Required observations not supplied"
+        ],
+        "improvement_plan": "Illustration only; no acquisition authorized",
+        "practical_application": "No recommendation justified",
+        "workbench_references": [],
+        "reproducibility_manifest": {
+          "synthetic": true,
+          "execution": null
+        }
+      },
+      "scientific_id": "d95b4376ebed1b05e68214271a6c016b46835efe17613beddefa7b82d489373c"
+    },
+    "source_verification_reference": {
+      "scientific_id": "524701da2a5d544e01caac7ef61860b1258a1713356b7f198ac7ea3666f4d466",
+      "logical_path": "research/0.2.0-draft/source-verification.json"
+    },
+    "inference_restrictions": {
+      "D06": "PENDING_JUSTIFICATION",
+      "execution_authorized": false,
+      "inference": "BLOCKED_WHERE_REQUIRED_JUSTIFICATION_MISSING"
+    },
+    "methodological_decisions_reference": {
+      "scientific_id": "4434128848c576d8e60c3abadf2565df1c3c7a5cb5e7f7c303861c7727e0fe0f",
+      "logical_path": "research/0.2.0-draft/methodological-decisions.json"
+    },
+    "followup_ledger": {
+      "unit": "episode",
+      "assessed": null,
+      "categories": {
+        "complete_followup": null,
+        "discontinuity": null,
+        "epv_missing": null,
+        "opponent_possession_lost": null,
+        "period_ended": null,
+        "phase_ended": null,
+        "play_interrupted": null,
+        "tracking_missing": null
+      },
+      "exclusive_first_exit": null,
+      "overlap_allowed": true,
+      "scientific_status": "NOT_EVALUATED"
+    }
+  },
+  "scientific_id": "24da34e070c6f9f0c1b29c85c4b9a0b74eaaacc1e547cf6cfef0953c56424820"
+}

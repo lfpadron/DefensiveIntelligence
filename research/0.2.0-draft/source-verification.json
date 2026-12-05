@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "source_verification",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "consultation_date": "2026-12-05",
+    "scientific_pins": {
+      "github": "4340d274572876239c154c90bc507a9b3250a656",
+      "huggingface": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+      "eligibility": "Unverified"
+    },
+    "documents": [
+      {
+        "source_id": "github-current-commit",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/commits/master",
+        "consulted_at": "2026-12-05T13:47:40.496990+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "e60e8cc548f0293ce2e6eb27292dd6e33d2300e0566b4d672d591897d2029e1a",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-current-commit.source",
+        "bytes": 9330,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-historical-readme",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/README.md",
+        "consulted_at": "2026-12-05T13:47:40.666621+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "player_possession",
+        "sha256": "c09886c6359e5f7ff3bfd71a653510caf2f674d238ca79219aa1ec9ebe6f4428",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-historical-readme.source",
+        "bytes": 12212,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-historical-catalog",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/data/matches.json",
+        "consulted_at": "2026-12-05T13:47:40.824016+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4dd7a62f966046a8fde2563e69fd044997d471b213118aed436cb23ab1fdfad0",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-historical-catalog.source",
+        "bytes": 6648,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-historical-pose-readme",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/data/bodypose/README.md",
+        "consulted_at": "2026-12-05T13:47:40.980063+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4a272ae1941c9c13ff5fa0c9b9b6c651935b183c2c035172a58a16787fcdccf0",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-historical-pose-readme.source",
+        "bytes": 6542,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-historical-pose-manifest",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/data/bodypose/MANIFEST.json",
+        "consulted_at": "2026-12-05T13:47:41.135147+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "2e82e7b72e6e8cfd562fe5a706ac6fc4eabee93e97e8256b1bfb1587fbc84224",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-historical-pose-manifest.source",
+        "bytes": 1278,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-historical-tree",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/trees/4340d274572876239c154c90bc507a9b3250a656?recursive=1",
+        "consulted_at": "2026-12-05T13:47:41.611493+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "dbc97f9732ea0698dc1053cc8e263f33259e257a27053f0386f9d28ac233859b",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-historical-tree.source",
+        "bytes": 45606,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-current-readme",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/README.md",
+        "consulted_at": "2026-12-05T13:47:41.634247+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "c09886c6359e5f7ff3bfd71a653510caf2f674d238ca79219aa1ec9ebe6f4428",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-current-readme.source",
+        "bytes": 12212,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-current-catalog",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/data/matches.json",
+        "consulted_at": "2026-12-05T13:47:41.653982+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4dd7a62f966046a8fde2563e69fd044997d471b213118aed436cb23ab1fdfad0",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-current-catalog.source",
+        "bytes": 6648,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-current-pose-readme",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/data/bodypose/README.md",
+        "consulted_at": "2026-12-05T13:47:41.675591+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4a272ae1941c9c13ff5fa0c9b9b6c651935b183c2c035172a58a16787fcdccf0",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-current-pose-readme.source",
+        "bytes": 6542,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-current-pose-manifest",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/4340d274572876239c154c90bc507a9b3250a656/data/bodypose/MANIFEST.json",
+        "consulted_at": "2026-12-05T13:47:41.720050+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "2e82e7b72e6e8cfd562fe5a706ac6fc4eabee93e97e8256b1bfb1587fbc84224",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-current-pose-manifest.source",
+        "bytes": 1278,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-current-tree",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/trees/4340d274572876239c154c90bc507a9b3250a656?recursive=1",
+        "consulted_at": "2026-12-05T13:47:42.062140+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "dbc97f9732ea0698dc1053cc8e263f33259e257a27053f0386f9d28ac233859b",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-current-tree.source",
+        "bytes": 45606,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "hf-historical-metadata",
+        "url": "https://huggingface.co/api/datasets/SkillCorner/opendata-bodypose/revision/a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a?blobs=true",
+        "consulted_at": "2026-12-05T13:47:42.261855+00:00",
+        "revision_or_version": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "c3f0979471186fff9b78ef9bec04d795af10d2dbe89dacf5cde385d449233ef1",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/hf-historical-metadata.source",
+        "bytes": 2138,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "hf-current-metadata",
+        "url": "https://huggingface.co/api/datasets/SkillCorner/opendata-bodypose?blobs=true",
+        "consulted_at": "2026-12-05T13:47:42.364787+00:00",
+        "revision_or_version": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "c3f0979471186fff9b78ef9bec04d795af10d2dbe89dacf5cde385d449233ef1",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/hf-current-metadata.source",
+        "bytes": 2138,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "pysport-cup2",
+        "url": "https://pysport.org/analytics-cup/editions/analytics-cup2",
+        "consulted_at": "2026-12-05T13:47:42.641687+00:00",
+        "revision_or_version": "Live official page consulted2026-12-05",
+        "verification_status": "PARTIALLY_VERIFIED",
+        "excerpt": "",
+        "sha256": "f1fc6b0aa9bcc6ccbeda3769f3fe87d7fd8af0c2b46f256feecd02aacc6b7cf7",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/pysport-cup2.source",
+        "bytes": 2624,
+        "limitations": [
+          "HTTP application shell only; rendered content checked separately"
+        ]
+      },
+      {
+        "source_id": "pysport-edition1-rules",
+        "url": "https://pysport.org/analytics-cup/rules",
+        "consulted_at": "2026-12-05T13:47:43.072610+00:00",
+        "revision_or_version": "Live official page consulted2026-12-05",
+        "verification_status": "PARTIALLY_VERIFIED",
+        "excerpt": "",
+        "sha256": "f1fc6b0aa9bcc6ccbeda3769f3fe87d7fd8af0c2b46f256feecd02aacc6b7cf7",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/pysport-edition1-rules.source",
+        "bytes": 2624,
+        "limitations": [
+          "HTTP application shell only; rendered content checked separately"
+        ]
+      },
+      {
+        "source_id": "skillcorner-epv",
+        "url": "https://landing.skillcorner.com/articles/introducing-skillcorners-expected-possession-value-epv",
+        "consulted_at": "2026-12-05T13:47:43.992200+00:00",
+        "revision_or_version": "Live official page consulted2026-12-05",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "within the next 30 seconds, or before the next interruption in play",
+        "sha256": "938c1ae13917f9c4f84aaeec5fc3ebf630c666a35a22d2b57385b7a726f50e07",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/skillcorner-epv.source",
+        "bytes": 142743,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "pysport-edition1-submission-verified",
+        "url": "https://pretalx.pysport.org/skillcorner-x-pysport-analytics-cup-2026/cfp",
+        "consulted_at": "2026-12-05T13:48:35.789535+00:00",
+        "revision_or_version": "Live official page consulted2026-12-05",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "176 games Physical Aggregates (season level)",
+        "sha256": "33a01ab7892e1ebba1b28887add44c37735bc69524d357697fc81d5ad4f5c79e",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/pysport-edition1-submission-verified.source",
+        "bytes": 7431,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "github-catalog-history",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/commits?path=data/matches.json&per_page=5",
+        "consulted_at": "2026-12-05T13:48:36.152288+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "a0936abd8fd49c74cae177fe9cdbcaaded6a5db79e25acba4d15b9a12676baf7",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/github-catalog-history.source",
+        "bytes": 11106,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "catalog-history-abbc3ff0",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/abbc3ff014230004e94d16058a870ad3be408a70/data/matches.json",
+        "consulted_at": "2026-12-05T13:48:36.313575+00:00",
+        "revision_or_version": "abbc3ff0 (full SHA in URL)",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4dd7a62f966046a8fde2563e69fd044997d471b213118aed436cb23ab1fdfad0",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/catalog-history-abbc3ff0.source",
+        "bytes": 6648,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "catalog-history-741bdb79",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/741bdb798b0c1835057e3fa77244c1571a00e4aa/data/matches.json",
+        "consulted_at": "2026-12-05T13:48:36.500178+00:00",
+        "revision_or_version": "741bdb79 (full SHA in URL)",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "1df865586fe7c48313ee6784eb0a21ac5f3fa69ae20c965e8098254d5fa0142a",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/catalog-history-741bdb79.source",
+        "bytes": 3323,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "catalog-history-1ed50b77",
+        "url": "https://raw.githubusercontent.com/SkillCorner/opendata/1ed50b775f93075c2a6d00d0d795f13b7b89709e/data/matches.json",
+        "consulted_at": "2026-12-05T13:48:36.678590+00:00",
+        "revision_or_version": "1ed50b77 (full SHA in URL)",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "f626fdfb7eb38be124b32c46b5daaf4dad36b2f5076ce65ee9bfaa1f7f7ac754",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/catalog-history-1ed50b77.source",
+        "bytes": 1409,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1874553",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/7439f0ba7da6bc03625258b98fe84a5bf770b72e",
+        "consulted_at": "2026-12-05T13:48:37.021482+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "8d5ba6a198493e2f16ae15f963dcd788c1f55bc75224cae1ec401ffac8ca4cde",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1874553.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1886347",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/6c1d01ae3bafa28cf94e4b7a581fb3779effe4bd",
+        "consulted_at": "2026-12-05T13:48:37.355071+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "0184000fc422f7c45c26fc7bbe7668ba937a2f259884dacb73fb110f60aa0185",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1886347.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1899585",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/8fdf9cb1e792bb5c4b141155a29e402a83e7ad0c",
+        "consulted_at": "2026-12-05T13:48:37.731899+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4a03aac4fd29fbeed76955d4e4d1b511e0d18e2fa7feaed64d896ef24869733a",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1899585.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1925299",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/524413c8696e438255c33e46e50149ba5b6bf2c2",
+        "consulted_at": "2026-12-05T13:48:38.041618+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "69bbda2afb4708a2c43ad40f827f43b5a039d189594e611eea19bb23f64b3dbf",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1925299.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1927964",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/fa22f7fbca40a66d046b675e59b2c6ba0db19af6",
+        "consulted_at": "2026-12-05T13:48:38.378847+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "abe7774a54bad4532ade767588d7dc0e9bd6275f35b08e1e2a3e8a1f713487e2",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1927964.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1953632",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/3e3a8f6fea63aab93dce0b15f0eae11c547437ca",
+        "consulted_at": "2026-12-05T13:48:38.699248+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4df2750ada2c856cb6be3865a554332e3111d957aad7f9d081ade8c0b22bca44",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1953632.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1959846",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/13664e719ca355c2ab5e14899fe1c3dbefb007a7",
+        "consulted_at": "2026-12-05T13:48:39.050748+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "e31bf3ec339025760a9ee7e93d07bc1112cd089afcc96133e57a95b6c57bf1db",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1959846.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1986691",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/4402bd9c59300005a9674882c5735299e55dc2f5",
+        "consulted_at": "2026-12-05T13:48:39.388880+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "d23fce6d814299824235a41f480f6480b49392608f3f52600a673f865ea08152",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1986691.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1996435",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/6f068b84157e6f6b2f7b6f2631210ddf543f37fe",
+        "consulted_at": "2026-12-05T13:48:39.721527+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "a408cf21a2c92e27ca23e8154bb0490159e0775317e6d0c249d49b4dec289374",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1996435.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-1996436",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/78b70bcba5d4dbf375bc43dd7188ef0da1a666b2",
+        "consulted_at": "2026-12-05T13:48:40.096686+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "88e2fbae7a77d0407c370db482abd12f25a91c153d2468cbac5ae14dcebe1115",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-1996436.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2006229",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/053f97dac07eaadb02d953dc92e4430fabc4087a",
+        "consulted_at": "2026-12-05T13:48:40.402282+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "4fd3fdf0baac2e2d725d90e0535f8695c746035b799d5ac15935b43b02b8f2eb",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2006229.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2006363",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/5880f8f797b3353814fa8e6af91e3554a945fefc",
+        "consulted_at": "2026-12-05T13:48:40.770501+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "1a314b21525e0907869c461ed70a3dc45617bfe8d1cb06a0699772eadcbda838",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2006363.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2007448",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/8b0d91430bed0fe3217e8f0a9525ee744fb2d906",
+        "consulted_at": "2026-12-05T13:48:41.084410+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "8905c5bd41b799cac1efd4ce7897f4a1b7847dfab702f8d18cbea7cd79b49bcd",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2007448.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2007721",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/2ef15e0a762e293cd16084202da60dbd7a71803e",
+        "consulted_at": "2026-12-05T13:48:41.391746+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "74feedd61979fb8cd5cf19d440bd33a58d6b7f1665a0537620340b3b0ddbc8ec",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2007721.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2010085",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/cbc77fbf800b88f1f49974c49d62d5c0acc53a95",
+        "consulted_at": "2026-12-05T13:48:41.708599+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "e93009b5778d5a0cb39689ff34a50d27203fca449fe8b882ae04f5e95570393a",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2010085.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2011166",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/fbc2873cc5258e94f8746bceea454f0125782437",
+        "consulted_at": "2026-12-05T13:48:42.038773+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "9339b92ef711162227d1555310fcabd56c9d0ca1848798b552c33d79da4861e9",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2011166.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2013725",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/1354649bc1c6b7bff90eb9e44a7e22544b4ed4c1",
+        "consulted_at": "2026-12-05T13:48:42.377213+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "dc0aacace0e580ef1b365f07b0898858fcf27e0c52925d8b366c1cb99f8daa60",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2013725.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2015213",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/623dbb6a374c8f448f678d226233be618c4606a4",
+        "consulted_at": "2026-12-05T13:48:42.738577+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "9f107fcff30e3dcfd25c99faa49ae237dcd0ad63613cfa40ac056a31e2e829c3",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2015213.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2016236",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/c68f711f9c32d42aadfccd8e9a416b8a82e5fd0e",
+        "consulted_at": "2026-12-05T13:48:43.081747+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "201a976eba4d1554608cb5e59b39f2a32fa1af70cc3c503dcaef819dfaeaaa4b",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2016236.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "lfs-pointer-2017461",
+        "url": "https://api.github.com/repos/SkillCorner/opendata/git/blobs/dda453946dcc75501a38d93a83feae65a7f80dbb",
+        "consulted_at": "2026-12-05T13:48:43.452819+00:00",
+        "revision_or_version": "4340d274572876239c154c90bc507a9b3250a656",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "",
+        "sha256": "5aed5d6ba4cca1e1092776d28613ecf990f1ca98bc1ec1be05bf02ac7d15152e",
+        "logical_path": "derived/protocol-review/2026-12-05/official-documents/lfs-pointer-2017461.source",
+        "bytes": 478,
+        "limitations": [
+          "Documentary or declared metadata verification only; no sporting payload census, scientific validation or permission"
+        ]
+      },
+      {
+        "source_id": "pysport-cup2-rendered",
+        "url": "https://pysport.org/analytics-cup/editions/analytics-cup2",
+        "consulted_at": "2026-12-05",
+        "revision_or_version": "Analytics Cup2.0 live rendered page; no immutable page revision supplied",
+        "verification_status": "VERIFIED_DOCUMENTARY",
+        "excerpt": "20 games of XY Tracking Data including 10 new games.",
+        "sha256": null,
+        "limitations": [
+          "Direct browser DOM inspection of dataset and submission-rule sections; HTTP archive is a shell, not a preserved full rendered document",
+          "No explicit per-match/revision immutable whitelist; no participant eligibility check"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "competition_scope",
+        "statement": "Current Cup2.0 links the football repository and permits provided current/prior Cup data; additional sporting data is excluded",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "pysport-cup2-rendered"
+        ],
+        "scope": "Competition dataset scope",
+        "limitations": "This does not approve publication or establish participant/per-match revision eligibility"
+      },
+      {
+        "claim_id": "catalog_expansion",
+        "statement": "Official catalog history expands10 A-League records to20 in September2026; README still describes10",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "github-catalog-history",
+          "catalog-history-741bdb79",
+          "catalog-history-abbc3ff0",
+          "github-current-readme"
+        ],
+        "scope": "Declared catalog scope",
+        "limitations": "20 records do not establish20 scientifically evaluable matches"
+      },
+      {
+        "claim_id": "dynamic_event_scope",
+        "statement": "Cup announcement refers to ten event matches while pinned tree declares20 event paths and history mentions six v3 refreshes",
+        "status": "PARTIALLY_VERIFIED",
+        "source_ids": [
+          "pysport-cup2-rendered",
+          "github-current-tree",
+          "github-catalog-history"
+        ],
+        "scope": "Product declaration/version scope",
+        "limitations": "Completeness and version comparability not verified by payload inspection"
+      },
+      {
+        "claim_id": "physical175_announcement",
+        "statement": "Official Cup2.0 announces season-level physical aggregates covering175 games",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "pysport-cup2-rendered"
+        ],
+        "scope": "Announcement only",
+        "limitations": "No aggregate payload or underlying match census retrieved"
+      },
+      {
+        "claim_id": "physical_match_census",
+        "statement": "175 announcement conflicts with176 on the older official submission portal; actual aggregate match membership unverified",
+        "status": "CONFLICTING_OFFICIAL_STATEMENTS",
+        "source_ids": [
+          "pysport-cup2-rendered",
+          "pysport-edition1-submission-verified"
+        ],
+        "scope": "Underlying coverage count",
+        "limitations": "Do not silently choose a count or infer match-level outcomes"
+      },
+      {
+        "claim_id": "physical_granularity",
+        "statement": "Pinned official README describes player-season aggregates filtered to performances above60 minutes",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "github-historical-readme"
+        ],
+        "scope": "Documented granularity",
+        "limitations": "Not match/event-level physical outcomes; underlying selection census unknown"
+      },
+      {
+        "claim_id": "pose_availability",
+        "statement": "Official Pose documentation and metadata name1925299 and1996435 with declared archive sizes/checksums",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "github-current-pose-readme",
+          "github-current-pose-manifest",
+          "hf-current-metadata"
+        ],
+        "scope": "Declared products",
+        "limitations": "No Pose ZIP/sample downloaded or parsed"
+      },
+      {
+        "claim_id": "source_pins",
+        "statement": "Current GitHub and HF metadata resolve to existing scientific pins",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "github-current-commit",
+          "hf-current-metadata"
+        ],
+        "scope": "Consultation-time revision equality",
+        "limitations": "No silent update; mutable current endpoints may change later"
+      },
+      {
+        "claim_id": "epv_model_horizon",
+        "statement": "Current official model description defines per-team scoring probability over30 seconds or before play interruption",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "skillcorner-epv"
+        ],
+        "scope": "Current model concept",
+        "limitations": "Not proof of pinned CSV encoding/model version/as-of attribution"
+      },
+      {
+        "claim_id": "epv_fields",
+        "statement": "Pinned README defines12 EPV fields on player_possession rows only",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "github-historical-readme"
+        ],
+        "scope": "Field family and structural availability",
+        "limitations": "Model calibration, exact encoding and total/delta algebra remain unconfirmed"
+      },
+      {
+        "claim_id": "epv_csv_encoding",
+        "statement": "Pinned numeric scale, exact delta/total algebra, model equivalence and as-of attribution are not established by reviewed sources",
+        "status": "PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "scope": "Pinned CSV semantic gate",
+        "limitations": "No inferred0-1/0-100 conversion, confidence interval or practical margin"
+      },
+      {
+        "claim_id": "match_revision_eligibility",
+        "statement": "Official dataset-level scope verified, but no explicit immutable per-match/revision competition whitelist located",
+        "status": "PENDING_CONFIRMATION",
+        "source_ids": [
+          "pysport-cup2-rendered",
+          "github-current-catalog"
+        ],
+        "scope": "Per-match/revision certification",
+        "limitations": "Repository existence alone is insufficient"
+      },
+      {
+        "claim_id": "product_sync",
+        "statement": "Official docs distinguish10 Hz XY/events/phases and25 Hz Pose, separate pipelines and possible position/flag misalignment",
+        "status": "VERIFIED_DOCUMENTARY",
+        "source_ids": [
+          "github-current-pose-readme"
+        ],
+        "scope": "General product limitations",
+        "limitations": "Does not resolve SCI002/003/008/022 observed conflicts"
+      }
+    ],
+    "provider_questions": [
+      {
+        "question_id": "Q01",
+        "topic": "Match/product whitelist and permitted immutable revisions",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q02",
+        "topic": "Dynamic Events ten/twenty and six v3 refreshes",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q03",
+        "topic": "Physical175/176 and aggregate membership/filter",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q04",
+        "topic": "EPV encoding, scale, delta/total algebra and signs",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q05",
+        "topic": "EPV model version, horizon equivalence and calibration",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q06",
+        "topic": "EPV as-of attribution, endpoint frames and turnover perspective",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q07",
+        "topic": "Event/phase/XY/Pose synchronization and spatial conflicts",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q08",
+        "topic": "Sample phase mismatch and product-specific detection flags",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      },
+      {
+        "question_id": "Q09",
+        "topic": "Joint p90 calibration/correlated error",
+        "status": "PENDING_CONFIRMATION",
+        "sent": false,
+        "detail_reference": "docs/f4.1r/provider-questions.md"
+      }
+    ],
+    "payload_downloads": 0
+  },
+  "scientific_id": "524701da2a5d544e01caac7ef61860b1258a1713356b7f198ac7ea3666f4d466"
+}

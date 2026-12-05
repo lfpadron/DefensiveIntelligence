@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "protocol",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "protocol_id": "DI-F4",
+    "lifecycle": "DRAFT_PENDING_APPROVAL",
+    "approval": null,
+    "registry_path": "research/0.2.0-draft/hypotheses.json",
+    "source_pins": {
+      "github": "4340d274572876239c154c90bc507a9b3250a656",
+      "huggingface": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+      "eligibility": "Unverified"
+    },
+    "engine_hashes": {
+      "breakdown_context.py": "d0b72f922822c11e43812677e59fabcec8fcb304a76afac77040c36d04bd8329",
+      "breakdown_contracts.py": "d516965b95a45eab7a0458e9a14059e375298edba34c71e12e31c9ad060c1ce4",
+      "breakdown_detectors.py": "d8bd3e68ebf927fdc241735a6a19192a547be036d38b30dd794ff9a7a23c1713",
+      "breakdown_quality.py": "4459fbbda1c5c40009e8f65fe5b143330913ffdf04c791cc29615b2a7246e91d",
+      "breakdown_runtime.py": "211255f697b9786e17237a4d56ba0f7e3997d45434f75f6046d0755940cff4bf",
+      "breakdown_segments.py": "95cf124ad0173fe0c36e942cdd55a02ef59278de934af9677539edf57cccbe5f",
+      "contextual_contracts.py": "54fdf7b1cb109ecedfa2d3d70f73dddd64c6281a77ad4e7f23edabdb1d7232e8",
+      "defensive_contracts.py": "7ba3ce52abe57f2d1628c3380729835c23cd3fa11fa7b68fb0c712f8c2bff53c",
+      "episode_runtime.py": "7982e6dac39c03b8e0e4b23014d6e9c20ba4ca4fa28c51eb4697e4af71587ee0",
+      "episode_selection.py": "a39375b3656693d56defbbf2afa25b4b1d534a0932545590a2014401f134e652",
+      "readiness_anchors.py": "b997126aac1b1310bf2fb0352971e34f0b712b87940f35e2aac13b9474cd3b3b",
+      "readiness_circular.py": "8e08a3a2e193d27516fe963d98d28acda3abad024713310d8c542599fa3e2ad8",
+      "readiness_context.py": "a927a9a81179d0eeb7f1d7a29b673f57e04679e95a1e2035c6c9c1b3a3aa8131",
+      "readiness_contracts.py": "7088e19c74304924f3262a1d743d0e19f27ba53eae3ff0e746433ac3aad78c31",
+      "readiness_geometry.py": "ab9f9ac8db370c2b11dfc82fa5ff03ab5ef741e1e6596ee63607833fa42ffba5",
+      "readiness_movement.py": "92819417e73bcefeba8c8a58567fe068596cac591602f11dc0ef0156525e160d",
+      "readiness_runtime.py": "339af1ce77b2f4337665d2f82c677950ec789308c27acd363ce700c45c80a8d6",
+      "readiness_sensitivity.py": "736c0d53567288eb272b5951e5472dc479f76c45f51288427b75213596029332",
+      "readiness_temporal.py": "e65e6561c61c3888b4bb295d864ada943a067fac07aee90378ddafc378bc65c7",
+      "recovery_contracts.py": "39acecc6d2a1a7abd4982ef37ed385acfbe5f95c08cd3a3602c20933386c392a",
+      "recovery_detector.py": "6c189bc9e01b8f106d7c8f28d0878a596ed7361ee7dc3b60ecc1608713615000",
+      "recovery_metrics.py": "8ff2bccd9c9ba7d7f941776549a6c8e29503572eb11249e79d51cc2d7ec7ca42",
+      "recovery_quality.py": "6b8b26f29a8330bb4d45e59f65ec4461b49fc5e38c633e76a0f610bbb85e62b9",
+      "recovery_reference.py": "2d075ec6569f4cda4f07054b05bb00c34a03b458d76fc1ef7e5a4829564aba4b",
+      "recovery_runtime.py": "11866b4bd32840dd729da0fd8d61370b216994d245203e92318c6f359a5519e8",
+      "recovery_stability.py": "593636a52250eb07de1b4b15641e26e3f87d84969bd1bb41c45772c9f7b38c41",
+      "recovery_windows.py": "566f44042ed10423cfc00910753a4d413cc1c2213bd692d9b24adc7ae1bab839",
+      "replay_context.py": "ba12d6559e9d67141e3f30a7f387d4fcd63b6caa75a522fb965d9bab72a649ff",
+      "replay_engine.py": "d553c941cc4a2e35957f28c7274362c4f40cc621f3178a2a1fc9d79cba1815ac",
+      "replay_index.py": "92ee392794869a795408be3d0c01393b57ecb8de79d6aeb882efdd72ecdd8c8b",
+      "shape_contracts.py": "1b60d5b180c21fb75e387a839d68f7e2bdb549a324ebddbd916b6a6f66d6d633",
+      "shape_geometry.py": "efbe2c3055c2425a84f76884e1eb160fa2960fbece660ac9f8ca2ab56a071fee",
+      "shape_population.py": "b2ae2c8fab590916b5dd27ae08740059692bf2c4d2ce0c32abcd0403ad5db795",
+      "shape_quality.py": "f1917c9e35f5d938c383d9ef7c09c012530666df6df806fa7262e812af660437",
+      "shape_runtime.py": "cd335e368142da275ba6496918bd544127bbfc2cfd83cfcfb30f361e1b843581",
+      "shape_summaries.py": "971c574ba72874b62beb3aa4ea4f294424d712a6eb03177528b8104c1b1890a3",
+      "shape_temporal.py": "0cd1bb0fd9ae80e1479287fcc7e2e3bc47b3edbf6ada049910e151f236aff673",
+      "temporal_reference.py": "bfac6f54b64969cd47e0620572a178dfafce5042267a0cd141e60f9c2e1f2fb8"
+    },
+    "parameters": {
+      "H1": {
+        "exposure_seconds": 1,
+        "outcome_seconds": 5,
+        "anchor": "phase_start+1s",
+        "population": "full_team_provider",
+        "contrast": "upper_minus_lower_hull_area_quartiles",
+        "direction": "non_directional",
+        "weighting": "equal_match_if_justified",
+        "quantiles": "Empirical inverse CDF on all exposure-valid anchors before future availability: x(ceil(.25n)), x(ceil(.75n)); intact boundary ties; equal cutpoints unavailable",
+        "followup_categories": [
+          "complete_followup",
+          "discontinuity",
+          "epv_missing",
+          "opponent_possession_lost",
+          "period_ended",
+          "phase_ended",
+          "play_interrupted",
+          "tracking_missing"
+        ],
+        "estimand_population": "Full technical follow-up and usable endpoint observed cases; source population all identified defensive anchors",
+        "shape_populations": [
+          "full_team",
+          "outfield",
+          "detected_full_team",
+          "detected_outfield"
+        ],
+        "selection_descriptions": "Prespecified retained/excluded and complete/partial/no-follow-up descriptions; no EPV zero after possession loss"
+      },
+      "H2": {
+        "anchor": "original_confirmation",
+        "control_grid_seconds": 1,
+        "matching": "same_context_nearest_time_1to1_without_replacement",
+        "max_match_distance_seconds": 60,
+        "overlap": "first_confirmation_per_connected_overlap_component",
+        "caliper_sensitivity_seconds": [
+          30,
+          60,
+          120
+        ],
+        "require_detector_evaluable": true,
+        "comparator_information_cutoff": "AT_OR_BEFORE_ANCHOR",
+        "deterministic_order": "match/period/confirmation time/XY frame/candidate ID; nearest unused same-context control, then earlier time/frame/ID"
+      },
+      "H3": {
+        "landmark_seconds_after_confirmation": 2,
+        "outcome_seconds": 5,
+        "relative_band_grid": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "persistence_seconds_grid": [
+          0.3,
+          0.5,
+          1.0
+        ],
+        "landmark_grid_seconds": [
+          1,
+          2,
+          3
+        ],
+        "information_cutoff": "AT_OR_BEFORE_COMMON_LANDMARK",
+        "candidate_end_before_landmark": "Retain separately; not censoring if support continues",
+        "recovery_view": "Original Recovery Fingerprint prefix",
+        "proportion_unit": "percent",
+        "peak_basis": "own_indicator_peak; retrospective if future to landmark"
+      },
+      "H4": {
+        "prior_seconds": 2,
+        "post_seconds": 3,
+        "future_resolves_front": false,
+        "inference": "descriptive_cases"
+      },
+      "H5": {
+        "dropout_proportions": [
+          0,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "burst_seconds": [
+          0.1,
+          0.5,
+          1
+        ],
+        "offset_seconds": [
+          -0.2,
+          -0.1,
+          -0.04,
+          0.04,
+          0.1,
+          0.2
+        ],
+        "spatial_m": [
+          0,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "angular_degrees": [
+          0,
+          5,
+          10,
+          20
+        ],
+        "seeds": [
+          4101,
+          4102,
+          4103
+        ],
+        "design": "staged_hypothetical_not_calibrated",
+        "information_tiers": [
+          "Metadata+Events",
+          "Metadata+Events+XY",
+          "Metadata+Events+XY+Pose",
+          "Hypothetical independent validated reference"
+        ],
+        "external_reference_authorized": false
+      },
+      "coverage_thresholds": "PENDING_JUSTIFICATION",
+      "practical_relevance_margins": "PENDING_JUSTIFICATION",
+      "independent_cluster_adequacy": "PENDING_JUSTIFICATION",
+      "historical_exploration": "1925299/F1-F3 known; not prospective evidence",
+      "bundle_sha256": {
+        "docs/f4.1r/approval-and-amendment.md": "72ce24a7d375fd799e4d5e10a08c42f2429e57c667c131c1bbfc09e6ddd25e27",
+        "docs/f4.1r/epv-semantics.md": "bbd8c9a605b09080c980e937dc0146a98b79760d487104aba59d5963017ad044",
+        "docs/f4.1r/evaluability-and-execution.md": "e38814db081cb9620216656e5737f42ce871847303715ac7d4187c3a209db5b6",
+        "docs/f4.1r/incremental-acquisition-plan.md": "23626f8122426325764eca38baa26c12907fcd6391c8c938f4519dc89634f53e",
+        "docs/f4.1r/methodological-decisions.md": "fafcf1dfec7c9c5c8c20766dd9d452ba14f03a0d787de19d0403740b9ffb132f",
+        "docs/f4.1r/official-source-verification.md": "1659e44e370237d022a5f7287328171dce7c3ba7dd54ce92d76079e6404164d9",
+        "docs/f4.1r/provider-questions.md": "1da094a904f6c8a2d74f85e0ef81191425e3326044c0d6cc0c2a7709eb41b089",
+        "docs/f4.1r/quality-and-information-plan.md": "cfc8c382ab1084e722418a21320a2d153772d2d0ee8a5866d7e04070669ecabc",
+        "docs/f4.1r/scientific-evidence-passport.md": "a54d18c62c7320910d2d531be1d93e2d7348f9bd90cdccae42212adf4f37b729",
+        "docs/f4.1r/scientific-protocol.md": "e83dee19dbcfdcb3e7763413d530084cf0062d8a2987e85880095e60e5827432",
+        "docs/f4.1r/scientific-uncertainty-framework.md": "a76cb63bdf80ca5c1736fa97fd331a63e9a37411484eee30cad34a7ab061e0ed",
+        "docs/f4.1r/statistical-analysis-plan.md": "ced1126938724c007a46c28072d7d7638e07425f9ea2243d06a19b3930093431",
+        "research/0.2.0-draft/acquisition-plan.json": "198fa4f177f783753e76824e5836f06b727755997048805c98c1afb823afcc75",
+        "research/0.2.0-draft/data-gaps.json": "0c147b3a4a97e60eb47a44242c7c51d667382a287ec423db40695ec86c0dc68a",
+        "research/0.2.0-draft/eligibility-matrix.json": "28f5bd88aaec4b877edab8354197f908e98e49c940b53127d94271b5848b9ded",
+        "research/0.2.0-draft/epv-semantics.json": "4cba026958ee3bfaa1e0695652ec41a1f53c4ae74cb6d91fab767bcfd3dcab09",
+        "research/0.2.0-draft/hypotheses.json": "3c6df8244e870c3dbee50058cd41773211218bfe824f818b00725766e516814b",
+        "research/0.2.0-draft/methodological-decisions.json": "8709ec4fae6b53f49333d45bd02a329b460e3369e4f785828a0a0490893d06c0",
+        "research/0.2.0-draft/requirements-matrix.json": "6047219bc808aec2166f00579de7f6db4449bd18041e1dc400fd168db9c3b625",
+        "research/0.2.0-draft/scientific-issues.json": "e1cdbfad925be153b21c0abd26d58517d20370a6ec234017695850b8d4b0fbfd",
+        "research/0.2.0-draft/source-verification.json": "46e6441999a50d8ac630af0f0650be27c648938c7fd45909b888655138dfa5fc",
+        "research/0.2.0-draft/variables.json": "39b2e042bf602a983847243c5dba3678719b23ad80fcc0f9929761b9b59e22c5",
+        "research/review-baselines/f4.1-original-files.json": "2be248fb663bf79bba634d4e6b4d35ed833abbc0a5c632cbfea1e9ab294404a4",
+        "schemas/research/1.1.0/review-declaration.schema.json": "5774eef8956cd33d840f55508584f6af49727134df7b7e4fe6e5701924a86dd0",
+        "scripts/validate_protocol_review.py": "7a68a9d00a3dc1b487516f9cfa6316313f6820efdb683f2994178e5ad9b2fc07",
+        "src/defensive_intelligence/research_review_contracts.py": "943b32ddb60e780a6bf7059c97062a01d2f59b2bc09352c12c6556d7c49d6e2f"
+      },
+      "methodological_decision_id": "4434128848c576d8e60c3abadf2565df1c3c7a5cb5e7f7c303861c7727e0fe0f",
+      "source_verification_id": "524701da2a5d544e01caac7ef61860b1258a1713356b7f198ac7ea3666f4d466",
+      "D06": "PENDING_JUSTIFICATION",
+      "composition_thresholds": "PENDING_JUSTIFICATION",
+      "inference_feasibility": "PENDING_JUSTIFICATION"
+    },
+    "amendment": {
+      "parent_id": "a938d726fc737c29afd4512ab466f1ff3e0258bd756e1f5fca840cd771f97dee",
+      "parent_version": "0.1.0-draft",
+      "reason": "F4.1R user-approved methodological adjustments and official documentary review; no new scientific results",
+      "changes": [
+        "D01-D10 user methodological record and bounded approval provenance",
+        "H1 complete-follow-up population, eight endings, inverse-CDF/ties and selection descriptions",
+        "H2 detector-evaluable prior-only matching and30/60/120s sensitivity",
+        "H3 observable landmark cohorts, candidate-end/censoring separation and Fingerprint prefix",
+        "D06 six axes and descriptive/inferential gates",
+        "H5 correlated scenarios and four information tiers",
+        "Official edition/catalog/source/EPV verification and eligibility limits",
+        "Incremental file proposal with declared LFS payload metadata and separate permissions",
+        "Recovery own-indicator peak and percent dictionary erratum; engines unchanged",
+        "Passport source-verification and inference restrictions"
+      ],
+      "knowledge_status": "HISTORICAL_EXPLORATORY_KNOWN"
+    },
+    "approval_decisions": [
+      "Nine methodological approvals bound to parent; D06 pending; exact revised identity unapproved",
+      "research/0.2.0-draft/methodological-decisions.json",
+      "docs/f4.1r/approval-and-amendment.md"
+    ]
+  },
+  "scientific_id": "09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9"
+}

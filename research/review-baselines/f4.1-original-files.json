@@ -1,0 +1,30 @@
+{
+  "parent_scientific_id": "a938d726fc737c29afd4512ab466f1ff3e0258bd756e1f5fca840cd771f97dee",
+  "parent_version": "0.1.0-draft",
+  "sha256": {
+    "research/0.1.0-draft/acquisition-plan.json": "d405677119a4da7b83b150e485e45250b888bea7a267cc8394b68171e6a45902",
+    "research/0.1.0-draft/data-gaps.json": "6e8e3a267670fdeb0e494a941f4de54989abbc30c688acd87b223c584f1eb418",
+    "research/0.1.0-draft/engine-hashes.json": "4df85b1bd68f63d7477a98a58aee43146c376863b11a684f28628640dafa7a3b",
+    "research/0.1.0-draft/hypotheses.json": "fc43162470ee83d7f59def2f9b33dd6dae9a8df8b19df7e95783c7a16d4b7e32",
+    "research/0.1.0-draft/protocol.json": "509f5cb6b7a131b1b8fc6e96be8c51248651b514f2a67ea148e3d03c486cb159",
+    "research/0.1.0-draft/scientific-issues.json": "392ce3976209685fb182d4d0276e5f2d6103a666c3e17a2249d1f4c5005bbb25",
+    "research/0.1.0-draft/sources.json": "3d3c31b6a7b837f9a93c6dce83c9bb762f7c650b2f3c9242c0d0da0c61c5a1a4",
+    "research/0.1.0-draft/variables.json": "bb800f47062b9d420c54b8291b1d1eec09c17e8191bc5e7e8e71686c2060ae83",
+    "schemas/research/1.0.0/declaration.schema.json": "f73aeafc809e97070697bbddf32ef3ac3d4c85018978a4565ba068e0b5899638",
+    "docs/scientific-protocol.md": "f09bc389092b6e7e93ba681150701409325a67a07b26100f759f2083140e531a",
+    "docs/statistical-analysis-plan.md": "f23fe74cb27e87160a3f43a3d783e91a48c3842e276c4554e99ff570dd81b557",
+    "docs/scientific-uncertainty-framework.md": "fe25729d20a66704ce6dca8fec561b318b5a99a8ac7196376e13df969b7b6599",
+    "docs/research-evaluability.md": "72d5b12ac903347c18b41f163ec4cefa9f3a414ecb5b3fcdb1517c8221e1115d",
+    "docs/scientific-conclusion-rules.md": "1f911a966a514f92109ac003701d78f1819c606bf23917d047a29fa72ec9cdc8",
+    "docs/scientific-evidence-passport.md": "2834894f91bf2d70b8c988c3f327d59be00f05ea0498666effb78a1b97a39de4",
+    "docs/data-gap-analysis-methodology.md": "9ad863e79725d0a127057d85a1e7f0a969f01413d055d4bcc9223f48105c735d",
+    "docs/scientific-evidence-inspector-design.md": "ea333c5c3510244ab79377f55e32d3aa913d4ee8bb2b685db9c7b9217d490c60",
+    "docs/scientific-batch-plan.md": "7783b0cf3dedc15fa20600205c31e6ae5466210adb58b7885800f51d1c735e47",
+    "docs/protocol-freeze-and-amendments.md": "d515f46ce67f837fd44761e16e33ed8d4f939ad277b712efbb27eaf15331898a",
+    "docs/f4.2-acquisition-plan.md": "a0f9e88e424a989057292e728764a17d26f5119533418f54105094174acaaf70",
+    "src/defensive_intelligence/research_contracts.py": "77c6a191334dd159a0b436ce1fe25e83882105666d1ba1525c35d1760d5648c3",
+    "scripts/validate_research_protocol.py": "1b25453593f498d485ac9824e3a667bb75be1728da8e94a9d67676eb2a84a46a",
+    "tests/test_research_contracts.py": "381fa1c965dc6401fbc1b4c2440a9ff0c14eb672fe6f36e6c3398675df2988d4",
+    "results-F4.1.md": "f44b97579d0937b0ef0e5cf958778e6d99d5a326c775547bcd1bdd74a303f5e2"
+  }
+}

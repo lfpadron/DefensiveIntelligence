@@ -164,3 +164,25 @@ gates. Local official README announcements of 10 XY/events and 2 Pose matches di
 from 20 declared XY/event/phase/metadata paths in the pinned tree; the physical175
 announcement and Cup eligibility remain unconfirmed. No source-count inference
 resolves SCI-006. All real hypotheses are NOT_EVALUATED, pending protocol approval.
+
+## F4.1R update — 2026-12-05
+
+SCI-001–023 remain OPEN. Official documentary verification now establishes the
+Cup2.0 dataset-level scope, the ten-to-twenty catalog expansion and the physical175
+announcement. An older official portal says176; underlying aggregate membership,
+per-match/revision certification and event-version comparability remain unresolved.
+Current GitHub/HF metadata matches the existing scientific pins; none was advanced.
+See [verification](f4.1r/official-source-verification.md) and the revised issue map.
+
+Current EPV documentation clarifies a30-second/interruption probability concept;
+pinned CSV encoding/algebra/model equivalence/as-of attribution remain pending.
+No scientific hypothesis was evaluated. Existing synchronization, composition,
+onset, censoring, joint/angular and selected-cohort limitations remain in force.
+
+The original F4.1 variable dictionary misstated Recovery proportion as a fraction
+and described a representative peak. Existing recovery_metrics/recovery_detector
+actually use100 times the ratio and each indicator's own peak. The revised0.2.0
+dictionary corrects this documentary mismatch; the original draft, engines and
+historical results remain byte-identical. Nine methodological decisions are recorded
+as approved by the supplied addendum; D06 and exact revised-protocol approval remain
+pending. No issue is closed by this review.

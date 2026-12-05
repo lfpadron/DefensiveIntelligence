@@ -211,3 +211,15 @@ count, censoring, identity, reference and approval consistency require the seman
 validator. Neither can certify scientific truth, actual human approval, adequacy of
 independent clusters or official Cup eligibility. Future contract evolution must
 retain immutable prior versions and separate operational from scientific identity.
+
+## F4.1R update — 2026-12-05
+
+TECH-001–008 remain tracked, including TECH-005 automatic memory/eviction and the
+166 inherited typing diagnostics. No unrelated fix, dependency, cache deletion,
+index reconstruction, scientific worker, deep profiling or UI is introduced.
+Review contracts are additive and preserve schema1.0.0 and its tests. A source
+verification record certifies documentary provenance only, not scientific truth,
+human approval of a newly generated identity, payload completeness or statistical
+adequacy. PySport's saved raw HTML is an application shell; its substantive rules
+were verified through the rendered official page, with that archival limitation
+explicitly recorded. Public-source changes require a future documentary amendment.

@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "methodological_decisions",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "parent_protocol_id": "a938d726fc737c29afd4512ab466f1ff3e0258bd756e1f5fca840cd771f97dee",
+    "parent_version": "0.1.0-draft",
+    "user_record": {
+      "approval_date": "2026-12-04",
+      "source_sha256": "17166d0ae6f0cc6d46e37df93a01bf1aeed90281ed3ff332d11a66a43d5f210f",
+      "provenance": "User-authored F4.1R addendum supplied for this review",
+      "exact_restriction": "Esta revisión no autoriza todavía congelar el protocolo ni iniciar F4.2."
+    },
+    "revised_protocol_reference": {
+      "version": "0.2.0-draft",
+      "logical_path": "research/0.2.0-draft/protocol.json",
+      "identity_binding": "See amendment.json and approval-request.json after generation; no circular approval claim"
+    },
+    "decisions": [
+      {
+        "decision_id": "D01",
+        "original_proposal": "One primary exploratory non-directional question; secondary exploratory H2-H4 and methodological H5",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "Primary means research priority, not confirmation",
+          "Retain explored1925299 history; future confirmation needs appropriate independent evidence and prospective amendment"
+        ],
+        "user_decision": "APPROVED",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "No retrospective confirmation; future new-evidence design"
+        ],
+        "required_evidence": [
+          "No retrospective confirmation; future new-evidence design"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D02",
+        "original_proposal": "Hull quartiles/full-team provider/phase+1s/prior1s/post5s/context/ties/equal-match weighting",
+        "methodological_recommendation": "Revised draft proposes empirical inverse-CDF cutpoints on exposure-valid anchors, intact ties and context-specific equal-match summaries; exact implementation awaits revised-identity review",
+        "approved_adjustments": [
+          "Separate all defensive anchors from complete-follow-up/endpoint observed-case estimand",
+          "Retain eight follow-up/ending categories and informative possession-loss interpretation",
+          "Document quartile calculation, ties, insufficient strata and unequal observation counts; preserve equal-match weighting",
+          "Four Shape populations and complementary selection descriptions"
+        ],
+        "user_decision": "APPROVED_WITH_ADJUSTMENTS",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "EPV pinned encoding/team/time and full-follow-up selection limitations",
+          "No numerical D06 criterion invented"
+        ],
+        "required_evidence": [
+          "EPV pinned encoding/team/time and full-follow-up selection limitations",
+          "No numerical D06 criterion invented"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D03",
+        "original_proposal": "Confirmation anchor/1s grid/same-context1:1 without replacement/60s/first-overlap candidate",
+        "methodological_recommendation": "Revised draft proposes chronological candidate processing and greedy nearest-time matching with deterministic ties; exact implementation awaits revised-identity review",
+        "approved_adjustments": [
+          "Controls must be detector-evaluable",
+          "Separate negative detector, unevaluable, outside-selection and uncertain-onset states",
+          "Use only pre-anchor context and document deterministic matching order, unmatched controls and limitations; never future EPV or recovery",
+          "Propose30/60/120s caliper sensitivity; ANY16 remains historical"
+        ],
+        "user_decision": "APPROVED_WITH_ADJUSTMENTS",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Valid original detector and pre-anchor context; no future matching"
+        ],
+        "required_evidence": [
+          "Valid original detector and pre-anchor context; no future matching"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D04",
+        "original_proposal": "Confirmation+2s common landmark/frozen references/indicator and combined comparisons",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "Use only information available by common landmark",
+          "Separate candidate end with continued observation from pre-landmark censoring",
+          "Reuse original Recovery Fingerprint prefix; no ever-recovery groups"
+        ],
+        "user_decision": "APPROVED_WITH_ADJUSTMENTS",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Verified reference/search-anchor availability and landmark support"
+        ],
+        "required_evidence": [
+          "Verified reference/search-anchor availability and landmark support"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D05",
+        "original_proposal": "Prior2s/post3s/axial-directional distinction/prior-motion strata/descriptive scope",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "No future displacement to resolve prior front",
+          "No gaze/attention/intention/cognitive reaction claims",
+          "Two declared Pose matches; frames/joints not independent"
+        ],
+        "user_decision": "APPROVED",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Valid required joints/clock/position and limited match population"
+        ],
+        "required_evidence": [
+          "Valid required joints/clock/position and limited match population"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D06",
+        "original_proposal": "Justified practical relevance, coverage, composition, independent cluster and inference criteria",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [],
+        "user_decision": "PENDING_JUSTIFICATION",
+        "approval_date": null,
+        "remaining_conditions": [
+          "Practical margins, scientific coverage/composition requirements, cluster adequacy and inference feasibility remain PENDING_JUSTIFICATION"
+        ],
+        "required_evidence": [
+          "Practical margins, scientific coverage/composition requirements, cluster adequacy and inference feasibility remain PENDING_JUSTIFICATION"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D07",
+        "original_proposal": "Prespecified seeded quality and parameter sensitivity without favorable-result selection",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "Random, structured and correlated coverage/spatial/joint/time/gap/composition scenarios",
+          "Four information tiers including hypothetical independent references",
+          "No p90-derived calibrated distribution; no original-as-ground-truth claim"
+        ],
+        "user_decision": "APPROVED_WITH_ADJUSTMENTS",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Scenario assumptions/calibration and separate execution permission; L4 external reference remains hypothetical"
+        ],
+        "required_evidence": [
+          "Scenario assumptions/calibration and separate execution permission; L4 external reference remains hypothetical"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D08",
+        "original_proposal": "Official source, competition, catalog and EPV verification",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "Read only official public docs/rules/schemas/catalog metadata",
+          "Record URL/date/version/excerpt/hash/status/limits",
+          "Current versus pinned sources kept distinct; no sporting payload or messages"
+        ],
+        "user_decision": "APPROVED",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Per-match/revision eligibility, EPV encoding/algebra/as-of attribution and synchronization gaps remain pending"
+        ],
+        "required_evidence": [
+          "Per-match/revision eligibility, EPV encoding/algebra/as-of attribution and synchronization gaps remain pending"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D09",
+        "original_proposal": "Incremental acquisition with permission separate from methodology",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "Prepare exact file/product/revision/size/checksum/QC/resource/priority proposal",
+          "Every sporting payload remains NOT_AUTHORIZED"
+        ],
+        "user_decision": "APPROVED",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Exact future acquisition scope, storage and separate explicit authorization"
+        ],
+        "required_evidence": [
+          "Exact future acquisition scope, storage and separate explicit authorization"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      },
+      {
+        "decision_id": "D10",
+        "original_proposal": "Seven conclusion states with feasibility/execution/conclusion separated",
+        "methodological_recommendation": "docs/f4.1r/scientific-protocol.md and corresponding detailed review plan",
+        "approved_adjustments": [
+          "Retain insufficient/missing/nonidentifiable/inconclusive outcomes and data gaps",
+          "No one-threshold conclusion, global Confidence Score or automatic tactical advice"
+        ],
+        "user_decision": "APPROVED",
+        "approval_date": "2026-12-04",
+        "remaining_conditions": [
+          "Real hypotheses stay NOT_EVALUATED; future conclusions need defensible evidence"
+        ],
+        "required_evidence": [
+          "Real hypotheses stay NOT_EVALUATED; future conclusions need defensible evidence"
+        ],
+        "execution_restrictions": [
+          "No scientific execution or workers",
+          "No sporting payload acquisition",
+          "No definitive protocol freeze or public preregistration",
+          "No F4.2 or publication",
+          "No provider contact without separate explicit authorization"
+        ]
+      }
+    ],
+    "scope": "METHODOLOGICAL_DECISIONS_ONLY_NOT_REVISED_PROTOCOL_APPROVAL"
+  },
+  "scientific_id": "4434128848c576d8e60c3abadf2565df1c3c7a5cb5e7f7c303861c7727e0fe0f"
+}

@@ -1,4 +1,4 @@
-# Roadmap — 2026-12-03
+# Roadmap — 2026-12-05
 
 | Phase | Scope | Authorization/status |
 |---|---|---|
@@ -8,6 +8,7 @@
 | F3.6A | Resource Characterization & Scientific Readiness Audit | Completed historical diagnostic increment |
 | F3.6B | Targeted Optimization & Scientific Readiness | Consolidated locally as c7ef128 after 690 initial Regression tests |
 | F4.1 | Scientific Protocol & Hypotheses | Draft protocol, versioned declarations and synthetic/offline validation; pending user approval |
+| F4.1R | Protocol Review & Official Source Verification | Nine methodological approvals recorded; D06 pending; revised 0.2.0-draft awaits exact-identity approval; no acquisition or execution |
 | F4.2 | Multi-match Evaluation | Proposed; source authorization and eligibility required |
 | F4.3 | Uncertainty & Robustness Evaluation | Proposed controlled degradation; reference observations are not ground truth |
 | F4.4 | Scientific Findings & Evidence | Proposed positive/negative findings, limitations and source improvements |
@@ -19,6 +20,9 @@ F4.1 now provides the [protocol](scientific-protocol.md), [statistical plan](sta
 [Evidence Passport](scientific-evidence-passport.md), [Data Gap Analysis](data-gap-analysis-methodology.md)
 and [approval decisions](protocol-freeze-and-amendments.md). All real hypotheses remain
 NOT_EVALUATED. Protocol approval and acquisition/execution authorization are separate.
+The [F4.1R review](f4.1r/scientific-protocol.md) preserves the original draft and
+adds official documentary verification, decision traceability, descriptive/inferential
+gates and a separately authorized acquisition proposal. See [F4.1R results](../results-F4.1R.md).
 F4.3 includes Data Quality Requirements and a future Data Quality Sensitivity Map;
 sensitivity ranges are not statistical confidence intervals. No F4 experiment runs now.
 

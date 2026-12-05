@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "epv_semantics",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "fields": [
+      {
+        "field": "possession_epv_for_start",
+        "meaning": "Attacking-team value at possession start",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Original possession start",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "possession_epv_for_end",
+        "meaning": "Attacking-team value at possession end",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Original possession end",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "possession_epv_against_start",
+        "meaning": "Opposing threat component at possession start",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Original possession start",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "possession_epv_against_end",
+        "meaning": "Opposing threat component at possession end",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Original possession end",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "possession_epv_delta_for",
+        "meaning": "Change in for component across possession",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Possession interval",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "possession_epv_delta_against",
+        "meaning": "Change in against component across possession",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Possession interval",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "possession_epv_total",
+        "meaning": "Net possession contribution; exact algebra pending",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Possession interval",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "pass_reception_epv_for",
+        "meaning": "For component at pass reception",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Pass reception; exact row linkage pending",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "pass_reception_epv_against",
+        "meaning": "Against component at pass reception",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Pass reception; exact row linkage pending",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "pass_epv_delta_for",
+        "meaning": "Pass for-component change",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Pass interval; attribution pending",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "pass_epv_delta_against",
+        "meaning": "Pass against-component change",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Pass interval; attribution pending",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      },
+      {
+        "field": "pass_epv_total",
+        "meaning": "Net pass contribution; exact algebra pending",
+        "team_perspective": "Original event attacking/opposing teams; validate fixed defending/opponent mapping, including turnovers and reception",
+        "temporal_attribution": "Pass interval; attribution pending",
+        "availability": "Documented on player_possession rows only; structural absence elsewhere is not zero",
+        "scale_status": "PINNED_CSV_ENCODING_PENDING_CONFIRMATION",
+        "source_ids": [
+          "github-historical-readme",
+          "skillcorner-epv"
+        ],
+        "limitations": [
+          "Current probability concept does not establish pinned numeric encoding or calibration",
+          "No assumed complement/total equation, interpolation or EPV zero after turnover"
+        ]
+      }
+    ],
+    "model_semantics": {
+      "source_id": "skillcorner-epv",
+      "publication_date": "2026-08-07",
+      "concept": "Each team scoring probability within30 seconds or before interruption",
+      "research_endpoint_window_seconds": 5,
+      "these_are_different_horizons": true,
+      "pinned_model_equivalence": "PENDING_CONFIRMATION"
+    },
+    "unresolved": [
+      "CSV encoding/units",
+      "Exact delta/total equations",
+      "Pinned model version/calibration",
+      "As-of availability/time attribution",
+      "Team perspective at turnover/reception"
+    ],
+    "inference_restrictions": [
+      "No practical EPV margin before pinned semantics",
+      "No new associations or inference in F4.1R"
+    ]
+  },
+  "scientific_id": "0cf0fce1a84ea6b7e6e879b92cc9ddab1ee18803fac25b7f8c1de94e9006eb6f"
+}

@@ -90,3 +90,14 @@ See [structural schema](../schemas/research/1.0.0/declaration.schema.json) and
 [semantic validator](../src/defensive_intelligence/research_contracts.py). F3.6B
 ArtifactReference v2 remains the portable evidence mechanism. Future navigation and
 batch adapters are designs only; all real hypotheses remain NOT_EVALUATED.
+
+## Additive F4.1R review extension
+
+Schema1.1.0 wraps the unchanged original passport with exact source-verification and
+methodological-decision references, explicit D06 inference restrictions and an
+eight-category follow-up ledger. Parent/revised/decision identities are joined by
+an amendment record and an unfilled approval request. Nine user-approved methodological
+decisions cannot authorize a new protocol identity or execution automatically.
+See [review passport](f4.1r/scientific-evidence-passport.md) and
+[review schema](../schemas/research/1.1.0/review-declaration.schema.json). Original
+engine contracts, artifact references and all real NOT_EVALUATED states are retained.

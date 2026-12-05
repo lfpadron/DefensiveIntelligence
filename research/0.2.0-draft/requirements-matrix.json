@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "requirements_matrix",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "axes": [
+      "mathematical_evaluability",
+      "observation_coverage",
+      "population_representativeness",
+      "practical_relevance",
+      "independent_cluster_adequacy",
+      "statistical_inference_feasibility"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "R01",
+        "axis": "mathematical_evaluability",
+        "status": "DOCUMENTED_EXISTING_CONTRACT",
+        "criterion": "Finite identifiable inputs, metric-specific player/joint minima, valid-zero/degenerate states, nonzero required denominator, original reference/persistence/time requirements",
+        "source": "docs/f4.1r/evaluability-and-execution.md",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R02",
+        "axis": "observation_coverage",
+        "status": "PENDING_JUSTIFICATION",
+        "criterion": "Variable-specific requested-slot coverage and source/composition support; original operational gates preserved, no universal scientific percentage",
+        "source": "D06",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R03",
+        "axis": "population_representativeness",
+        "status": "PENDING_JUSTIFICATION",
+        "criterion": "Target sampling, inclusion/missingness and composition argument; no selected-subset claim for all episodes",
+        "source": "D06",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R04",
+        "axis": "practical_relevance",
+        "status": "PENDING_JUSTIFICATION",
+        "criterion": "Justified native-unit effect interpretation; EPV margin only after encoding/semantics",
+        "source": "D06",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R05",
+        "axis": "independent_cluster_adequacy",
+        "status": "PENDING_JUSTIFICATION",
+        "criterion": "Match/team/player/episode dependence and independent information; no universal match count",
+        "source": "D06",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R06",
+        "axis": "statistical_inference_feasibility",
+        "status": "PENDING_JUSTIFICATION",
+        "criterion": "Identifiable estimand and defensible modeling/censoring/missingness assumptions",
+        "source": "D06",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R07",
+        "axis": "mathematical_evaluability",
+        "status": "PENDING_CONFIRMATION",
+        "criterion": "Pinned EPV numeric encoding, algebra, perspective, time and model equivalence",
+        "source": "research/0.2.0-draft/epv-semantics.json",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R08",
+        "axis": "population_representativeness",
+        "status": "PENDING_CONFIRMATION",
+        "criterion": "Competition match/product/revision certification; dataset scope verified separately",
+        "source": "research/0.2.0-draft/eligibility-matrix.json",
+        "numeric_scientific_margin": null
+      },
+      {
+        "requirement_id": "R09",
+        "axis": "mathematical_evaluability",
+        "status": "REQUIRED_PER_SELECTION",
+        "criterion": "Verified source period/frame/clock joins; prior-only comparator/landmark inputs",
+        "source": "SCI002/003/008/022",
+        "numeric_scientific_margin": null
+      }
+    ],
+    "pathways": [
+      {
+        "pathway_id": "DESCRIPTIVE_FLOW",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R09",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R05",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H1_GEOMETRY",
+        "hypotheses": [
+          "H1"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R09",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H1_H2_H3_EPV",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R07",
+          "R09",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H2_CANDIDATES_CONTROLS",
+        "hypotheses": [
+          "H2"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R09",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R05",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H3_FINGERPRINT_LANDMARK",
+        "hypotheses": [
+          "H3"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R09",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H4_PRIOR_POSE",
+        "hypotheses": [
+          "H4"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R09",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H5_HYPOTHETICAL_SCENARIOS",
+        "hypotheses": [
+          "H5"
+        ],
+        "mode": "DESCRIPTIVE",
+        "status": "POTENTIALLY_AUTHORIZABLE_NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "R01",
+          "R09",
+          "APPROVED_SCENARIO_ASSUMPTIONS",
+          "EXACT_REVISED_PROTOCOL_REVIEW",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "R02",
+          "R03",
+          "R05",
+          "Competition claims/acquisition additionally requireR08; no assumption of representative complete cases"
+        ],
+        "required_authorization": "Explicit bounded future execution scope; no permission in F4.1R"
+      },
+      {
+        "pathway_id": "H1_H4_STATISTICAL_INFERENCE",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "mode": "INFERENTIAL",
+        "status": "BLOCKED_PENDING_JUSTIFICATION",
+        "blocking_requirements": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06",
+          "R07_if_EPV",
+          "R09",
+          "EXPLICIT_EXECUTION_AUTHORIZATION"
+        ],
+        "nonblocking_limits": [
+          "Observed descriptive quantities may exist despite blocked inference"
+        ],
+        "required_authorization": "New justified inferential specification and explicit authorization"
+      },
+      {
+        "pathway_id": "L4_INDEPENDENT_REFERENCE",
+        "hypotheses": [
+          "H5"
+        ],
+        "mode": "HYPOTHETICAL_REFERENCE",
+        "status": "NOT_AUTHORIZED",
+        "blocking_requirements": [
+          "SEPARATE_DESIGN",
+          "SEPARATE_DATA_PERMISSION",
+          "COMPETITION_ADMISSIBILITY_REVIEW"
+        ],
+        "nonblocking_limits": [
+          "Reference quality/transportability still require validation"
+        ],
+        "required_authorization": "Hypothetical only; no acquisition or comparison"
+      }
+    ],
+    "execution_authorized": false
+  },
+  "scientific_id": "d6e62fb56003286096b0f7db2bfe0d7e9cbbccdd9b58f436f627036096305456"
+}

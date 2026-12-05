@@ -1,0 +1,3623 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "acquisition_review",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "items": [
+      {
+        "match_id": 2017461,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 28545,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "db27759bf734dc8e3d9e56f047965cc7c74833bc3d0345ee3821ab97681ce4b9",
+          "verification": "LOCAL_METADATA_BYTES_VERIFIED",
+          "official_git_blob_sha1": "281fd462ac1ca85a6d9ed2d5b5d5a7654627abe4"
+        },
+        "local_availability": "VERIFIED_LOCAL_METADATA_ONLY",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 28545,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_LOCAL_METADATA_NO_DOWNLOAD",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2017461/2017461_match.json"
+      },
+      {
+        "match_id": 2017461,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 89543442,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "59cfa5588efee041da439f44df5b5b92f2b7305571dc831164e3d05f7415787a",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "dda453946dcc75501a38d93a83feae65a7f80dbb",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2017461"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 89543442,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2017461/2017461_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2017461,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 3957366,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "68380a92e6fa7c3df056a2e5addc00af1d1a393a",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 3957366,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2017461/2017461_dynamic_events.csv"
+      },
+      {
+        "match_id": 2017461,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 118313,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "83fbec6d78c9acfed20593545bfda121821365e9",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 118313,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2017461/2017461_phases_of_play.csv"
+      },
+      {
+        "match_id": 2016236,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33791,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "8bb23c902bb3d5ea82092f6b9c8c20e2379fa67b",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33791,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2016236/2016236_match.json"
+      },
+      {
+        "match_id": 2016236,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 94737872,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "d78555f9dfd7d1ce9de38066d3c98e6d54417c6d45d73b1f1ce7e26f07263d8f",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "c68f711f9c32d42aadfccd8e9a416b8a82e5fd0e",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2016236"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 94737872,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2016236/2016236_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2016236,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4542962,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "6dd13e08dc962c87ebd0392eadb60c06eec2d632",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4542962,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2016236/2016236_dynamic_events.csv"
+      },
+      {
+        "match_id": 2016236,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 133630,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "8d0b1eefbbdae01260bd295d5133af6f02f8001d",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 133630,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2016236/2016236_phases_of_play.csv"
+      },
+      {
+        "match_id": 2015213,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 27937,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "1d58d487d5ca7f8c9cfe28de8a9757e3fae2aff4",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 27937,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2015213/2015213_match.json"
+      },
+      {
+        "match_id": 2015213,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 102030769,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "413990d0024d84856ce1f2a16866b8887472c0cea22c61caef0d1f46505a609e",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "623dbb6a374c8f448f678d226233be618c4606a4",
+          "pointer_bytes": 134,
+          "metadata_source_id": "lfs-pointer-2015213"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 102030769,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2015213/2015213_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2015213,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4417152,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "a4ce1f7555f6f9f53700823451b94f621785314e",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4417152,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2015213/2015213_dynamic_events.csv"
+      },
+      {
+        "match_id": 2015213,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 134493,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "b46c9cb5b1cdc30e2ddd5b9a316547122e1ebeff",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 134493,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2015213/2015213_phases_of_play.csv"
+      },
+      {
+        "match_id": 2013725,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 27899,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4309772e339cd1f9ebc2aeb4a429076287af3a00",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 27899,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2013725/2013725_match.json"
+      },
+      {
+        "match_id": 2013725,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 96059074,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "13eb83329814ed5f5d73da8f8ab5c5979d6c8a7858e89e28a7fa8072f91fb250",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "1354649bc1c6b7bff90eb9e44a7e22544b4ed4c1",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2013725"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 96059074,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2013725/2013725_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2013725,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4508257,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bcca1fe2890119d20b9b7bd13c0a2f9245a7c5f0",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4508257,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2013725/2013725_dynamic_events.csv"
+      },
+      {
+        "match_id": 2013725,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 130821,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "90d4885a26817703b0f7736b0e47703f59c3dc41",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 130821,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2013725/2013725_phases_of_play.csv"
+      },
+      {
+        "match_id": 2011166,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 28420,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "6468e14c07f0108c56cd3457544c106643161099",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 28420,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2011166/2011166_match.json"
+      },
+      {
+        "match_id": 2011166,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 87441570,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "8ec2937050930d87e4f52b2d65515f70ef8edd0ae2814bf40155c4448133390e",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "fbc2873cc5258e94f8746bceea454f0125782437",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2011166"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 87441570,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2011166/2011166_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2011166,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 3846412,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "40750a5f2da06c032a10c7ca50953f8d89e78078",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 3846412,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2011166/2011166_dynamic_events.csv"
+      },
+      {
+        "match_id": 2011166,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 121175,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "0d191c3f8d3f373c41ee8110c2a196166c36e6e5",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 121175,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2011166/2011166_phases_of_play.csv"
+      },
+      {
+        "match_id": 2010085,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33744,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "82b15d3e8cac13d0403259785302023ad89ab9ca",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33744,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2010085/2010085_match.json"
+      },
+      {
+        "match_id": 2010085,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 92516156,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "04562d9754b2977c80430535e9b5733426bc4ce910db56fe7a3760876211ac5a",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "cbc77fbf800b88f1f49974c49d62d5c0acc53a95",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2010085"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 92516156,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2010085/2010085_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2010085,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4484006,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "ef8e9435749fae31c2b3f6bab01731c3d7ddc6b5",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4484006,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2010085/2010085_dynamic_events.csv"
+      },
+      {
+        "match_id": 2010085,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 115871,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dd1df31ea9e76118e99b8d1dc44377ebb72c4873",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 115871,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2010085/2010085_phases_of_play.csv"
+      },
+      {
+        "match_id": 2007721,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33745,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "0bbbabf46dd7330bf8d16faf979fbf576f37218d",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33745,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007721/2007721_match.json"
+      },
+      {
+        "match_id": 2007721,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 92872706,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "fea913b8d4cbde8d85c6bdf5f1a4b3fd203b78227e976a171c8ab0946705d378",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "2ef15e0a762e293cd16084202da60dbd7a71803e",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2007721"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 92872706,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007721/2007721_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2007721,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4653039,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "a55b5132980dc1b90ae909e64a2c0a55069d631b",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4653039,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007721/2007721_dynamic_events.csv"
+      },
+      {
+        "match_id": 2007721,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 116997,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "7b61a82555d8ea1fa958b5b0645e324cb08b59f0",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 116997,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007721/2007721_phases_of_play.csv"
+      },
+      {
+        "match_id": 2007448,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 32670,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "7798b2874d7593e33c9700ba19b12b380a64c65b",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 32670,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007448/2007448_match.json"
+      },
+      {
+        "match_id": 2007448,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 90025383,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "12d00d6e4257218812df6e4c4263c49387ba0313a83ff8d826c4416828f9c798",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "8b0d91430bed0fe3217e8f0a9525ee744fb2d906",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2007448"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 90025383,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007448/2007448_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2007448,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4146729,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "5aea97c02efd4bd0b6743ffddf61228ceda988d7",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4146729,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007448/2007448_dynamic_events.csv"
+      },
+      {
+        "match_id": 2007448,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 113871,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "aaf6577efc71bfa092998f675abb0ab4e33fb4bc",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 113871,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2007448/2007448_phases_of_play.csv"
+      },
+      {
+        "match_id": 2006363,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33294,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "edaf492c5fc4c98cb871a8ade25065e9a38d6ef7",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33294,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006363/2006363_match.json"
+      },
+      {
+        "match_id": 2006363,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 90591887,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "61dfdbd83f8e654127b249b8503f062338c14ec0c9e65404bcf70fb7c1346bd4",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "5880f8f797b3353814fa8e6af91e3554a945fefc",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2006363"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 90591887,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006363/2006363_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2006363,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4794999,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "fcac96a21f909e4b2bad3a606dc89fabea263a6f",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4794999,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006363/2006363_dynamic_events.csv"
+      },
+      {
+        "match_id": 2006363,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 119862,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d97071f5b62d284d9670dfd73b64a916df8a520f",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 119862,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006363/2006363_phases_of_play.csv"
+      },
+      {
+        "match_id": 2006229,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 28213,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "71bff731f85f5266dafd4fa073b52ef66eb91ff8",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 28213,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006229/2006229_match.json"
+      },
+      {
+        "match_id": 2006229,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 90078007,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "3ee193ba01f1fe2cbce087eca8a881c21b8b0ea3485ae6c3d7e32e8b2f51e738",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "053f97dac07eaadb02d953dc92e4430fabc4087a",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-2006229"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 90078007,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006229/2006229_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 2006229,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4778846,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "9bb819dd51aa1756a04013103199c776717f2413",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4778846,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006229/2006229_dynamic_events.csv"
+      },
+      {
+        "match_id": 2006229,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 122340,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d0a3775cbdbda49b2cf5cef2981b4bdd4eb50fa2",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 122340,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/2006229/2006229_phases_of_play.csv"
+      },
+      {
+        "match_id": 1996435,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 27830,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "f54179645d3c3f308a7094086283277f2a7c99da5f3919302e622cbd82f9d065",
+          "verification": "LOCAL_METADATA_BYTES_VERIFIED",
+          "official_git_blob_sha1": "4b6aea20c71dd1128228aff2d8a12d848a0109af"
+        },
+        "local_availability": "VERIFIED_LOCAL_METADATA_ONLY",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 27830,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_LOCAL_METADATA_NO_DOWNLOAD",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996435/1996435_match.json"
+      },
+      {
+        "match_id": 1996435,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 88634016,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "f42764d8bde290e8f738fa21141cadbed75408314b0b337bbf1d5a3444540a02",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "6f068b84157e6f6b2f7b6f2631210ddf543f37fe",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1996435"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 88634016,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P2_XY_AFTER_QC_AND_AUTHORIZATION",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996435/1996435_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1996435,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4964532,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "72454b398b9301c03fa31aca9ede35e4efa419c7",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4964532,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P1_EVENTS_AFTER_SEMANTIC_GATE",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996435/1996435_dynamic_events.csv"
+      },
+      {
+        "match_id": 1996435,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 120335,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4c616f64b0ddf8f8d759a3f70dce22745c033600",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 120335,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P1_PHASES",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996435/1996435_phases_of_play.csv"
+      },
+      {
+        "match_id": 1996435,
+        "product": "body_pose",
+        "revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 644327811,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "64bcab2be9776172d062521d9a97e0e6f391fc9cacb331f9e42a6fe88cf8434b",
+          "scope": "declared, not locally verified",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 644327811,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P3_POSE_AFTER_XY_FEASIBILITY",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "raw/1996435.jsonl.zip"
+      },
+      {
+        "match_id": 1996436,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 32859,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "61736f019eea4d8c97e891dfee3df7e169fc27ff",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 32859,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996436/1996436_match.json"
+      },
+      {
+        "match_id": 1996436,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 88945845,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "fab9d331e06f3042c83ac17798901b49bb259c99a8f3b319cd0146263cde65e7",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "78b70bcba5d4dbf375bc43dd7188ef0da1a666b2",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1996436"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 88945845,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996436/1996436_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1996436,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 3760511,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "10bc71299944a2d8e15d38908d5a157f4316763f",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 3760511,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996436/1996436_dynamic_events.csv"
+      },
+      {
+        "match_id": 1996436,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 104584,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "1e4533bcffac6d8407f1e17a3e89a73a1756da2a",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 104584,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1996436/1996436_phases_of_play.csv"
+      },
+      {
+        "match_id": 1986691,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33792,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dee942a7a5464f0730aff27b93b5269f5697d88b",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33792,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1986691/1986691_match.json"
+      },
+      {
+        "match_id": 1986691,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 88531597,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "630e946950fe459f5e48872b01a36e6dfc319cf9027e7b98156150bb6e2c30f6",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "4402bd9c59300005a9674882c5735299e55dc2f5",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1986691"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 88531597,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1986691/1986691_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1986691,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4290910,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "cf9f7a30cafb536c67c9f5afc3b176a9d7de066c",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4290910,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1986691/1986691_dynamic_events.csv"
+      },
+      {
+        "match_id": 1986691,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 115267,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "ce1b2c410fd4130f0f385520e5c5c6f908a4a933",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 115267,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1986691/1986691_phases_of_play.csv"
+      },
+      {
+        "match_id": 1959846,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 32946,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "3513a7cd787f59e3f8027ba17365c17d78878969",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 32946,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1959846/1959846_match.json"
+      },
+      {
+        "match_id": 1959846,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 87710167,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "5ba2d87f6fd1ba3138301b369bd9266be69416a2d799a3fba5b5ec8a52e1284b",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "13664e719ca355c2ab5e14899fe1c3dbefb007a7",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1959846"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 87710167,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1959846/1959846_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1959846,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4499680,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dbe8ee1dd7c3890782cef8a886fb8b781e32c136",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4499680,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1959846/1959846_dynamic_events.csv"
+      },
+      {
+        "match_id": 1959846,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 128571,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "9ba4d7dff66a1b73ae9fbc39a899c678e308f5e9",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 128571,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1959846/1959846_phases_of_play.csv"
+      },
+      {
+        "match_id": 1953632,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 27767,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "b63200aace34ada146ab615e776d9a022f1a72ad",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 27767,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1953632/1953632_match.json"
+      },
+      {
+        "match_id": 1953632,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 90027965,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "1c2014f97c3eff1ce2475203512c9d126930d7599c036105c9ac442d1de1667e",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "3e3a8f6fea63aab93dce0b15f0eae11c547437ca",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1953632"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 90027965,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1953632/1953632_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1953632,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4643533,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2eacf92e64a6eee695af9b002880b6767ba31615",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4643533,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1953632/1953632_dynamic_events.csv"
+      },
+      {
+        "match_id": 1953632,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 114478,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bd5c07b7010bc00c73cedcef497aaaadf12a6455",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 114478,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1953632/1953632_phases_of_play.csv"
+      },
+      {
+        "match_id": 1927964,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33400,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "e42fb7edbd49c81e087d0d73cc885cc3095d6a20",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33400,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1927964/1927964_match.json"
+      },
+      {
+        "match_id": 1927964,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 91049828,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "858c7a756ca3d33017f864775af5999d2c0f364e58ab60ae040c8b9ebab17827",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "fa22f7fbca40a66d046b675e59b2c6ba0db19af6",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1927964"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 91049828,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1927964/1927964_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1927964,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 5509112,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "61ae1b281a540395512210910ca94d0058359fb8",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 5509112,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1927964/1927964_dynamic_events.csv"
+      },
+      {
+        "match_id": 1927964,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 117263,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d1960e21564d61372824bf8a844c68b391e35abb",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 117263,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1927964/1927964_phases_of_play.csv"
+      },
+      {
+        "match_id": 1925299,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 28396,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2",
+          "scope": "locally verified original",
+          "verification": "LOCAL_HISTORICAL_HASH_VERIFIED"
+        },
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 28396,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_EXISTING_ONLY_AFTER_EXECUTION_AUTHORIZATION",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1925299/1925299_match.json"
+      },
+      {
+        "match_id": 1925299,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 97091519,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9",
+          "verification": "LOCAL_HISTORICAL_HASH_VERIFIED",
+          "pointer_git_blob_sha1": "524413c8696e438255c33e46e50149ba5b6bf2c2",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1925299"
+        },
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 97091519,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_EXISTING_ONLY_AFTER_EXECUTION_AUTHORIZATION",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1925299/1925299_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1925299,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 5043601,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+          "scope": "locally verified original",
+          "verification": "LOCAL_HISTORICAL_HASH_VERIFIED"
+        },
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 5043601,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_EXISTING_ONLY_AFTER_EXECUTION_AUTHORIZATION",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1925299/1925299_dynamic_events.csv"
+      },
+      {
+        "match_id": 1925299,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 131104,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274",
+          "scope": "locally verified original",
+          "verification": "LOCAL_HISTORICAL_HASH_VERIFIED"
+        },
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 131104,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_EXISTING_ONLY_AFTER_EXECUTION_AUTHORIZATION",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1925299/1925299_phases_of_play.csv"
+      },
+      {
+        "match_id": 1925299,
+        "product": "body_pose",
+        "revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 623408231,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "0415665098d594fb5681815000f7a6312037788a3237910a9f41bb8de5c336a0",
+          "scope": "locally verified original",
+          "verification": "LOCAL_HISTORICAL_HASH_VERIFIED"
+        },
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 623408231,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "REUSE_EXISTING_ONLY_AFTER_EXECUTION_AUTHORIZATION",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "raw/1925299.jsonl.zip"
+      },
+      {
+        "match_id": 1899585,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 27810,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "42ca159d85dc59476bf5278961ccbda6633a3303",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 27810,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1899585/1899585_match.json"
+      },
+      {
+        "match_id": 1899585,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 85550410,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "90b6289ec2181192d1793ec6240fbbe8225ff0219c7956710c6278c31a661100",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "8fdf9cb1e792bb5c4b141155a29e402a83e7ad0c",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1899585"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 85550410,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1899585/1899585_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1899585,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4375032,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4dd13e8daf676d6440db45735dea0b7b80aa67e5",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4375032,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1899585/1899585_dynamic_events.csv"
+      },
+      {
+        "match_id": 1899585,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 119735,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "c8df923b064575d49179301f93cedf8727106951",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 119735,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1899585/1899585_phases_of_play.csv"
+      },
+      {
+        "match_id": 1886347,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 27541,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "10779035f95d26a30adf8330c351e4cc4d16a513",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 27541,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1886347/1886347_match.json"
+      },
+      {
+        "match_id": 1886347,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 89280839,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "3577e2803da95390f8b2f85d47829eb55fbbfee6211c94adc65db0dc78e46b41",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "6c1d01ae3bafa28cf94e4b7a581fb3779effe4bd",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1886347"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 89280839,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1886347/1886347_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1886347,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4918599,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2be820a13e2cb00da1868cb84ece20dfa64179d6",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4918599,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1886347/1886347_dynamic_events.csv"
+      },
+      {
+        "match_id": 1886347,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 121864,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2a37e6981af6f9b6e1f1878969927cd4234a549d",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 121864,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1886347/1886347_phases_of_play.csv"
+      },
+      {
+        "match_id": 1874553,
+        "product": "match_metadata",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "payload_size_bytes": 33730,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "51ef142ceba0f85700b376faf1fdbc4e4a728629",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 33730,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1874553/1874553_match.json"
+      },
+      {
+        "match_id": 1874553,
+        "product": "XY_tracking",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "payload_size_bytes": 90729279,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "ea97f58f8eaad925feaeacc6395ec24860dd80027af8a89450276adebd29d265",
+          "verification": "DECLARED_LFS_METADATA_ONLY",
+          "pointer_git_blob_sha1": "7439f0ba7da6bc03625258b98fe84a5bf770b72e",
+          "pointer_bytes": 133,
+          "metadata_source_id": "lfs-pointer-1874553"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 90729279,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1874553/1874553_tracking_extrapolated.jsonl"
+      },
+      {
+        "match_id": 1874553,
+        "product": "dynamic_events",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "payload_size_bytes": 4738858,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "eed14775ef167397844c6178efd7944d9b7af317",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 4738858,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1874553/1874553_dynamic_events.csv"
+      },
+      {
+        "match_id": 1874553,
+        "product": "phases",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "PENDING_CONFIRMATION"
+        },
+        "required_hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "payload_size_bytes": 115978,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "a566fbbaf11cf47838cdf36e6d7fe17904b85f59",
+          "scope": "declared Git blob, not SHA256 content verification",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 115978,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "P_LATER_NOT_SELECTED",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/matches/1874553/1874553_phases_of_play.csv"
+      },
+      {
+        "match_id": null,
+        "product": "physical_player_season_aggregate",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "eligibility": {
+          "dataset_scope": "OFFICIAL_DATASET_SCOPE_VERIFIED",
+          "match_revision": "UNDERLYING_AGGREGATE_MEMBERSHIP_UNVERIFIED"
+        },
+        "required_hypotheses": [],
+        "payload_size_bytes": 167312,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "b80308d7662c8923dc82e0721e0b6f17df827d2e",
+          "scope": "declared Git blob",
+          "verification": "DECLARED_METADATA_ONLY"
+        },
+        "local_availability": "NOT_VERIFIED_IN_F4.1",
+        "quality_requirements": [
+          "Not a match-level outcome; performance>60min selection",
+          "Verify 175-match announcement and underlying match coverage officially",
+          "Preserve source/period/product distinction and pending EPV/unit gates",
+          "No event coverage or model comparability inferred from file existence"
+        ],
+        "estimated_resources": {
+          "original_bytes": 167312,
+          "derived_bytes": "UNKNOWN_UNTIL_AUTHORIZED_BOUNDED_PREPARATION",
+          "runtime_seconds": "NOT_ESTIMATED_FROM_ONE_HISTORICAL_CASE",
+          "profile": "Eco",
+          "workers": 1,
+          "diagnostic_stop_seconds": 180,
+          "diagnostic_stop_bytes": 1610612736,
+          "admission": "Before future acquisition reserve originals plus measured/estimated derivatives and headroom; no automatic deletion"
+        },
+        "acquisition_priority": "DEFERRED_NOT_REQUIRED_FOR_H1_H4",
+        "authorization_status": "NOT_AUTHORIZED",
+        "source_path": "data/aggregates/aus1league_physicalaggregates_20242025.csv"
+      }
+    ],
+    "priority_rule": [
+      "P0 unresolved official metadata/semantic questions; no sports data",
+      "Proposed first new-match candidate1996435 because it is the only declared other Pose match, enabling eventualL1-L3 overlap; selection uses product availability, not outcomes",
+      "P1 metadata/phases/events only after separate authorization and dependent eligibility/semantic gates",
+      "P2 required XY after checksum/size/QC/resource review; pointer metadata is not payload verification",
+      "P3 Pose only after XY feasibility and justified information gain; no automatic multi-match batch",
+      "Physical aggregates not needed forH1-H4; later candidates remain unselected"
+    ],
+    "execution_authorized": false,
+    "source_verification_reference": {
+      "scientific_id": "524701da2a5d544e01caac7ef61860b1258a1713356b7f198ac7ea3666f4d466",
+      "logical_path": "research/0.2.0-draft/source-verification.json"
+    }
+  },
+  "scientific_id": "ccbdc1dc1bee6005c5122adba2b8b48869c4343df045891737e6b47c81d9ca6a"
+}

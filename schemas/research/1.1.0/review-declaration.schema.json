@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:defensive-intelligence:research-review:1.1.0",
+  "title": "F4.1R review declaration, structural schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "protocol_version",
+    "synthetic",
+    "content",
+    "scientific_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "kind": {
+      "enum": [
+        "methodological_decisions",
+        "source_verification",
+        "eligibility_matrix",
+        "epv_semantics",
+        "requirements_matrix",
+        "acquisition_review",
+        "review_passport",
+        "approval_request",
+        "amendment_record"
+      ]
+    },
+    "protocol_version": {
+      "const": "0.2.0-draft"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "scientific_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "content": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "methodological_decisions"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parent_protocol_id",
+              "parent_version",
+              "user_record",
+              "revised_protocol_reference",
+              "decisions",
+              "scope"
+            ],
+            "properties": {
+              "parent_protocol_id": {},
+              "parent_version": {},
+              "user_record": {},
+              "revised_protocol_reference": {},
+              "decisions": {},
+              "scope": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "source_verification"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "consultation_date",
+              "scientific_pins",
+              "documents",
+              "claims",
+              "provider_questions",
+              "payload_downloads"
+            ],
+            "properties": {
+              "consultation_date": {},
+              "scientific_pins": {},
+              "documents": {},
+              "claims": {},
+              "provider_questions": {},
+              "payload_downloads": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "eligibility_matrix"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "competition",
+              "dataset_scope",
+              "rows",
+              "limitations"
+            ],
+            "properties": {
+              "competition": {},
+              "dataset_scope": {},
+              "rows": {},
+              "limitations": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "epv_semantics"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fields",
+              "model_semantics",
+              "unresolved",
+              "inference_restrictions"
+            ],
+            "properties": {
+              "fields": {},
+              "model_semantics": {},
+              "unresolved": {},
+              "inference_restrictions": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "requirements_matrix"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "axes",
+              "requirements",
+              "pathways",
+              "execution_authorized"
+            ],
+            "properties": {
+              "axes": {},
+              "requirements": {},
+              "pathways": {},
+              "execution_authorized": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "acquisition_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items",
+              "priority_rule",
+              "execution_authorized",
+              "source_verification_reference"
+            ],
+            "properties": {
+              "items": {},
+              "priority_rule": {},
+              "execution_authorized": {},
+              "source_verification_reference": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "review_passport"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "base_passport",
+              "source_verification_reference",
+              "inference_restrictions",
+              "methodological_decisions_reference",
+              "followup_ledger"
+            ],
+            "properties": {
+              "base_passport": {},
+              "source_verification_reference": {},
+              "inference_restrictions": {},
+              "methodological_decisions_reference": {},
+              "followup_ledger": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "approval_request"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parent_protocol_id",
+              "revised_protocol_id",
+              "revised_version",
+              "methodological_decision_id",
+              "approval",
+              "approval_scope",
+              "outstanding_conditions",
+              "execution_authorized",
+              "acquisition_authorized"
+            ],
+            "properties": {
+              "parent_protocol_id": {},
+              "revised_protocol_id": {},
+              "revised_version": {},
+              "methodological_decision_id": {},
+              "approval": {},
+              "approval_scope": {},
+              "outstanding_conditions": {},
+              "execution_authorized": {},
+              "acquisition_authorized": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "amendment_record"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parent_scientific_id",
+              "parent_version",
+              "new_scientific_id",
+              "new_version",
+              "changed_fields",
+              "reason",
+              "knowledge_status",
+              "decision_record_id"
+            ],
+            "properties": {
+              "parent_scientific_id": {},
+              "parent_version": {},
+              "new_scientific_id": {},
+              "new_version": {},
+              "changed_fields": {},
+              "reason": {},
+              "knowledge_status": {},
+              "decision_record_id": {}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Use research_review_contracts.validate and verify_review_links for semantic identity, approval, source, authorization and inference invariants. Original 1.0.0 declarations remain valid and unchanged."
+}

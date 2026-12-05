@@ -5,26 +5,30 @@
 **One Data Foundation. One Analytical Engine.** Research Lab and Tactical Workbench
 share data, contracts and scientific engines. See [project identity](docs/project-identity.md).
 
-**Phase F4.1:** scientific protocol and hypotheses, with versioned research
+**Phase F4.1R:** protocol review and official source verification, with versioned research
 declarations, offline validators and synthetic contract tests. The underlying product
 retains portable SkillCorner inspection, indexed replay, tactical episodes, four
 independent defensive engines, integrated evidence and the single-screen Tactical Workbench.
-Eligibility remains Unverified. Posture and movement do not establish gaze,
+Official competition dataset scope is verified; per-match/revision eligibility
+remains pending. Posture and movement do not establish gaze,
 perception, cognitive readiness, reaction time or tactical success.
 
-F3.6B is consolidated locally. F4.1 adds methodological design only; all real
+F3.6B and the original F4.1 draft are preserved. F4.1R adds methodological review only; all real
 hypotheses remain **NOT_EVALUATED** and the protocol is **DRAFT_PENDING_APPROVAL**.
-Start with the [scientific protocol](docs/scientific-protocol.md),
-[analysis plan](docs/statistical-analysis-plan.md),
-[approval decisions](docs/protocol-freeze-and-amendments.md),
-[versioned registry](research/0.1.0-draft/hypotheses.json) and [F4.1 report](results-F4.1.md).
+Start with the [revised protocol](docs/f4.1r/scientific-protocol.md),
+[analysis plan](docs/f4.1r/statistical-analysis-plan.md),
+[nine methodological approvals and pending D06](docs/f4.1r/methodological-decisions.md),
+[official verification](docs/f4.1r/official-source-verification.md),
+[versioned registry](research/0.2.0-draft/hypotheses.json) and [F4.1R report](results-F4.1R.md).
+The [original F4.1 report](results-F4.1.md) and 0.1.0-draft remain immutable.
 No F4.2 acquisition, multi-match evaluation, EPV association or Inspector UI is executed.
 Validate the declarations offline after cloning with:
 
 ```bash
 uv sync --locked
 uv run python scripts/validate_research_protocol.py
-uv run python -m pytest tests/test_research_contracts.py -q
+uv run python scripts/validate_protocol_review.py
+uv run python -m pytest tests/test_research_contracts.py tests/test_protocol_review.py -q
 ```
 
 No local data cache is required for these declaration checks; they inspect repository

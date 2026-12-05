@@ -510,3 +510,27 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 - Scientific design choices are proposals requiring approval, especially estimands,
   windows/controls/landmarks, practical margins, coverage and independent-cluster
   adequacy. No new scientific model, EPV association or multi-match execution.
+
+## F4.1R — Review and official verification, 2026-12-05
+
+- Preserve user-committed F4.1 (a6a646c), original scientific identity a938d726…
+  and all its pinned files. New scientific content is additive0.2.0-draft under
+  research/0.2.0-draft and docs/f4.1r; no original protocol overwrite.
+- Record the user's dated2026-12-04 approval of D01–D05 and D07–D10; D06 has no
+  approval date and remains PENDING_JUSTIFICATION. Method approval is not approval
+  of the generated protocol, acquisition, execution or publication.
+- Add review schema1.1.0 and a stdlib semantic validator wrapping the unchanged
+  original contract. Exact-identity amendment/approval bridges avoid circular hashes.
+  Incomplete review passports add source verification and inferential restrictions.
+- Verify official documentation/catalog/LFS-pointer metadata only. No sporting payload
+  fetched, parsed or scientifically evaluated. Dataset scope, immutable match/revision
+  certification and scientifically evaluable N are separate. Physical175 is verified
+  as an announcement; the older176 statement remains an explicit discrepancy.
+- Retain scientific source pins. Read small LFS pointer metadata to obtain declared
+  payload bytes/SHA256, never treat pointer size or Git blob SHA1 as payload verification.
+  Existing metadata for1996435/2017461 matches official Git blobs and needs no download.
+- Recommend1996435 as the first future additional match because of product overlap,
+  with phase/events before XY and Pose; every acquisition remains NOT_AUTHORIZED.
+- Correct only the revised dictionary's Recovery percentage/own-indicator-peak wording.
+  No engine, historical result, formula, UI, statistical method or scientific worker
+  changes. All real hypotheses remain NOT_EVALUATED; stop at F4.1R.

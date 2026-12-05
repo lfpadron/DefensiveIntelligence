@@ -8,8 +8,8 @@ import time
 
 PROJECT=Path(__file__).resolve().parents[1]
 PROFILES={
-    'smoke':['tests/test_catalog.py','tests/test_operational_contracts.py','tests/test_research_contracts.py'],
-    'development':['tests/test_operational_contracts.py','tests/test_optimization_reuse.py','tests/test_workbench.py','tests/test_intelligence.py','tests/test_research_contracts.py'],
+    'smoke':['tests/test_catalog.py','tests/test_operational_contracts.py','tests/test_research_contracts.py','tests/test_protocol_review.py'],
+    'development':['tests/test_operational_contracts.py','tests/test_optimization_reuse.py','tests/test_workbench.py','tests/test_intelligence.py','tests/test_research_contracts.py','tests/test_protocol_review.py'],
     'regression':['tests'],
 }
 

@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "gap",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "gaps": [
+      {
+        "gap_id": "G01",
+        "research_question_id": "RQ1",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "required_variable": "EPV exact semantics/team/time/scale",
+        "available_proxy": "Original possession EPV fields",
+        "missing_data": "Pinned CSV encoding/algebra, model equivalence and as-of attribution; current30s/interruption probability concept now documented",
+        "coverage_limits": "Only player_possession has EPV",
+        "measurement_limits": "Model uncertainty undocumented",
+        "synchronization_limits": "Event endpoint clock/team must be verified",
+        "design_limits": "Observational endpoint-conditioned estimand",
+        "additional_evidence": "Official provider specification",
+        "acquisition_proposal": "Read official metadata/specification first",
+        "expected_benefit": "Clarify valid estimand and units",
+        "residual_limits": "No causal identification or unbiased missingness guarantee",
+        "category": "existing_data"
+      },
+      {
+        "gap_id": "G02",
+        "research_question_id": "RQ1",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "required_variable": "Eligible independent matches",
+        "available_proxy": "Historical catalog20 and official product declarations",
+        "missing_data": "Per-match/revision Cup whitelist and underlying physical match census;175 announcement verified, older official portal176 conflict retained",
+        "coverage_limits": "Product sets and observable episodes differ",
+        "measurement_limits": "Local quality does not generalize",
+        "synchronization_limits": "Each new source needs timing QC",
+        "design_limits": "One explored match; repeated teams/events dependent",
+        "additional_evidence": "Official eligibility and product-match mapping",
+        "acquisition_proposal": "Metadata-first confirmation; no download now",
+        "expected_benefit": "Define intended population before acquisition",
+        "residual_limits": "Eligibility does not imply scientific evaluability",
+        "category": "more_observations"
+      },
+      {
+        "gap_id": "G03",
+        "research_question_id": "RQ4",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "required_variable": "Calibrated body-axis accuracy",
+        "available_proxy": "Provider joint p90 and observed segments",
+        "missing_data": "Independent orientation truth/covariance",
+        "coverage_limits": "Selective joint visibility",
+        "measurement_limits": "p90 not SD/CI; correlated errors unknown",
+        "synchronization_limits": "Synchronization uncertainty",
+        "design_limits": "Reference observations not truth",
+        "additional_evidence": "Independent synchronized calibration",
+        "acquisition_proposal": "Proposal only; no new source assumed available",
+        "expected_benefit": "Estimate measurement limits under appropriate design",
+        "residual_limits": "Calibration may not transport to all conditions",
+        "category": "better_precision"
+      },
+      {
+        "gap_id": "G04",
+        "research_question_id": "RQ2",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "required_variable": "Verified temporal/spatial linkage",
+        "available_proxy": "Original period/frame/clock/coordinates",
+        "missing_data": "Resolved OBE and phase251 conflicts",
+        "coverage_limits": "Ambiguous windows cannot be joined",
+        "measurement_limits": "Product XY differences",
+        "synchronization_limits": "SCI002/003/008/009/022 unresolved",
+        "design_limits": "Fitted alignment can bias associations",
+        "additional_evidence": "Official versioned timing/coordinate definitions",
+        "acquisition_proposal": "Existing official documentation and authorized bounded review first",
+        "expected_benefit": "Prevent false simultaneity",
+        "residual_limits": "No ground truth or favorable-fit alignment",
+        "category": "existing_data"
+      },
+      {
+        "gap_id": "G05",
+        "research_question_id": "RQ1",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "required_variable": "Complete comparable team composition",
+        "available_proxy": "Detected/extrapolated XY plus static roster",
+        "missing_data": "Verified participation and substitutions",
+        "coverage_limits": "Detection varies by phase/player",
+        "measurement_limits": "Subset hull differs simultaneously",
+        "synchronization_limits": "Roster temporal applicability uncertain",
+        "design_limits": "Observed subset estimand differs from team",
+        "additional_evidence": "Roster/participation semantics and representative visibility",
+        "acquisition_proposal": "Metadata before any extra tracking",
+        "expected_benefit": "Clarify denominator and population changes",
+        "residual_limits": "More observations alone do not remove selection bias",
+        "category": "new_variables"
+      },
+      {
+        "gap_id": "G06",
+        "research_question_id": "RQ3",
+        "hypotheses": [
+          "H3",
+          "H5"
+        ],
+        "required_variable": "Observed recovery horizon",
+        "available_proxy": "Existing bounded recovery evidence",
+        "missing_data": "Follow-up after selection/period/gap",
+        "coverage_limits": "Limited horizon censors recovery/stability",
+        "measurement_limits": "Reference/band sensitivity",
+        "synchronization_limits": "Discontinuities terminate support",
+        "design_limits": "Common landmark changes population; censoring may be informative",
+        "additional_evidence": "Authorized compatible follow-up or altered prospective design",
+        "acquisition_proposal": "Only request if future scientific need and authorization",
+        "expected_benefit": "May observe later return/stability",
+        "residual_limits": "No guarantee of recovery or independent censoring",
+        "category": "more_observations"
+      },
+      {
+        "gap_id": "G07",
+        "research_question_id": "RQ4",
+        "hypotheses": [
+          "H4"
+        ],
+        "required_variable": "Gaze/cognitive variables only for an excluded interpretation, not required by current observable-orientation H4",
+        "available_proxy": null,
+        "missing_data": "Direct construct-specific variables and design",
+        "coverage_limits": "Body joints do not observe gaze",
+        "measurement_limits": "Body front is not visual attention",
+        "synchronization_limits": "Stimulus/response timing not identified",
+        "design_limits": "Construct NOT_IDENTIFIABLE from body pose alone",
+        "additional_evidence": "Different validated measurements and study design",
+        "acquisition_proposal": "Outside current scope; no acquisition planned",
+        "expected_benefit": "Could address a different future question",
+        "residual_limits": "Current H4 remains observable posture/movement only",
+        "category": "different_design"
+      },
+      {
+        "gap_id": "G08",
+        "research_question_id": "RQ2",
+        "hypotheses": [
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "required_variable": "Independent detector/recovery construct validity",
+        "available_proxy": "Historical ANY16 and band scenarios",
+        "missing_data": "External tactical criterion and independent evaluation",
+        "coverage_limits": "One explored phase/configuration",
+        "measurement_limits": "Thresholds are methodological choices",
+        "synchronization_limits": "Onset/peak availability differ",
+        "design_limits": "Post-exploration selection prevents confirmation",
+        "additional_evidence": "Prospective prespecified new eligible cases",
+        "acquisition_proposal": "Incremental independent cases only after protocol approval",
+        "expected_benefit": "Test transportability of defined geometric criteria",
+        "residual_limits": "Geometric events do not become defensive success labels",
+        "category": "different_design"
+      },
+      {
+        "gap_id": "G09",
+        "research_question_id": "RQ4",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "required_variable": "Representative jointly evaluable player-events",
+        "available_proxy": "Historical16/11/4 cohort evidence",
+        "missing_data": "Broader synchronized prior-joint and subsequent-movement support",
+        "coverage_limits": "Selective plotting cohort",
+        "measurement_limits": "Angular/joint quality may co-vary with motion",
+        "synchronization_limits": "Prior/post support and clock conflicts",
+        "design_limits": "Only2 declared Pose matches; frames dependent",
+        "additional_evidence": "Representative independent matches/events and explicit missingness design",
+        "acquisition_proposal": "Pose acquisition lower priority after metadata/XY feasibility",
+        "expected_benefit": "Increase relevant observable units",
+        "residual_limits": "More selected frames cannot establish generalizability",
+        "category": "more_observations"
+      }
+    ]
+  },
+  "scientific_id": "1cdaab5e088999b17ba313ca4c682fb10ccf5362c7618a915dd249132673ddbe"
+}

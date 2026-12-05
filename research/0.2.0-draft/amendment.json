@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.1.0",
+  "kind": "amendment_record",
+  "protocol_version": "0.2.0-draft",
+  "synthetic": false,
+  "content": {
+    "parent_scientific_id": "a938d726fc737c29afd4512ab466f1ff3e0258bd756e1f5fca840cd771f97dee",
+    "parent_version": "0.1.0-draft",
+    "new_scientific_id": "09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9",
+    "new_version": "0.2.0-draft",
+    "changed_fields": [
+      "D01-D10 user methodological record and bounded approval provenance",
+      "H1 complete-follow-up population, eight endings, inverse-CDF/ties and selection descriptions",
+      "H2 detector-evaluable prior-only matching and30/60/120s sensitivity",
+      "H3 observable landmark cohorts, candidate-end/censoring separation and Fingerprint prefix",
+      "D06 six axes and descriptive/inferential gates",
+      "H5 correlated scenarios and four information tiers",
+      "Official edition/catalog/source/EPV verification and eligibility limits",
+      "Incremental file proposal with declared LFS payload metadata and separate permissions",
+      "Recovery own-indicator peak and percent dictionary erratum; engines unchanged",
+      "Passport source-verification and inference restrictions"
+    ],
+    "reason": "F4.1R user-approved methodological adjustments and official documentary review; no new scientific results",
+    "knowledge_status": "HISTORICAL_EXPLORATORY_KNOWN",
+    "decision_record_id": "4434128848c576d8e60c3abadf2565df1c3c7a5cb5e7f7c303861c7727e0fe0f"
+  },
+  "scientific_id": "1e5741f634e7ab3bad62cfa6e46d3c0b27848a37c17f578e560b042d35a572bd"
+}

@@ -2,6 +2,33 @@
 
 ## Current authorized scope
 
+F4.1R — Protocol Review & Official Source Verification is authorized by the
+2026-12-05 attachment, including its user decision addendum dated 2026-12-04.
+Nine methodological decisions are approved (some with adjustments); D06 remains
+PENDING_JUSTIFICATION. This is not approval of a new protocol identity, acquisition
+or F4.2. Preserve F3.6B c7ef128 and original draft a938d726fc737c29afd4512ab466f1ff3e0258bd756e1f5fca840cd771f97dee.
+F4.1 was committed by the user as a6a646c; preserve it and its pinned documents.
+Create an additive 0.2.0-draft and docs/f4.1r review, not edits to original scientific
+documents. Official public documentation/rules/catalog metadata consultation is
+authorized; sporting payloads, experiments, workers, associations, perturbations,
+index rebuilds, definitive freeze, publication and remote changes are forbidden.
+Keep all hypotheses NOT_EVALUATED, the 762 tests and 6/7/38 integrity boundaries.
+Use Eco, sequential checks, Smoke/Development during edits and closing Regression
+for executable contracts. Leave localhost:8501 untouched. Stop at F4.1R and await
+explicit approval of the exact revised identity; acquisition/execution stay separate.
+
+F4.1R is complete locally: see results-F4.1R.md. Revised 0.2.0-draft identity is
+09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9,
+with nine recorded methodological approvals and D06 pending. Closing Regression:
+796 passed (all 762 originals retained + 34 new); 6/7/38 hashes and 24 original
+F4.1 files preserved. Independent LF-checkout/no-cache validation passed. Full-src
+typing retains 166 inherited diagnostics. Only official documentation/metadata was
+retrieved; no sporting payload, scientific execution, freeze, publication or F4.2.
+Changes remain local/uncommitted. Await explicit approval of this exact revised
+protocol; source gates and separate acquisition/execution authorization remain.
+
+## Previous authorized scope: F4.1 (historical)
+
 F4.1 — Scientific Protocol & Hypotheses is authorized by the 2026-12-03
 attachment. F3.6B is consolidated locally as
 c7ef12802b2589f537c96e8c15c586da5234c776 after the initial 690-test Regression
