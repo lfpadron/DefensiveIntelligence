@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "protocol",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": true,
+  "content": {
+    "protocol_id": "SYNTHETIC-DI-F4",
+    "lifecycle": "DRAFT_PENDING_APPROVAL",
+    "approval": null,
+    "registry_path": "synthetic/hypotheses.json",
+    "source_pins": {
+      "github": "4340d274572876239c154c90bc507a9b3250a656",
+      "huggingface": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+      "eligibility": "Unverified"
+    },
+    "engine_hashes": {},
+    "parameters": {
+      "window_seconds": 5
+    },
+    "amendment": null,
+    "approval_decisions": [
+      "Synthetic test only"
+    ]
+  },
+  "scientific_id": "4007edf92d6f0f32e38e791fff06108433053d7d94e827f11b7a14b46166d58e"
+}

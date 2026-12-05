@@ -2,6 +2,29 @@
 
 ## Current authorized scope
 
+F4.1 — Scientific Protocol & Hypotheses is authorized by the 2026-12-03
+attachment. F3.6B is consolidated locally as
+c7ef12802b2589f537c96e8c15c586da5234c776 after the initial 690-test Regression
+and integrity/source/browser audits. This increment permits documentation,
+versioned research contracts/registries, validators, synthetic fixtures and offline
+tests only. Follow docs/scientific-protocol.md. All real hypotheses remain
+NOT_EVALUATED. The protocol is DRAFT_PENDING_APPROVAL, not frozen or preregistered.
+No downloads, new real-data associations, significance tests, multi-match runs,
+protected-engine/original/history changes, index rebuilds or full historical reruns.
+Preserve six originals, seven historical analyses and 38 protected source files.
+Eco, one worker, sequential checks; no new dependencies. Leave localhost:8501 alone.
+Stop after F4.1 and request approval of the concrete methodological decisions;
+do not start F4.2–F4.4, F5, F6 or publish anything.
+
+F4.1 draft deliverables are now complete: see results-F4.1.md. Closing Regression
+passed 762 tests (690 preserved + 72 new); six originals, seven historical analyses
+and 38 protected files are unchanged. Contract validation and independent-directory
+LF-checkout/no-cache portability passed. Full-src typing retains 166 inherited
+diagnostics. All five hypotheses remain NOT_EVALUATED; no final freeze. F4.1 changes
+are local/uncommitted. Await the user's protocol decisions before any next phase.
+
+## Previous authorized scope: F3.6B (historical)
+
 F3.6B is completed locally. See results-F3.6B.md: 690 offline tests passed,
 all four scientific results/profile comparisons matched, and 6/7/38 integrity
 hashes are unchanged. Stop here; F4/F6 and publication require new authorization.

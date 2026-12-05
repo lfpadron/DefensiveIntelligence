@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "issue_map",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": false,
+  "content": {
+    "issues": [
+      {
+        "issue_id": "SCI-001",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "variables": "Detection/extrapolation coverage varies by phase",
+        "historical_evidence": "SCI-001 historical tracking QC",
+        "risk": "Selection and measurement support vary",
+        "mitigation": "Retain requested-slot, detection and extrapolation denominators",
+        "residual_limit": "Flags do not quantify accuracy",
+        "exclusion": "Exclude unavailable required geometry, retain reasons",
+        "future_research": "Representative coverage calibration"
+      },
+      {
+        "issue_id": "SCI-002",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "variables": "OBE frame/clock conflicts",
+        "historical_evidence": "332 historical conflicts, up to 4 s",
+        "risk": "Invalid simultaneity",
+        "mitigation": "Keep source time and frames separate; require verified alignment",
+        "residual_limit": "Offset mechanism unresolved",
+        "exclusion": "Exclude ambiguous cross-source joins",
+        "future_research": "Official timing specification"
+      },
+      {
+        "issue_id": "SCI-003",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "OBE transformed positions",
+        "historical_evidence": "Historical distances up to 120.4077 m",
+        "risk": "Wrong spatial comparators",
+        "mitigation": "Use verified original XY, no favorable axis/offset fit",
+        "residual_limit": "OBE spatial semantics unresolved",
+        "exclusion": "Do not use conflicted OBE XY as simultaneous player/ball position",
+        "future_research": "Independent coordinate validation"
+      },
+      {
+        "issue_id": "SCI-004",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "variables": "Phase category representation",
+        "historical_evidence": "2 defending_transition vs 9 defending_quick_break historically",
+        "risk": "Sparse/imbalanced categories",
+        "mitigation": "Report phase-specific denominators",
+        "residual_limit": "One match may not represent phase distribution",
+        "exclusion": "Do not pool sparse categories post outcome",
+        "future_research": "More independent eligible phases/matches"
+      },
+      {
+        "issue_id": "SCI-005",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "Tracking and phase possession",
+        "historical_evidence": "5080 of 34272 historical observations disagree",
+        "risk": "Team perspective/conditioning errors",
+        "mitigation": "Retain both source labels; predefine perspective",
+        "residual_limit": "No authoritative reconciliation established",
+        "exclusion": "Exclude unresolved team perspective for EPV",
+        "future_research": "Official possession semantics"
+      },
+      {
+        "issue_id": "SCI-006",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "variables": "Catalog and eligibility",
+        "historical_evidence": "20 catalog records; eligibility remains Unverified",
+        "risk": "Invalid target population/generalization",
+        "mitigation": "Separate discovered/declared/verified/eligible/evaluable",
+        "residual_limit": "Official Cup eligibility not established locally",
+        "exclusion": "No Cup-specific scientific claim until verified",
+        "future_research": "Official competition scope confirmation"
+      },
+      {
+        "issue_id": "SCI-007",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "Dynamic Events disruption code14",
+        "historical_evidence": "48 historical events absent from available normative table",
+        "risk": "Unjustified event classification",
+        "mitigation": "Keep code and unknown semantics",
+        "residual_limit": "No tactical construct assigned",
+        "exclusion": "NOT_EVALUATED for code-dependent interpretation",
+        "future_research": "Updated official event specification"
+      },
+      {
+        "issue_id": "SCI-008",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Pose sample phase identity",
+        "historical_evidence": "Filename declares phase406; pinned phase table maps 309 frames to397",
+        "risk": "Wrong episode identity",
+        "mitigation": "Join by verified period/frame/clock, not filename",
+        "residual_limit": "Sample and full product scope differ",
+        "exclusion": "Exclude ambiguous sample-to-phase linkage",
+        "future_research": "Official sample clarification"
+      },
+      {
+        "issue_id": "SCI-009",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Cross-product positions",
+        "historical_evidence": "Historical XY/Pose position differences",
+        "risk": "Treating either product as ground truth",
+        "mitigation": "Use separate product coordinates and provenance",
+        "residual_limit": "No independent positional truth",
+        "exclusion": "Exclude invalid cross-product joins",
+        "future_research": "Independent synchronized position calibration"
+      },
+      {
+        "issue_id": "SCI-010",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Cross-product detection flags",
+        "historical_evidence": "9890 differences in 527318 paired historical observations",
+        "risk": "Invalid quality inheritance",
+        "mitigation": "Keep flags per source",
+        "residual_limit": "Different pipelines may explain differences",
+        "exclusion": "No transferred flag to certify geometry",
+        "future_research": "Official flag definitions"
+      },
+      {
+        "issue_id": "SCI-011",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Pose joints versus flags",
+        "historical_evidence": "2 extrapolated observations retained joints",
+        "risk": "Mistaking flag for joint absence",
+        "mitigation": "Evaluate required joint support directly",
+        "residual_limit": "Flag does not certify accuracy",
+        "exclusion": "Exclude only unavailable/invalid required geometry",
+        "future_research": "Joint availability/quality calibration"
+      },
+      {
+        "issue_id": "SCI-012",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Pose segment changes",
+        "historical_evidence": "23018 historical candidates over 0.2 m",
+        "risk": "Jitter and unvalidated threshold",
+        "mitigation": "Retain flags and support; hypothetical correlated sensitivity",
+        "residual_limit": "0.2 m is not a biological validity threshold",
+        "exclusion": "Invalid joints per original engine, no invented quality cutoff",
+        "future_research": "Biomechanical/measurement calibration"
+      },
+      {
+        "issue_id": "SCI-013",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "Roster/goalkeeper population",
+        "historical_evidence": "GK name with role group Other; static roster roles",
+        "risk": "Wrong expected player composition",
+        "mitigation": "Use documented source role rule and substitutions if verified",
+        "residual_limit": "Dynamic roles unverified",
+        "exclusion": "Do not infer dynamic role from geometry",
+        "future_research": "Verified participation/substitution metadata"
+      },
+      {
+        "issue_id": "SCI-014",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "Detected-only hull population",
+        "historical_evidence": "Historical frame281 simultaneous surfaces differ by population",
+        "risk": "Subset area decrease called recovery",
+        "mitigation": "Label population and simultaneous comparison",
+        "residual_limit": "Not temporal change or improved accuracy",
+        "exclusion": "Never count between-population area difference as recovery",
+        "future_research": "Population-specific estimands and calibration"
+      },
+      {
+        "issue_id": "SCI-015",
+        "status": "OPEN",
+        "hypotheses": [
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "Detector parameter/reference sensitivity",
+        "historical_evidence": "Hull-only 72 scenarios with no candidates; ANY16 two candidates; longer references need context",
+        "risk": "Selection of favorable detector",
+        "mitigation": "Disclose prior exploration, freeze future configuration without EPV",
+        "residual_limit": "No validated tactical failure threshold",
+        "exclusion": "No-candidate differs from unevaluable; retain both",
+        "future_research": "Prospective independent detector evaluation"
+      },
+      {
+        "issue_id": "SCI-016",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "variables": "Common player intersection",
+        "historical_evidence": "Composition changes alter historical geometry",
+        "risk": "Selective intersection mistaken for full team",
+        "mitigation": "Retain memberships and expected players",
+        "residual_limit": "Intersection describes selected players only",
+        "exclusion": "No full-team/individual-responsibility inference from subset",
+        "future_research": "Composition-aware study design"
+      },
+      {
+        "issue_id": "SCI-017",
+        "status": "OPEN",
+        "hypotheses": [
+          "H3",
+          "H5"
+        ],
+        "variables": "Recovery bands and combined rules",
+        "historical_evidence": "Historical ANY/ALL and tolerance sensitivity; ratio may exceed100%",
+        "risk": "Geometric return labeled success",
+        "mitigation": "Original frozen references and unbounded ratio retained",
+        "residual_limit": "No tactical restoration truth",
+        "exclusion": "No success classification",
+        "future_research": "Independent construct validation"
+      },
+      {
+        "issue_id": "SCI-018",
+        "status": "OPEN",
+        "hypotheses": [
+          "H3",
+          "H5"
+        ],
+        "variables": "Recovery follow-up",
+        "historical_evidence": "Historical candidateB 4.8 s available for 5 s post-peak request",
+        "risk": "Unobserved recovery called absent",
+        "mitigation": "Separate selection/source/period/gap censoring",
+        "residual_limit": "Available horizon insufficient for definitive absence",
+        "exclusion": "Censored-before-landmark outside common risk set",
+        "future_research": "Authorized longer coverage if scientifically justified"
+      },
+      {
+        "issue_id": "SCI-019",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Estimated front and axial orientation",
+        "historical_evidence": "Shoulder left-to-right +90 convention; degeneracy",
+        "risk": "Orientation interpreted as gaze",
+        "mitigation": "Axial/directional estimates separate; prior only",
+        "residual_limit": "Front uncertain, gaze unmeasured",
+        "exclusion": "Undefined axes excluded with reason; no gaze claims",
+        "future_research": "Independent orientation/gaze evidence if separately designed"
+      },
+      {
+        "issue_id": "SCI-020",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Angular measurement sensitivity",
+        "historical_evidence": "25 Hz jitter and correlated joint perturbations; p90 not SD",
+        "risk": "False precision in angles/intervals",
+        "mitigation": "Circular methods and explicit hypothetical error assumptions",
+        "residual_limit": "Covariance/calibration unknown",
+        "exclusion": "No p90-to-CI conversion",
+        "future_research": "Correlated-error calibration"
+      },
+      {
+        "issue_id": "SCI-021",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Observed movement change",
+        "historical_evidence": "Historical speed/turn/persistence/pre-existing motion dependence",
+        "risk": "Movement timing called cognitive reaction",
+        "mitigation": "Preserve prior support and existing motion strata",
+        "residual_limit": "No cognitive stimulus/response identification",
+        "exclusion": "No arbitrary unobserved timing",
+        "future_research": "Independent stimulus/response design if relevant"
+      },
+      {
+        "issue_id": "SCI-022",
+        "status": "OPEN",
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "variables": "Period/clock discontinuities",
+        "historical_evidence": "Pose75601/75602 clock regression; repeated2900 s by period; phase251 conflict",
+        "risk": "Invalid merged clock or manufactured continuity",
+        "mitigation": "Period-local verified monotonic segments",
+        "residual_limit": "Source clock conflict unresolved",
+        "exclusion": "Exclude ambiguous join; censor at discontinuity",
+        "future_research": "Official clock correction/version evidence"
+      },
+      {
+        "issue_id": "SCI-023",
+        "status": "OPEN",
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "variables": "Jointly evaluable player-event cohort",
+        "historical_evidence": "16 historical players,11 movement confirmations,4 default-matrix joint points",
+        "risk": "Visible subset treated as unbiased association",
+        "mitigation": "Keep all rows and overlapping reasons; requested-slot denominators",
+        "residual_limit": "Selection on observability changes target population",
+        "exclusion": "Do not infer association from plotted subset",
+        "future_research": "Representative jointly evaluable data/design"
+      }
+    ]
+  },
+  "scientific_id": "261ec8914ff3b2675dd16f2f7a1bc3a179fc3baada10e050254b0be300f24de7"
+}

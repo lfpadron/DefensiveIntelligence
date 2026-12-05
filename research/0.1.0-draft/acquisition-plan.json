@@ -1,0 +1,2745 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "acquisition_plan",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": false,
+  "content": {
+    "execution_authorized": false,
+    "items": [
+      {
+        "match_id": 2017461,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2017461/2017461_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 28545,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "281fd462ac1ca85a6d9ed2d5b5d5a7654627abe4",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "PRESENT_UNVERIFIED",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2017461,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2017461/2017461_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dda453946dcc75501a38d93a83feae65a7f80dbb",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2017461,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2017461/2017461_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 3957366,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "68380a92e6fa7c3df056a2e5addc00af1d1a393a",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2017461,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2017461/2017461_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 118313,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "83fbec6d78c9acfed20593545bfda121821365e9",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2016236,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2016236/2016236_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33791,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "8bb23c902bb3d5ea82092f6b9c8c20e2379fa67b",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2016236,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2016236/2016236_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "c68f711f9c32d42aadfccd8e9a416b8a82e5fd0e",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2016236,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2016236/2016236_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4542962,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "6dd13e08dc962c87ebd0392eadb60c06eec2d632",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2016236,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2016236/2016236_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 133630,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "8d0b1eefbbdae01260bd295d5133af6f02f8001d",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2015213,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2015213/2015213_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 27937,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "1d58d487d5ca7f8c9cfe28de8a9757e3fae2aff4",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2015213,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2015213/2015213_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "623dbb6a374c8f448f678d226233be618c4606a4",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2015213,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2015213/2015213_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4417152,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "a4ce1f7555f6f9f53700823451b94f621785314e",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2015213,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2015213/2015213_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 134493,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "b46c9cb5b1cdc30e2ddd5b9a316547122e1ebeff",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2013725,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2013725/2013725_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 27899,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4309772e339cd1f9ebc2aeb4a429076287af3a00",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2013725,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2013725/2013725_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "1354649bc1c6b7bff90eb9e44a7e22544b4ed4c1",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2013725,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2013725/2013725_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4508257,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bcca1fe2890119d20b9b7bd13c0a2f9245a7c5f0",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2013725,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2013725/2013725_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 130821,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "90d4885a26817703b0f7736b0e47703f59c3dc41",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2011166,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2011166/2011166_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 28420,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "6468e14c07f0108c56cd3457544c106643161099",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2011166,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2011166/2011166_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "fbc2873cc5258e94f8746bceea454f0125782437",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2011166,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2011166/2011166_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 3846412,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "40750a5f2da06c032a10c7ca50953f8d89e78078",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2011166,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2011166/2011166_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 121175,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "0d191c3f8d3f373c41ee8110c2a196166c36e6e5",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2010085,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2010085/2010085_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33744,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "82b15d3e8cac13d0403259785302023ad89ab9ca",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2010085,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2010085/2010085_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "cbc77fbf800b88f1f49974c49d62d5c0acc53a95",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2010085,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2010085/2010085_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4484006,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "ef8e9435749fae31c2b3f6bab01731c3d7ddc6b5",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2010085,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2010085/2010085_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 115871,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dd1df31ea9e76118e99b8d1dc44377ebb72c4873",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2007721,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007721/2007721_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33745,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "0bbbabf46dd7330bf8d16faf979fbf576f37218d",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2007721,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007721/2007721_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2ef15e0a762e293cd16084202da60dbd7a71803e",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2007721,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007721/2007721_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4653039,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "a55b5132980dc1b90ae909e64a2c0a55069d631b",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2007721,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007721/2007721_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 116997,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "7b61a82555d8ea1fa958b5b0645e324cb08b59f0",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2007448,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007448/2007448_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 32670,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "7798b2874d7593e33c9700ba19b12b380a64c65b",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2007448,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007448/2007448_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "8b0d91430bed0fe3217e8f0a9525ee744fb2d906",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2007448,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007448/2007448_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4146729,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "5aea97c02efd4bd0b6743ffddf61228ceda988d7",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2007448,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2007448/2007448_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 113871,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "aaf6577efc71bfa092998f675abb0ab4e33fb4bc",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2006363,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006363/2006363_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33294,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "edaf492c5fc4c98cb871a8ade25065e9a38d6ef7",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2006363,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006363/2006363_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "5880f8f797b3353814fa8e6af91e3554a945fefc",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2006363,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006363/2006363_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4794999,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "fcac96a21f909e4b2bad3a606dc89fabea263a6f",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2006363,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006363/2006363_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 119862,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d97071f5b62d284d9670dfd73b64a916df8a520f",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2006229,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006229/2006229_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 28213,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "71bff731f85f5266dafd4fa073b52ef66eb91ff8",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2006229,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006229/2006229_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "053f97dac07eaadb02d953dc92e4430fabc4087a",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 2006229,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006229/2006229_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4778846,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "9bb819dd51aa1756a04013103199c776717f2413",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 2006229,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/2006229/2006229_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 122340,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d0a3775cbdbda49b2cf5cef2981b4bdd4eb50fa2",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996435,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996435/1996435_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 27830,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4b6aea20c71dd1128228aff2d8a12d848a0109af",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "PRESENT_UNVERIFIED",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996435,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996435/1996435_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "6f068b84157e6f6b2f7b6f2631210ddf543f37fe",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1996435,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996435/1996435_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4964532,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "72454b398b9301c03fa31aca9ede35e4efa419c7",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996435,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996435/1996435_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 120335,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4c616f64b0ddf8f8d759a3f70dce22745c033600",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996435,
+        "product": "body_pose",
+        "source_revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+        "path": "raw/1996435.jsonl.zip",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 644327811,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "64bcab2be9776172d062521d9a97e0e6f391fc9cacb331f9e42a6fe88cf8434b",
+          "scope": "declared, not locally verified"
+        },
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996436,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996436/1996436_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 32859,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "61736f019eea4d8c97e891dfee3df7e169fc27ff",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996436,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996436/1996436_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "78b70bcba5d4dbf375bc43dd7188ef0da1a666b2",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1996436,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996436/1996436_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 3760511,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "10bc71299944a2d8e15d38908d5a157f4316763f",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1996436,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1996436/1996436_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 104584,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "1e4533bcffac6d8407f1e17a3e89a73a1756da2a",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1986691,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1986691/1986691_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33792,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dee942a7a5464f0730aff27b93b5269f5697d88b",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1986691,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1986691/1986691_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4402bd9c59300005a9674882c5735299e55dc2f5",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1986691,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1986691/1986691_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4290910,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "cf9f7a30cafb536c67c9f5afc3b176a9d7de066c",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1986691,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1986691/1986691_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 115267,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "ce1b2c410fd4130f0f385520e5c5c6f908a4a933",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1959846,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1959846/1959846_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 32946,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "3513a7cd787f59e3f8027ba17365c17d78878969",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1959846,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1959846/1959846_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "13664e719ca355c2ab5e14899fe1c3dbefb007a7",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1959846,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1959846/1959846_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4499680,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "dbe8ee1dd7c3890782cef8a886fb8b781e32c136",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1959846,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1959846/1959846_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 128571,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "9ba4d7dff66a1b73ae9fbc39a899c678e308f5e9",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1953632,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1953632/1953632_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 27767,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "b63200aace34ada146ab615e776d9a022f1a72ad",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1953632,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1953632/1953632_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "3e3a8f6fea63aab93dce0b15f0eae11c547437ca",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1953632,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1953632/1953632_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4643533,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2eacf92e64a6eee695af9b002880b6767ba31615",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1953632,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1953632/1953632_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 114478,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "bd5c07b7010bc00c73cedcef497aaaadf12a6455",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1927964,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1927964/1927964_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33400,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "e42fb7edbd49c81e087d0d73cc885cc3095d6a20",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1927964,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1927964/1927964_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "fa22f7fbca40a66d046b675e59b2c6ba0db19af6",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1927964,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1927964/1927964_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 5509112,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "61ae1b281a540395512210910ca94d0058359fb8",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1927964,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1927964/1927964_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 117263,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "d1960e21564d61372824bf8a844c68b391e35abb",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1925299,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1925299/1925299_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 28396,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2",
+          "scope": "locally verified original"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1925299,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1925299/1925299_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9",
+          "scope": "locally verified original"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1925299,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1925299/1925299_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 5043601,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+          "scope": "locally verified original"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1925299,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1925299/1925299_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 131104,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274",
+          "scope": "locally verified original"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1925299,
+        "product": "body_pose",
+        "source_revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+        "path": "raw/1925299.jsonl.zip",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 623408231,
+        "checksum": {
+          "algorithm": "sha256",
+          "value": "0415665098d594fb5681815000f7a6312037788a3237910a9f41bb8de5c336a0",
+          "scope": "locally verified original"
+        },
+        "hypotheses": [
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "VERIFIED_HISTORICAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1899585,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1899585/1899585_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 27810,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "42ca159d85dc59476bf5278961ccbda6633a3303",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1899585,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1899585/1899585_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "8fdf9cb1e792bb5c4b141155a29e402a83e7ad0c",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1899585,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1899585/1899585_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4375032,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "4dd13e8daf676d6440db45735dea0b7b80aa67e5",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1899585,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1899585/1899585_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 119735,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "c8df923b064575d49179301f93cedf8727106951",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1886347,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1886347/1886347_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 27541,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "10779035f95d26a30adf8330c351e4cc4d16a513",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1886347,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1886347/1886347_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "6c1d01ae3bafa28cf94e4b7a581fb3779effe4bd",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1886347,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1886347/1886347_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4918599,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2be820a13e2cb00da1868cb84ece20dfa64179d6",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1886347,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1886347/1886347_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 121864,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "2a37e6981af6f9b6e1f1878969927cd4234a549d",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1874553,
+        "product": "match_metadata",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1874553/1874553_match.json",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 33730,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "51ef142ceba0f85700b376faf1fdbc4e4a728629",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1874553,
+        "product": "XY_tracking",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1874553/1874553_tracking_extrapolated.jsonl",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": null,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "7439f0ba7da6bc03625258b98fe84a5bf770b72e",
+          "scope": "LFS pointer only; content checksum unknown"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H5"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Git tree tracking size is an LFS pointer, not tracking payload"
+        }
+      },
+      {
+        "match_id": 1874553,
+        "product": "dynamic_events",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1874553/1874553_dynamic_events.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 4738858,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "eed14775ef167397844c6178efd7944d9b7af317",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": 1874553,
+        "product": "phases",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/matches/1874553/1874553_phases_of_play.csv",
+        "availability": "DECLARED_IN_PINNED_SOURCE",
+        "expected_size_bytes": 115978,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "a566fbbaf11cf47838cdf36e6d7fe17904b85f59",
+          "scope": "declared Git blob, not SHA256 content verification"
+        },
+        "hypotheses": [
+          "H1",
+          "H2",
+          "H3",
+          "H4"
+        ],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_LOCAL",
+        "quality_requirements": [
+          "Verify official eligibility and semantic contract",
+          "Verify checksum, period/frame/clock and required-variable coverage",
+          "Reuse compatible local indexes; never rebuild silently"
+        ],
+        "resource_requirements": {
+          "workers": 1,
+          "diagnostic_seconds": 180,
+          "diagnostic_bytes": 1610612736,
+          "download_authorized": false,
+          "size_note": "Declared size is not decompressed memory requirement"
+        }
+      },
+      {
+        "match_id": null,
+        "product": "physical_player_season_aggregate",
+        "source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+        "path": "data/aggregates/aus1league_physicalaggregates_20242025.csv",
+        "availability": "DECLARED_AGGREGATE",
+        "expected_size_bytes": 167312,
+        "checksum": {
+          "algorithm": "git_blob_sha1",
+          "value": "b80308d7662c8923dc82e0721e0b6f17df827d2e",
+          "scope": "declared Git blob"
+        },
+        "hypotheses": [],
+        "eligibility": "Unverified",
+        "local_availability": "NOT_VERIFIED_IN_F4.1",
+        "quality_requirements": [
+          "Not a match-level outcome; performance>60min selection",
+          "Verify 175-match announcement and underlying match coverage officially"
+        ],
+        "resource_requirements": {
+          "download_authorized": false,
+          "priority": "CONTEXT_ONLY; not required for H1-H4"
+        }
+      }
+    ],
+    "priorities": [
+      "P0 official eligibility/EPV/source semantics; no archive",
+      "P1 metadata/events/phases for a separately authorized eligible unexplored candidate selected without outcomes",
+      "P2 required XY only after checksum/size/resource review and explicit authorization",
+      "P3 Pose only if H4 gates and independent-information benefit justify it",
+      "Physical aggregates context only; no all-catalog acquisition"
+    ]
+  },
+  "scientific_id": "ba47e17a8a3cc5d0055a3e0c0ae651e5b59df92fd7d0f253187f626bbc74f2dd"
+}

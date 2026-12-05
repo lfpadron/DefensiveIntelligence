@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "protocol",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": false,
+  "content": {
+    "protocol_id": "DI-F4",
+    "lifecycle": "DRAFT_PENDING_APPROVAL",
+    "approval": null,
+    "registry_path": "research/0.1.0-draft/hypotheses.json",
+    "source_pins": {
+      "github": "4340d274572876239c154c90bc507a9b3250a656",
+      "huggingface": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+      "eligibility": "Unverified"
+    },
+    "engine_hashes": {
+      "breakdown_context.py": "d0b72f922822c11e43812677e59fabcec8fcb304a76afac77040c36d04bd8329",
+      "breakdown_contracts.py": "d516965b95a45eab7a0458e9a14059e375298edba34c71e12e31c9ad060c1ce4",
+      "breakdown_detectors.py": "d8bd3e68ebf927fdc241735a6a19192a547be036d38b30dd794ff9a7a23c1713",
+      "breakdown_quality.py": "4459fbbda1c5c40009e8f65fe5b143330913ffdf04c791cc29615b2a7246e91d",
+      "breakdown_runtime.py": "211255f697b9786e17237a4d56ba0f7e3997d45434f75f6046d0755940cff4bf",
+      "breakdown_segments.py": "95cf124ad0173fe0c36e942cdd55a02ef59278de934af9677539edf57cccbe5f",
+      "contextual_contracts.py": "54fdf7b1cb109ecedfa2d3d70f73dddd64c6281a77ad4e7f23edabdb1d7232e8",
+      "defensive_contracts.py": "7ba3ce52abe57f2d1628c3380729835c23cd3fa11fa7b68fb0c712f8c2bff53c",
+      "episode_runtime.py": "7982e6dac39c03b8e0e4b23014d6e9c20ba4ca4fa28c51eb4697e4af71587ee0",
+      "episode_selection.py": "a39375b3656693d56defbbf2afa25b4b1d534a0932545590a2014401f134e652",
+      "readiness_anchors.py": "b997126aac1b1310bf2fb0352971e34f0b712b87940f35e2aac13b9474cd3b3b",
+      "readiness_circular.py": "8e08a3a2e193d27516fe963d98d28acda3abad024713310d8c542599fa3e2ad8",
+      "readiness_context.py": "a927a9a81179d0eeb7f1d7a29b673f57e04679e95a1e2035c6c9c1b3a3aa8131",
+      "readiness_contracts.py": "7088e19c74304924f3262a1d743d0e19f27ba53eae3ff0e746433ac3aad78c31",
+      "readiness_geometry.py": "ab9f9ac8db370c2b11dfc82fa5ff03ab5ef741e1e6596ee63607833fa42ffba5",
+      "readiness_movement.py": "92819417e73bcefeba8c8a58567fe068596cac591602f11dc0ef0156525e160d",
+      "readiness_runtime.py": "339af1ce77b2f4337665d2f82c677950ec789308c27acd363ce700c45c80a8d6",
+      "readiness_sensitivity.py": "736c0d53567288eb272b5951e5472dc479f76c45f51288427b75213596029332",
+      "readiness_temporal.py": "e65e6561c61c3888b4bb295d864ada943a067fac07aee90378ddafc378bc65c7",
+      "recovery_contracts.py": "39acecc6d2a1a7abd4982ef37ed385acfbe5f95c08cd3a3602c20933386c392a",
+      "recovery_detector.py": "6c189bc9e01b8f106d7c8f28d0878a596ed7361ee7dc3b60ecc1608713615000",
+      "recovery_metrics.py": "8ff2bccd9c9ba7d7f941776549a6c8e29503572eb11249e79d51cc2d7ec7ca42",
+      "recovery_quality.py": "6b8b26f29a8330bb4d45e59f65ec4461b49fc5e38c633e76a0f610bbb85e62b9",
+      "recovery_reference.py": "2d075ec6569f4cda4f07054b05bb00c34a03b458d76fc1ef7e5a4829564aba4b",
+      "recovery_runtime.py": "11866b4bd32840dd729da0fd8d61370b216994d245203e92318c6f359a5519e8",
+      "recovery_stability.py": "593636a52250eb07de1b4b15641e26e3f87d84969bd1bb41c45772c9f7b38c41",
+      "recovery_windows.py": "566f44042ed10423cfc00910753a4d413cc1c2213bd692d9b24adc7ae1bab839",
+      "replay_context.py": "ba12d6559e9d67141e3f30a7f387d4fcd63b6caa75a522fb965d9bab72a649ff",
+      "replay_engine.py": "d553c941cc4a2e35957f28c7274362c4f40cc621f3178a2a1fc9d79cba1815ac",
+      "replay_index.py": "92ee392794869a795408be3d0c01393b57ecb8de79d6aeb882efdd72ecdd8c8b",
+      "shape_contracts.py": "1b60d5b180c21fb75e387a839d68f7e2bdb549a324ebddbd916b6a6f66d6d633",
+      "shape_geometry.py": "efbe2c3055c2425a84f76884e1eb160fa2960fbece660ac9f8ca2ab56a071fee",
+      "shape_population.py": "b2ae2c8fab590916b5dd27ae08740059692bf2c4d2ce0c32abcd0403ad5db795",
+      "shape_quality.py": "f1917c9e35f5d938c383d9ef7c09c012530666df6df806fa7262e812af660437",
+      "shape_runtime.py": "cd335e368142da275ba6496918bd544127bbfc2cfd83cfcfb30f361e1b843581",
+      "shape_summaries.py": "971c574ba72874b62beb3aa4ea4f294424d712a6eb03177528b8104c1b1890a3",
+      "shape_temporal.py": "0cd1bb0fd9ae80e1479287fcc7e2e3bc47b3edbf6ada049910e151f236aff673",
+      "temporal_reference.py": "bfac6f54b64969cd47e0620572a178dfafce5042267a0cd141e60f9c2e1f2fb8"
+    },
+    "parameters": {
+      "H1": {
+        "exposure_seconds": 1,
+        "outcome_seconds": 5,
+        "anchor": "phase_start+1s",
+        "population": "full_team_provider",
+        "contrast": "upper_minus_lower_hull_area_quartiles",
+        "direction": "non_directional",
+        "weighting": "equal_match_if_justified"
+      },
+      "H2": {
+        "anchor": "original_confirmation",
+        "control_grid_seconds": 1,
+        "matching": "same_context_nearest_time_1to1_without_replacement",
+        "max_match_distance_seconds": 60,
+        "overlap": "first_confirmation_per_connected_overlap_component"
+      },
+      "H3": {
+        "landmark_seconds_after_confirmation": 2,
+        "outcome_seconds": 5,
+        "relative_band_grid": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "persistence_seconds_grid": [
+          0.3,
+          0.5,
+          1.0
+        ],
+        "landmark_grid_seconds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "H4": {
+        "prior_seconds": 2,
+        "post_seconds": 3,
+        "future_resolves_front": false,
+        "inference": "descriptive_cases"
+      },
+      "H5": {
+        "dropout_proportions": [
+          0,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "burst_seconds": [
+          0.1,
+          0.5,
+          1
+        ],
+        "offset_seconds": [
+          -0.2,
+          -0.1,
+          -0.04,
+          0.04,
+          0.1,
+          0.2
+        ],
+        "spatial_m": [
+          0,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "angular_degrees": [
+          0,
+          5,
+          10,
+          20
+        ],
+        "seeds": [
+          4101,
+          4102,
+          4103
+        ],
+        "design": "staged_hypothetical_not_calibrated"
+      },
+      "coverage_thresholds": "PENDING_JUSTIFICATION",
+      "practical_relevance_margins": "PENDING_JUSTIFICATION",
+      "independent_cluster_adequacy": "PENDING_JUSTIFICATION",
+      "historical_exploration": "1925299/F1-F3 known; not prospective evidence",
+      "bundle_sha256": {
+        "research/0.1.0-draft/acquisition-plan.json": "d405677119a4da7b83b150e485e45250b888bea7a267cc8394b68171e6a45902",
+        "research/0.1.0-draft/data-gaps.json": "6e8e3a267670fdeb0e494a941f4de54989abbc30c688acd87b223c584f1eb418",
+        "research/0.1.0-draft/engine-hashes.json": "4df85b1bd68f63d7477a98a58aee43146c376863b11a684f28628640dafa7a3b",
+        "research/0.1.0-draft/hypotheses.json": "fc43162470ee83d7f59def2f9b33dd6dae9a8df8b19df7e95783c7a16d4b7e32",
+        "research/0.1.0-draft/scientific-issues.json": "392ce3976209685fb182d4d0276e5f2d6103a666c3e17a2249d1f4c5005bbb25",
+        "research/0.1.0-draft/sources.json": "3d3c31b6a7b837f9a93c6dce83c9bb762f7c650b2f3c9242c0d0da0c61c5a1a4",
+        "research/0.1.0-draft/variables.json": "bb800f47062b9d420c54b8291b1d1eec09c17e8191bc5e7e8e71686c2060ae83",
+        "schemas/research/1.0.0/declaration.schema.json": "f73aeafc809e97070697bbddf32ef3ac3d4c85018978a4565ba068e0b5899638",
+        "docs/scientific-protocol.md": "f09bc389092b6e7e93ba681150701409325a67a07b26100f759f2083140e531a",
+        "docs/statistical-analysis-plan.md": "f23fe74cb27e87160a3f43a3d783e91a48c3842e276c4554e99ff570dd81b557",
+        "docs/scientific-uncertainty-framework.md": "fe25729d20a66704ce6dca8fec561b318b5a99a8ac7196376e13df969b7b6599",
+        "docs/research-evaluability.md": "72d5b12ac903347c18b41f163ec4cefa9f3a414ecb5b3fcdb1517c8221e1115d",
+        "docs/scientific-conclusion-rules.md": "1f911a966a514f92109ac003701d78f1819c606bf23917d047a29fa72ec9cdc8",
+        "docs/scientific-evidence-passport.md": "2834894f91bf2d70b8c988c3f327d59be00f05ea0498666effb78a1b97a39de4",
+        "docs/data-gap-analysis-methodology.md": "9ad863e79725d0a127057d85a1e7f0a969f01413d055d4bcc9223f48105c735d",
+        "docs/scientific-evidence-inspector-design.md": "ea333c5c3510244ab79377f55e32d3aa913d4ee8bb2b685db9c7b9217d490c60",
+        "docs/scientific-batch-plan.md": "7783b0cf3dedc15fa20600205c31e6ae5466210adb58b7885800f51d1c735e47",
+        "docs/protocol-freeze-and-amendments.md": "d515f46ce67f837fd44761e16e33ed8d4f939ad277b712efbb27eaf15331898a",
+        "docs/f4.2-acquisition-plan.md": "a0f9e88e424a989057292e728764a17d26f5119533418f54105094174acaaf70"
+      }
+    },
+    "amendment": null,
+    "approval_decisions": [
+      "D01: docs/protocol-freeze-and-amendments.md",
+      "D02: docs/protocol-freeze-and-amendments.md",
+      "D03: docs/protocol-freeze-and-amendments.md",
+      "D04: docs/protocol-freeze-and-amendments.md",
+      "D05: docs/protocol-freeze-and-amendments.md",
+      "D06: docs/protocol-freeze-and-amendments.md",
+      "D07: docs/protocol-freeze-and-amendments.md",
+      "D08: docs/protocol-freeze-and-amendments.md",
+      "D09: docs/protocol-freeze-and-amendments.md",
+      "D10: docs/protocol-freeze-and-amendments.md"
+    ]
+  },
+  "scientific_id": "a938d726fc737c29afd4512ab466f1ff3e0258bd756e1f5fca840cd771f97dee"
+}

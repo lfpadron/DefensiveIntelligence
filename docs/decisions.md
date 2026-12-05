@@ -487,3 +487,26 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
   Cancellation survives reopening; completion rechecks an external cancellation.
 - No extra profiler run, numerical precision reduction, scientific parameter search,
   persistent deletion policy, multi-match executor, F4/F6 implementation or publication.
+
+## F4.1 — Protocol and scientific contracts, 2026-12-03
+
+- Consolidated F3.6B locally as c7ef12802b2589f537c96e8c15c586da5234c776 after the
+  initial 690-test Regression, source/integrity checks and six-file browser-evidence
+  inspection. No remote operation or publication.
+- Added a draft DI-F4 protocol, five question/hypothesis records, variable dictionary,
+  issue/gap/source/acquisition registries and an explicit approval decision list.
+  One primary candidate question; all real hypotheses NOT_EVALUATED. No definitive
+  freeze and no retrospective confirmation of explored match1925299.
+- Schema 1.0.0 uses a common canonical declaration identity, separate runtime metadata,
+  a published structural exchange schema and stdlib semantic validation. No dependency
+  added and no generic JSON Schema implementation claimed. Reuse ArtifactReference v2
+  for portable hash-verified references; keep existing TaskIdentity/Checkpoint intact.
+- Denominators retain units and primary reason partitions; censoring is a separate
+  overlapping axis. Statistical intervals, sensitivity, error and coverage are typed
+  separately. Incomplete passports cannot invent results or independent N.
+- Official local README announcement counts and pinned-tree declarations differ in
+  scope. Preserve both, including checksum algorithm/payload versus LFS-pointer
+  distinctions. Physical175 provenance and Cup eligibility remain pending.
+- Scientific design choices are proposals requiring approval, especially estimands,
+  windows/controls/landmarks, practical margins, coverage and independent-cluster
+  adequacy. No new scientific model, EPV association or multi-match execution.

@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "source_inventory",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": false,
+  "content": {
+    "sources": [
+      {
+        "logical_path": "metadata/catalog.json",
+        "sha256": "6930c1e7823b9a95f451e2fc88a61888a0a926a8330d2339d5460bd4b8b86a54",
+        "bytes": 69721,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "metadata/MANIFEST.json",
+        "sha256": "8ccfd4d509447c5773e03e62816155e40d6115b94fbe41a84869673364c43357",
+        "bytes": 1117,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "metadata/tree.json",
+        "sha256": "577f1e42209964499f94f47c07a70d372bacb3b0c549f9f1a143ec09eaf5f0ef",
+        "bytes": 47700,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "metadata/matches.json",
+        "sha256": "461fb4273f31aac208a9708dccea298778cc4c074f640e94fbb082ab0f8e5e8d",
+        "bytes": 5166,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "documentation/F1.3/README.md",
+        "sha256": "c09886c6359e5f7ff3bfd71a653510caf2f674d238ca79219aa1ec9ebe6f4428",
+        "bytes": 12212,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "documentation/F1.3/official-github-documents.json",
+        "sha256": "8ab65b5a439119734e3bbac3abbaf979aabb42d774ee15386c800341c311b20e",
+        "bytes": 1571,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "documentation/F1.4/README.md",
+        "sha256": "4a272ae1941c9c13ff5fa0c9b9b6c651935b183c2c035172a58a16787fcdccf0",
+        "bytes": 6542,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "4340d274572876239c154c90bc507a9b3250a656"
+      },
+      {
+        "logical_path": "documentation/F1.4/official-sources.json",
+        "sha256": "9d5481d0d34239f3cc38eed0053bd18fd3bea784fcead7af4629ce2cffb08b90",
+        "bytes": 1318,
+        "verification": "LOCAL_DOCUMENT_BYTES",
+        "revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a"
+      },
+      {
+        "product": "historical_originals",
+        "match_id": 1925299,
+        "sha256_by_product": {
+          "match": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2",
+          "tracking": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9",
+          "events": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+          "phases": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274",
+          "pose": "0415665098d594fb5681815000f7a6312037788a3237910a9f41bb8de5c336a0",
+          "pose_sample": "eb10f537c5c3b3c80018d5670f16cb788b14a3529d0be0b36a077bd1b41aeb4a"
+        },
+        "verification": "SIX_ORIGINAL_HASHES_MATCH_F3.5B_BASELINE",
+        "historical_analysis_keys": {
+          "shape": "2cb038be6be552d3171ca03f8f35a19a4107c5e3b227e4ed30e0862d120dbf74",
+          "breakdown": "e98a877b01aecf4199ca197e7c8d94aa2e4ea88af0adf431d45b4ad2aca33a4f",
+          "recovery": "f44726194d69de625490c020a1177dab6afa9a543c3925c7cb64edc67cf63097",
+          "readiness": "aaf8d81d94c1ba7493d91be2edb018f03654a3357e723a9065dc55bfac36691b"
+        }
+      }
+    ],
+    "count_claims": [
+      {
+        "claim": "catalog_discovered_matches",
+        "count": 20,
+        "status": "VERIFIED_LOCAL_METADATA_COUNT",
+        "unit": "catalog match record",
+        "match_ids": [
+          2017461,
+          2016236,
+          2015213,
+          2013725,
+          2011166,
+          2010085,
+          2007721,
+          2007448,
+          2006363,
+          2006229,
+          1996435,
+          1996436,
+          1986691,
+          1959846,
+          1953632,
+          1927964,
+          1925299,
+          1899585,
+          1886347,
+          1874553
+        ],
+        "source": "metadata/matches.json"
+      },
+      {
+        "claim": "official_XY_and_Dynamic_Events_announcement",
+        "count": 10,
+        "status": "VERIFIED_LOCAL_OFFICIAL_README",
+        "unit": "announced match",
+        "source": "documentation/F1.3/README.md"
+      },
+      {
+        "claim": "official_Body_Pose_announcement",
+        "count": 2,
+        "status": "VERIFIED_LOCAL_OFFICIAL_README_AND_MANIFEST",
+        "unit": "declared match",
+        "source": "documentation/F1.4/README.md"
+      },
+      {
+        "claim": "physical_175_matches",
+        "count": 175,
+        "status": "UNCONFIRMED_IN_LOCAL_OFFICIAL_DOCUMENTATION",
+        "unit": "reported announcement match",
+        "source": "User-provided F4.1 request; local README describes player-season aggregates, not 175 distinct matches"
+      },
+      {
+        "claim": "local_verified_full_product_match",
+        "count": 1,
+        "status": "HISTORICAL_LOCAL_VERIFICATION",
+        "unit": "match",
+        "match_ids": [
+          1925299
+        ]
+      },
+      {
+        "claim": "officially_eligible_matches",
+        "count": null,
+        "status": "Unverified",
+        "unit": "match"
+      },
+      {
+        "claim": "scientifically_evaluable_multi_match_population",
+        "count": null,
+        "status": "NOT_EVALUATED",
+        "unit": "hypothesis-specific match"
+      },
+      {
+        "claim": "pinned_declared_match_metadata",
+        "count": 20,
+        "match_ids": [
+          1874553,
+          1886347,
+          1899585,
+          1925299,
+          1927964,
+          1953632,
+          1959846,
+          1986691,
+          1996435,
+          1996436,
+          2006229,
+          2006363,
+          2007448,
+          2007721,
+          2010085,
+          2011166,
+          2013725,
+          2015213,
+          2016236,
+          2017461
+        ],
+        "status": "DECLARED_FILES_NOT_SCIENTIFIC_EVALUABILITY",
+        "unit": "match"
+      },
+      {
+        "claim": "pinned_declared_XY_tracking",
+        "count": 20,
+        "match_ids": [
+          1874553,
+          1886347,
+          1899585,
+          1925299,
+          1927964,
+          1953632,
+          1959846,
+          1986691,
+          1996435,
+          1996436,
+          2006229,
+          2006363,
+          2007448,
+          2007721,
+          2010085,
+          2011166,
+          2013725,
+          2015213,
+          2016236,
+          2017461
+        ],
+        "status": "DECLARED_FILES_NOT_SCIENTIFIC_EVALUABILITY",
+        "unit": "match"
+      },
+      {
+        "claim": "pinned_declared_dynamic_events",
+        "count": 20,
+        "match_ids": [
+          1874553,
+          1886347,
+          1899585,
+          1925299,
+          1927964,
+          1953632,
+          1959846,
+          1986691,
+          1996435,
+          1996436,
+          2006229,
+          2006363,
+          2007448,
+          2007721,
+          2010085,
+          2011166,
+          2013725,
+          2015213,
+          2016236,
+          2017461
+        ],
+        "status": "DECLARED_FILES_NOT_SCIENTIFIC_EVALUABILITY",
+        "unit": "match"
+      },
+      {
+        "claim": "pinned_declared_phases",
+        "count": 20,
+        "match_ids": [
+          1874553,
+          1886347,
+          1899585,
+          1925299,
+          1927964,
+          1953632,
+          1959846,
+          1986691,
+          1996435,
+          1996436,
+          2006229,
+          2006363,
+          2007448,
+          2007721,
+          2010085,
+          2011166,
+          2013725,
+          2015213,
+          2016236,
+          2017461
+        ],
+        "status": "DECLARED_FILES_NOT_SCIENTIFIC_EVALUABILITY",
+        "unit": "match"
+      },
+      {
+        "claim": "pinned_declared_body_pose",
+        "count": 2,
+        "match_ids": [
+          1925299,
+          1996435
+        ],
+        "status": "DECLARED_FILES_NOT_SCIENTIFIC_EVALUABILITY",
+        "unit": "match"
+      }
+    ],
+    "pending_checks": [
+      "Official Cup eligibility and allowed source revisions/products",
+      "Physical175 announcement provenance and match identifiers",
+      "EPV calibration, exact units, as-of availability and temporal/team attribution",
+      "Event code14, OBE time/spatial semantics, possession disagreement",
+      "Pose sample phase406/397, product-specific flags and period/clock discontinuities"
+    ]
+  },
+  "scientific_id": "41812aa935a93da782bbd3f38a36d4a4ebea4163eabb59eae338ae418308de7d"
+}

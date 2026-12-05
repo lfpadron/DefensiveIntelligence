@@ -5,9 +5,9 @@
 | F3.1–F3.4 | Shape, Breakdown, Recovery, Readiness | Existing independent engines; immutable historical evidence |
 | F3.5A | Defensive Episode Intelligence | Consolidated locally; immutable independent evidence |
 | F3.5B | Tactical Workbench — Single Screen | Visually approved; consolidated locally as d16d212 |
-| F3.6A | Resource Characterization & Scientific Readiness Audit | Current diagnostic increment; no optimization or scientific change |
-| F3.6B | Targeted Optimization & Scientific Readiness | Authorized bounded implementation; see results-F3.6B.md. F4 remains separate. |
-| F4.1 | Scientific Protocol & Hypotheses | Proposed protocol, populations, denominators and uncertainty |
+| F3.6A | Resource Characterization & Scientific Readiness Audit | Completed historical diagnostic increment |
+| F3.6B | Targeted Optimization & Scientific Readiness | Consolidated locally as c7ef128 after 690 initial Regression tests |
+| F4.1 | Scientific Protocol & Hypotheses | Draft protocol, versioned declarations and synthetic/offline validation; pending user approval |
 | F4.2 | Multi-match Evaluation | Proposed; source authorization and eligibility required |
 | F4.3 | Uncertainty & Robustness Evaluation | Proposed controlled degradation; reference observations are not ground truth |
 | F4.4 | Scientific Findings & Evidence | Proposed positive/negative findings, limitations and source improvements |
@@ -15,6 +15,10 @@
 | F6 | Professional Workbench — OPTIONAL | Optional after F5; not an Analytics Cup acceptance requirement |
 
 See the [F3.6B proposal](f3.6b-optimization-plan.md) and [F4 backlog](f4-readiness-and-backlog.md).
+F4.1 now provides the [protocol](scientific-protocol.md), [statistical plan](statistical-analysis-plan.md),
+[Evidence Passport](scientific-evidence-passport.md), [Data Gap Analysis](data-gap-analysis-methodology.md)
+and [approval decisions](protocol-freeze-and-amendments.md). All real hypotheses remain
+NOT_EVALUATED. Protocol approval and acquisition/execution authorization are separate.
 F4.3 includes Data Quality Requirements and a future Data Quality Sensitivity Map;
 sensitivity ranges are not statistical confidence intervals. No F4 experiment runs now.
 

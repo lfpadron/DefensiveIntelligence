@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "passport",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": true,
+  "content": {
+    "passport_id": "SYNTHETIC-PASSPORT-001",
+    "research_question_id": "RQ3",
+    "hypothesis_id": "H3",
+    "protocol_id": "SYNTHETIC-DI-F4",
+    "protocol_scientific_id": "0000000000000000000000000000000000000000000000000000000000000000",
+    "data_foundation": {
+      "source_references": [],
+      "eligibility": "Unverified",
+      "scope": "Synthetic incomplete example; no observations"
+    },
+    "selection": {
+      "population": "Synthetic pending population",
+      "inclusion": [],
+      "exclusion": [],
+      "anchor": null,
+      "xy_frame": null,
+      "pose_frame": null,
+      "period": null
+    },
+    "effective_sample": null,
+    "method": "Pending synthetic demonstration",
+    "configuration": {},
+    "status": {
+      "data_feasibility": "NOT_ASSESSED",
+      "execution": "NOT_EVALUATED",
+      "conclusion": "NOT_EVALUATED",
+      "summary_state": "NOT_EVALUATED",
+      "basis": null
+    },
+    "result_references": [],
+    "effects": null,
+    "uncertainty": [
+      {
+        "kind": "CONFIDENCE_INTERVAL",
+        "status": "PENDING",
+        "value": null,
+        "unit": "pending",
+        "method": null,
+        "assumptions": [],
+        "limitations": [
+          "No scientific evaluation"
+        ]
+      }
+    ],
+    "sensitivity": [],
+    "quality": {
+      "status": "NOT_ASSESSED"
+    },
+    "censoring": {
+      "status": "NOT_ASSESSED",
+      "reasons": [],
+      "observed_until_seconds": null,
+      "recovery_observed": null,
+      "onset_uncertain": false
+    },
+    "limitations": [
+      "Synthetic contract example, not scientific evidence"
+    ],
+    "data_gaps": [
+      "Required observations not supplied"
+    ],
+    "improvement_plan": "Illustration only; no acquisition authorized",
+    "practical_application": "No recommendation justified",
+    "workbench_references": [],
+    "reproducibility_manifest": {
+      "synthetic": true,
+      "execution": null
+    }
+  },
+  "scientific_id": "40f3b3ff8fbd426f78dbd9fb4faf3d3d08f117aadb91eb599eccd37d1cc8f715"
+}

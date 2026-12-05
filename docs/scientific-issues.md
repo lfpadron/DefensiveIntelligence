@@ -146,3 +146,21 @@ on those alternate cases was run. Scientific Evidence Inspector and Data Gap
 Analysis are documented future F4 concepts, not executable features or confidence
 scores. “No determination can be made from the available evidence.” remains a valid
 prospective outcome with a documented reason, not an optimization failure.
+
+## F4.1 update — 2026-12-03
+
+SCI-001–023 remain **OPEN**. The versioned
+[issue-to-hypothesis map](../research/0.1.0-draft/scientific-issues.json) records every
+issue's affected hypotheses/variables, historical evidence, risk, mitigation,
+residual limit, exclusion implication and future research need. The
+[initial data gaps](../research/0.1.0-draft/data-gaps.json) are acquisition/design
+proposals, not resolved issues or causal claims. No historical result is changed.
+
+The protocol distinguishes simultaneous population differences (SCI-014) from
+temporal recovery, candidate onset uncertainty from right-censoring (SCI-015/018),
+prior body orientation from future movement/gaze (SCI-019/021), and joint support
+from independent sample size (SCI-020/023). SCI-002/003/008/022 remain synchronization
+gates. Local official README announcements of 10 XY/events and 2 Pose matches differ
+from 20 declared XY/event/phase/metadata paths in the pinned tree; the physical175
+announcement and Cup eligibility remain unconfirmed. No source-count inference
+resolves SCI-006. All real hypotheses are NOT_EVALUATED, pending protocol approval.

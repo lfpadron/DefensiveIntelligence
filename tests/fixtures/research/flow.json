@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "flow",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": true,
+  "content": {
+    "unit": "player_event",
+    "population": "SYNTHETIC accounting example; no real players or matches",
+    "stages": {
+      "assessed": 12,
+      "included": 8,
+      "excluded": 4,
+      "jointly_evaluable": 6
+    },
+    "excluded_reasons": {
+      "missing_source": 2,
+      "invalid_clock": 2
+    },
+    "censored_count": 3,
+    "cluster_counts": {
+      "matches": 2,
+      "episodes": 4
+    },
+    "independent_units": null,
+    "independence_justification": null
+  },
+  "scientific_id": "f5aa1efbfa879ddf3af36d1cc6fb610b344552b3fe332d7730fb4e92a4c0291d"
+}

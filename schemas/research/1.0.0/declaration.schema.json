@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:defensive-intelligence:research:1.0.0",
+  "title": "F4.1 research declaration envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "protocol_version",
+    "synthetic",
+    "content",
+    "scientific_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "enum": [
+        "protocol",
+        "registry",
+        "variable_dictionary",
+        "source_inventory",
+        "issue_map",
+        "acquisition_plan",
+        "flow",
+        "gap",
+        "passport"
+      ]
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-z0-9.]+)?$"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "scientific_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "content": {
+      "type": "object"
+    },
+    "runtime_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profile": {},
+        "worker_count": {},
+        "elapsed_seconds": {},
+        "run_id": {}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "protocol"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "protocol_id",
+              "lifecycle",
+              "approval",
+              "registry_path",
+              "source_pins",
+              "engine_hashes",
+              "parameters",
+              "amendment",
+              "approval_decisions"
+            ],
+            "properties": {
+              "protocol_id": {},
+              "lifecycle": {},
+              "approval": {},
+              "registry_path": {},
+              "source_pins": {},
+              "engine_hashes": {},
+              "parameters": {},
+              "amendment": {},
+              "approval_decisions": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "registry"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "protocol_id",
+              "hypotheses"
+            ],
+            "properties": {
+              "protocol_id": {},
+              "hypotheses": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "variable_dictionary"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "variables"
+            ],
+            "properties": {
+              "variables": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "source_inventory"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sources",
+              "count_claims",
+              "pending_checks"
+            ],
+            "properties": {
+              "sources": {},
+              "count_claims": {},
+              "pending_checks": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "issue_map"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "issues"
+            ],
+            "properties": {
+              "issues": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "acquisition_plan"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "execution_authorized",
+              "items",
+              "priorities"
+            ],
+            "properties": {
+              "execution_authorized": {},
+              "items": {},
+              "priorities": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "flow"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "unit",
+              "population",
+              "stages",
+              "excluded_reasons",
+              "censored_count",
+              "cluster_counts",
+              "independent_units",
+              "independence_justification"
+            ],
+            "properties": {
+              "unit": {},
+              "population": {},
+              "stages": {},
+              "excluded_reasons": {},
+              "censored_count": {},
+              "cluster_counts": {},
+              "independent_units": {},
+              "independence_justification": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "gap"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gaps"
+            ],
+            "properties": {
+              "gaps": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "passport"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "content": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "passport_id",
+              "research_question_id",
+              "hypothesis_id",
+              "protocol_id",
+              "protocol_scientific_id",
+              "data_foundation",
+              "selection",
+              "effective_sample",
+              "method",
+              "configuration",
+              "status",
+              "result_references",
+              "effects",
+              "uncertainty",
+              "sensitivity",
+              "quality",
+              "censoring",
+              "limitations",
+              "data_gaps",
+              "improvement_plan",
+              "practical_application",
+              "workbench_references",
+              "reproducibility_manifest"
+            ],
+            "properties": {
+              "passport_id": {},
+              "research_question_id": {},
+              "hypothesis_id": {},
+              "protocol_id": {},
+              "protocol_scientific_id": {},
+              "data_foundation": {},
+              "selection": {},
+              "effective_sample": {},
+              "method": {},
+              "configuration": {},
+              "status": {},
+              "result_references": {},
+              "effects": {},
+              "uncertainty": {},
+              "sensitivity": {},
+              "quality": {},
+              "censoring": {},
+              "limitations": {},
+              "data_gaps": {},
+              "improvement_plan": {},
+              "practical_application": {},
+              "workbench_references": {},
+              "reproducibility_manifest": {}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Structural schema only. Use research_contracts.validate for scientific state, counts, identity, uncertainty, provenance and approval rules. No statistical or acquisition execution."
+}

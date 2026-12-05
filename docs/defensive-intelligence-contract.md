@@ -75,3 +75,18 @@ full engine payloads. Presentation state and future workbench fields are separat
 from analytical identity. See [contract and resolver](defensive-episode-contract.md)
 and [future shared state](tactical-workbench-state.md). Earlier future-tense
 descriptions in this document are historical phase boundaries, not current status.
+
+## Additive F4.1 research declarations
+
+Schema 1.0.0 and protocol 0.1.0-draft add separate question, protocol, Evidence Passport,
+Data Gap Analysis, flow and source-plan declarations. They reference the original
+episode/analysis/source identities without changing protected common engine contracts.
+Research identity is distinct from episode identity and operational run identity.
+The [Evidence Passport](scientific-evidence-passport.md) preserves separate XY/Pose
+frames, explicit anchors/periods/windows, original candidate/configuration references,
+quality, uncertainty and censoring. Runtime presentation state cannot change results.
+
+See [structural schema](../schemas/research/1.0.0/declaration.schema.json) and
+[semantic validator](../src/defensive_intelligence/research_contracts.py). F3.6B
+ArtifactReference v2 remains the portable evidence mechanism. Future navigation and
+batch adapters are designs only; all real hypotheses remain NOT_EVALUATED.

@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "variable_dictionary",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": false,
+  "content": {
+    "variables": [
+      {
+        "variable_id": "shape.hull_area",
+        "construct": "Observed defensive spread",
+        "source": "XY_tracking",
+        "operationalization": "Convex hull over the declared population; mean of valid prior-window frame values, preserving coverage",
+        "unit": "m^2",
+        "missing_rule": "Insufficient population is missing; valid degenerate area zero is retained",
+        "time_rule": "Strictly prior 1 s, no interpolation",
+        "limitations": "Area decrease is not improvement; detected-only subset is a different population"
+      },
+      {
+        "variable_id": "shape.secondary",
+        "construct": "Other geometric descriptors",
+        "source": "XY_tracking",
+        "operationalization": "width Y extent; depth X extent; rectangle area; RMS dispersion; pair distances; ball-centroid/nearest/second distances, as existing Shape engine",
+        "unit": "m or m^2, per field",
+        "missing_rule": "Metric-specific player/pair/ball denominator and missing reason",
+        "time_rule": "Same prior window; no future-based selection",
+        "limitations": "Do not rank metrics across units or build a composite"
+      },
+      {
+        "variable_id": "context",
+        "construct": "Observed football context",
+        "source": "match_metadata/phases/XY",
+        "operationalization": "period, verified team, phase class, pre-anchor score if available, elapsed time, ball zone, expected/observed population and detection flags",
+        "unit": "categorical/s/m/player count",
+        "missing_rule": "Unavailable context stays unknown; no guessed attacking direction",
+        "time_rule": "At or strictly before anchor; future possession is an outcome/selection description",
+        "limitations": "Phase and tracking possession can disagree; no hidden reconciliation"
+      },
+      {
+        "variable_id": "epv.opponent_possession_end",
+        "construct": "Subsequent modeled threat",
+        "source": "dynamic_events",
+        "operationalization": "Original possession_epv_for_end for a verified opponent player_possession fully within outcome window",
+        "unit": "provider EPV scale; exact calibration pending",
+        "missing_rule": "Structurally absent on other event types; null is not zero; no interpolation",
+        "time_rule": "First event starts >= anchor and ends <= authorized anchor + 5 s; no window extension",
+        "limitations": "Team perspective, as-of availability, scale and selection require official checks"
+      },
+      {
+        "variable_id": "epv.change",
+        "construct": "Evolution in modeled threat",
+        "source": "dynamic_events",
+        "operationalization": "Difference between comparable opponent-perspective possession endpoints in prespecified pre/post windows; provider delta/total retained as separate fields",
+        "unit": "provider EPV scale difference",
+        "missing_rule": "Missing either endpoint => unevaluable; no-event != no-threat",
+        "time_rule": "Pre endpoint ends <= anchor within 1 s; post event wholly in 5 s; no time mixing",
+        "limitations": "Do not pool possession_for, against, pass and total semantics"
+      },
+      {
+        "variable_id": "breakdown.candidate",
+        "construct": "Geometric excursion persistence",
+        "source": "original F3.2 evidence",
+        "operationalization": "Original start, confirmation, representative peak, last true, evaluated end, trigger set, uncertainty and support duration",
+        "unit": "XY frame / period / s / indicator units",
+        "missing_rule": "No candidate differs from unevaluable detector",
+        "time_rule": "Confirmation is prospective anchor; peak and final duration retrospective",
+        "limitations": "No EPV in detection; no business rules keyed on validation candidate IDs"
+      },
+      {
+        "variable_id": "breakdown.reference",
+        "construct": "Past geometry reference",
+        "source": "original F3.2 evidence",
+        "operationalization": "Original strictly prior fixed or rolling reference and metric-specific threshold; ANY/ALL three-valued rule",
+        "unit": "indicator-specific",
+        "missing_rule": "Insufficient reference or zero relative denominator is unevaluable",
+        "time_rule": "Freeze reference at original candidate onset for Recovery",
+        "limitations": "Historical ANY-16 / 1 s / >20% / 0.5 s is explored, not newly selected"
+      },
+      {
+        "variable_id": "recovery.state",
+        "construct": "Geometric return",
+        "source": "original F3.3 evidence",
+        "operationalization": "Per-indicator and independent combined first return, confirmation, stability, excursions and residual with original bands",
+        "unit": "state / s / indicator-specific",
+        "missing_rule": "Not observed before censoring is not never recovered",
+        "time_rule": "Common landmark confirmation + 2 s; evidence <= landmark only",
+        "limitations": "Threshold end of Breakdown is not a recovery event"
+      },
+      {
+        "variable_id": "recovery.magnitude",
+        "construct": "Return from reference excursion",
+        "source": "original F3.3 evidence",
+        "operationalization": "Original magnitude = representative peak value minus current value",
+        "unit": "indicator-specific",
+        "missing_rule": "Missing peak/reference/value remains missing",
+        "time_rule": "Peak-derived quantity is retrospective unless peak known before chosen landmark",
+        "limitations": "No clinical/tactical optimal value implied"
+      },
+      {
+        "variable_id": "recovery.proportion",
+        "construct": "Reference-normalized return",
+        "source": "original F3.3 evidence",
+        "operationalization": "(peak - value) / (peak - frozen reference), not clipped; record denominator",
+        "unit": "ratio",
+        "missing_rule": "Zero/invalid denominator unevaluable; never forced zero",
+        "time_rule": "Same information availability restriction as magnitude",
+        "limitations": "Values above 1 or below 0 retained; no success label"
+      },
+      {
+        "variable_id": "recovery.times",
+        "construct": "Observed return timing",
+        "source": "original F3.3 evidence",
+        "operationalization": "Elapsed first-return/confirmation relative to explicit original anchor, with onset uncertainty and censoring reasons",
+        "unit": "s, separate XY frame identifiers",
+        "missing_rule": "Unobserved time stays null",
+        "time_rule": "No source/selection/period extension; 10 Hz actual elapsed persistence",
+        "limitations": "Left-onset uncertainty distinct from right follow-up censoring"
+      },
+      {
+        "variable_id": "pose.orientation",
+        "construct": "Observable body orientation",
+        "source": "Body_Pose",
+        "operationalization": "Existing shoulder/hip axial orientation modulo 180; estimated directional front modulo 360; ball-relative angle only with valid sync",
+        "unit": "degrees",
+        "missing_rule": "Degenerate axis, missing joints or zero circular resultant => undefined",
+        "time_rule": "Prior [-2,0); original Pose frame and period retained; rational 2*Pose=5*XY only for exact matches",
+        "limitations": "Estimated anatomical front not gaze; future motion cannot choose front"
+      },
+      {
+        "variable_id": "pose.stance",
+        "construct": "Observable stance geometry",
+        "source": "Body_Pose",
+        "operationalization": "Existing joint-supported stance descriptors and prior coverage, preserving centroid-relative Z convention",
+        "unit": "engine-defined geometric units",
+        "missing_rule": "Missing required joints excludes that descriptor only",
+        "time_rule": "Prior window only",
+        "limitations": "Z is not grass-relative height; no biomechanical performance diagnosis"
+      },
+      {
+        "variable_id": "pose.reorientation",
+        "construct": "Prior orientation change",
+        "source": "Body_Pose",
+        "operationalization": "Existing prior circular change with support and wrap handling",
+        "unit": "degrees/s or degrees by original descriptor",
+        "missing_rule": "Gaps/invalid axes remain invalid",
+        "time_rule": "Strictly prior evidence, no smoothing across boundary",
+        "limitations": "25 Hz jitter and correlated joint errors may dominate"
+      },
+      {
+        "variable_id": "movement.change",
+        "construct": "Observed movement onset/change",
+        "source": "Body_Pose original XY",
+        "operationalization": "Existing speed/turn/elapsed persistence logic; confirmation relative to anchor; pre-existing motion separate",
+        "unit": "m/s, degrees, s, state",
+        "missing_rule": "Unconfirmed and censored not assigned arbitrary reaction time",
+        "time_rule": "Post [0,3] with strictly prior baseline; retain actual 40 ms cadence",
+        "limitations": "Observed change is not a cognitive response"
+      },
+      {
+        "variable_id": "movement.displacement",
+        "construct": "Observed subsequent translation",
+        "source": "Body_Pose original XY",
+        "operationalization": "End minus anchor position over authorized future window with valid support",
+        "unit": "m and circular bearing",
+        "missing_rule": "Missing endpoint => missing; no XY product substitution",
+        "time_rule": "Future quantity; alignment to it is retrospective",
+        "limitations": "Cannot be used to resolve prior front sign"
+      },
+      {
+        "variable_id": "quality.coverage",
+        "construct": "Observation support",
+        "source": "source flags and original QC",
+        "operationalization": "Requested slots, observed/extrapolated players, valid joints/angles, ball and jointly evaluable slots",
+        "unit": "counts/proportions with named denominator",
+        "missing_rule": "Missing flag is unknown, not detected",
+        "time_rule": "Respect period/clock conflicts and gaps",
+        "limitations": "Joint/frame coverage is not independent sample size"
+      },
+      {
+        "variable_id": "quality.error",
+        "construct": "Measurement uncertainty descriptors",
+        "source": "Body_Pose error metadata / existing QC",
+        "operationalization": "Provider estimated p90 radius and hypothetical perturbations separately recorded",
+        "unit": "cm for p90; m/degrees per scenario",
+        "missing_rule": "No conversion to SD or confidence interval without calibration",
+        "time_rule": "Original observation time",
+        "limitations": "Reference observation not ground truth; correlations unknown"
+      },
+      {
+        "variable_id": "quality.sync",
+        "construct": "Temporal/spatial correspondence",
+        "source": "existing QC / source periods/frames/clocks",
+        "operationalization": "Keep XY and Pose identifiers, rational mapping, clock residuals and ambiguous rows",
+        "unit": "s/m/flags",
+        "missing_rule": "No match when ambiguous; no fitted offset to favor outcome",
+        "time_rule": "Period-local monotonic segments only",
+        "limitations": "OBE conflicts and transformed coordinates unresolved"
+      },
+      {
+        "variable_id": "quality.robustness",
+        "construct": "Scenario robustness",
+        "source": "future sensitivity plan only",
+        "operationalization": "Paired changes in descriptors, candidate overlaps, states, evaluability and conclusion admissibility",
+        "unit": "variable-specific / counts / states",
+        "missing_rule": "Unavailable scenario result remains NOT_EVALUATED",
+        "time_rule": "Scenario and seed fixed before run",
+        "limitations": "Sensitivity is not statistical uncertainty or truth"
+      }
+    ]
+  },
+  "scientific_id": "469ab6d43508c6d8fae49e05f54d92db0135d56cad6e5e412651a98481fe64b0"
+}

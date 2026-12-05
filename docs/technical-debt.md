@@ -197,3 +197,17 @@ TECH-008: new portable artifacts/Readiness exports have separate v2 identities a
 DATA-relative references, checked under two roots. Historical raw derivatives and
 protected engine serialization remain legacy; do not share raw copies as portable
 exports. No auto-migration or historical checksum rewrite is performed.
+
+## F4.1 update — 2026-12-03
+
+TECH-001–008 remain tracked. TECH-005 remains OPEN: no automatic global memory
+admission/eviction or persistent-cache deletion policy is introduced. F4.1 adds only
+stdlib research declaration validators and synthetic tests; no dependencies,
+statistical executor, downloader, UI, protected-engine fix or historical migration.
+The 166 inherited source typing diagnostics remain a separate technical backlog.
+
+The published JSON Schema is explicitly structural. Cross-field scientific state,
+count, censoring, identity, reference and approval consistency require the semantic
+validator. Neither can certify scientific truth, actual human approval, adequacy of
+independent clusters or official Cup eligibility. Future contract evolution must
+retain immutable prior versions and separate operational from scientific identity.

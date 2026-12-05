@@ -5,18 +5,39 @@
 **One Data Foundation. One Analytical Engine.** Research Lab and Tactical Workbench
 share data, contracts and scientific engines. See [project identity](docs/project-identity.md).
 
-**Phase F3.6A:** resource characterization and scientific readiness audit of the
-existing F3.5B product: portable SkillCorner inspection, indexed replay, tactical episodes,
-four independent defensive engines, integrated evidence and a single-screen Tactical Workbench.
+**Phase F4.1:** scientific protocol and hypotheses, with versioned research
+declarations, offline validators and synthetic contract tests. The underlying product
+retains portable SkillCorner inspection, indexed replay, tactical episodes, four
+independent defensive engines, integrated evidence and the single-screen Tactical Workbench.
 Eligibility remains Unverified. Posture and movement do not establish gaze,
 perception, cognitive readiness, reaction time or tactical success.
 
-The audit adds independent diagnostic scripts and proposals only. See
+F3.6B is consolidated locally. F4.1 adds methodological design only; all real
+hypotheses remain **NOT_EVALUATED** and the protocol is **DRAFT_PENDING_APPROVAL**.
+Start with the [scientific protocol](docs/scientific-protocol.md),
+[analysis plan](docs/statistical-analysis-plan.md),
+[approval decisions](docs/protocol-freeze-and-amendments.md),
+[versioned registry](research/0.1.0-draft/hypotheses.json) and [F4.1 report](results-F4.1.md).
+No F4.2 acquisition, multi-match evaluation, EPV association or Inspector UI is executed.
+Validate the declarations offline after cloning with:
+
+```bash
+uv sync --locked
+uv run python scripts/validate_research_protocol.py
+uv run python -m pytest tests/test_research_contracts.py -q
+```
+
+No local data cache is required for these declaration checks; they inspect repository
+contracts and protected source hashes only. Full offline Regression remains
+`uv run python -m pytest -q`. Keep test reports/caches outside the repository.
+
+Prior diagnostic evidence:
 [F3.6A results](results-F3.6A.md), [measurement protocol](docs/resource-characterization-methodology.md),
 [memory/storage](docs/resource-memory-and-storage.md), [typing audit](docs/resource-static-typing.md),
 [test/operation profiles](docs/resource-operation-and-tests.md),
 [F3.6B proposal](docs/f3.6b-optimization-plan.md) and [F4 readiness/backlog](docs/f4-readiness-and-backlog.md).
-No general optimization, scientific change, eviction, F3.6B, F4 or F6 is implemented.
+See also [F3.6B results](results-F3.6B.md). No automatic eviction, new scientific
+engine, F4.2–F4.4, F5 or F6 is implemented by F4.1.
 
 ## Tactical Workbench
 

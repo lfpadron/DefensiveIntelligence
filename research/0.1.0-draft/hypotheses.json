@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "registry",
+  "protocol_version": "0.1.0-draft",
+  "synthetic": false,
+  "content": {
+    "protocol_id": "DI-F4",
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "research_question_id": "RQ1",
+        "research_question": "How is defensive shape associated with subsequent opponent threat?",
+        "statement": "Defensive hull area may be associated with subsequent opponent possession EPV, conditional on observed context; no monotonic or causal direction is assumed.",
+        "priority": "PRIMARY",
+        "analysis_role": "EXPLORATORY",
+        "target_population": "Outcome-blind eligible defensive phase landmarks in verified SkillCorner matches; 1925299 remains an explored development case.",
+        "required_data": [
+          "match_metadata",
+          "XY_tracking",
+          "phases",
+          "dynamic_events",
+          "EPV_semantics"
+        ],
+        "unit": "defensive phase landmark, nested in team and match",
+        "variables": [
+          "shape.hull_area",
+          "context",
+          "epv.opponent_possession_end"
+        ],
+        "estimand": "Within-match, within predeclared-context upper-minus-lower hull-area quartile difference in the mean first fully observed subsequent opponent-possession EPV endpoint; match-specific contrasts first, equal match weights only if pooling is justified.",
+        "comparator": "Lower vs upper within-context hull-area quartiles, formed without outcome data; ties may make contrast unavailable.",
+        "inclusion": [
+          "Verified sources, eligibility and frame/clock/team mapping",
+          "Phase start + 1 s landmark and complete strictly prior 1 s exposure",
+          "Full-team provider population documented; EPV event starts at/after landmark and ends within 5 s authorized follow-up"
+        ],
+        "exclusion": [
+          "Unresolved synchronization or team perspective",
+          "No jointly evaluable exposure and endpoint, with reason retained",
+          "Insufficient within-context shape variation"
+        ],
+        "analysis_plan": "docs/statistical-analysis-plan.md#h1-shape",
+        "uncertainty": "Within-match descriptions; independent-match uncertainty only after adequate-cluster and selection review.",
+        "sensitivity": [
+          "Other shape descriptors are secondary",
+          "Detected-only and outfield populations kept distinct",
+          "Window, context-strata and missingness proposals frozen before outcomes"
+        ],
+        "known_limits": [
+          "Quartiles define a distribution-relative association, not a universal tactical threshold",
+          "EPV availability conditions the target population",
+          "Prior exploration prevents retrospective confirmation in 1925299"
+        ],
+        "research_status": "DRAFT_PENDING_APPROVAL",
+        "conclusion_rules": "docs/scientific-conclusion-rules.md",
+        "status": {
+          "data_feasibility": "NOT_ASSESSED",
+          "execution": "NOT_EVALUATED",
+          "conclusion": "NOT_EVALUATED",
+          "summary_state": "NOT_EVALUATED",
+          "basis": null
+        }
+      },
+      {
+        "hypothesis_id": "H2",
+        "research_question_id": "RQ2",
+        "research_question": "Does threat evolution differ after confirmed breakdown candidates versus comparable candidate-free landmarks?",
+        "statement": "Subsequent EPV change may differ after geometrically confirmed candidates; EPV never defines the detector.",
+        "priority": "SECONDARY",
+        "analysis_role": "EXPLORATORY",
+        "target_population": "Verified candidate confirmations and outcome-blind control landmarks within eligible defensive phases.",
+        "required_data": [
+          "H1_data",
+          "original_breakdown_configuration",
+          "shape_references"
+        ],
+        "unit": "candidate/control landmark pair nested in episode, team and match",
+        "variables": [
+          "breakdown.candidate",
+          "breakdown.reference",
+          "epv.change"
+        ],
+        "estimand": "Within-match/context difference in pre-to-post opponent EPV change between candidate confirmations and matched controls with no confirmed candidate at the control anchor.",
+        "comparator": "Fixed 1 s control grid, at-risk at anchor, match/team/phase class/verified zone/pre-anchor time context; select nearest eligible time deterministically without viewing EPV.",
+        "inclusion": [
+          "Original references, trigger set and elapsed persistence available",
+          "Both pre-1 s and post-5 s EPV endpoints are temporally and semantically comparable"
+        ],
+        "exclusion": [
+          "Unevaluable detector period is not a no-candidate control",
+          "Overlapping candidate windows: retain first confirmation per connected overlap component for primary description",
+          "No eligible control retained as unmatched, never outcome-matched"
+        ],
+        "analysis_plan": "docs/statistical-analysis-plan.md#h2-breakdown",
+        "uncertainty": "Paired effect descriptions and match-level variation; no frame-level inference.",
+        "sensitivity": [
+          "ALL/ANY, original reference and trigger configurations explicitly labeled",
+          "All overlapping candidates only as clustered secondary analysis",
+          "Control later develops candidate: report contamination, do not retrospectively exclude"
+        ],
+        "known_limits": [
+          "Historical ANY-16 was selected after exploration of hull-only settings",
+          "Confirmation is observable at anchor; representative peak is retrospective",
+          "No causal interpretation of a matched comparison"
+        ],
+        "research_status": "DRAFT_PENDING_APPROVAL",
+        "conclusion_rules": "docs/scientific-conclusion-rules.md",
+        "status": {
+          "data_feasibility": "NOT_ASSESSED",
+          "execution": "NOT_EVALUATED",
+          "conclusion": "NOT_EVALUATED",
+          "summary_state": "NOT_EVALUATED",
+          "basis": null
+        }
+      },
+      {
+        "hypothesis_id": "H3",
+        "research_question_id": "RQ3",
+        "research_question": "Is geometric recovery confirmed by a common landmark associated with subsequent threat change?",
+        "statement": "Geometric return under original frozen references may accompany different later EPV evolution; it does not establish defensive success.",
+        "priority": "SECONDARY",
+        "analysis_role": "EXPLORATORY",
+        "target_population": "Confirmed breakdown candidates with observed recovery status at a common 2 s post-confirmation landmark.",
+        "required_data": [
+          "H2_data",
+          "original_recovery_references",
+          "recovery_censoring"
+        ],
+        "unit": "candidate at common landmark, nested in episode/team/match",
+        "variables": [
+          "recovery.state",
+          "recovery.magnitude",
+          "recovery.proportion",
+          "recovery.times",
+          "epv.change"
+        ],
+        "estimand": "Post-landmark opponent EPV change difference between recovery-confirmed-by-landmark and observed-not-confirmed-by-landmark groups, separately for each indicator and combined rule.",
+        "comparator": "Common risk set at confirmation + 2 s; status uses evidence available by that landmark only; outcome window begins at landmark.",
+        "inclusion": [
+          "Original frozen references, tolerances and persistence traceable",
+          "Common landmark is within selected period/source coverage"
+        ],
+        "exclusion": [
+          "Censoring before landmark excludes from that risk set with reason, not never-recovered classification",
+          "No extrapolation of event time for unobserved recovery",
+          "No future peak-derived exposure in a prospective contrast"
+        ],
+        "analysis_plan": "docs/statistical-analysis-plan.md#h3-recovery",
+        "uncertainty": "Selection and right-censoring separated from sampling uncertainty; no immortal-time comparison.",
+        "sensitivity": [
+          "Landmark and post-5 s window proposals",
+          "Tolerance 5/10/20 percent and persistence 0.3/0.5/1.0 s as an explicit grid, not an optimization",
+          "Per-indicator vs ANY/ALL, upper vs symmetric bands"
+        ],
+        "known_limits": [
+          "Recovery is a geometric criterion; population changes may cause apparent return",
+          "Recovery may be observed and later follow-up censored simultaneously",
+          "Historical candidate B horizon is limited"
+        ],
+        "research_status": "DRAFT_PENDING_APPROVAL",
+        "conclusion_rules": "docs/scientific-conclusion-rules.md",
+        "status": {
+          "data_feasibility": "NOT_ASSESSED",
+          "execution": "NOT_EVALUATED",
+          "conclusion": "NOT_EVALUATED",
+          "summary_state": "NOT_EVALUATED",
+          "basis": null
+        }
+      },
+      {
+        "hypothesis_id": "H4",
+        "research_question_id": "RQ4",
+        "research_question": "How do prior observable body orientation and posture relate to later observed movement?",
+        "statement": "Prior axial/directional and ball-relative body features may be associated with subsequent displacement or movement change; they do not measure perception or intention.",
+        "priority": "SECONDARY",
+        "analysis_role": "EXPLORATORY",
+        "target_population": "Player-events with valid prior Pose geometry and subsequent movement in the separately verified two-match Pose population.",
+        "required_data": [
+          "body_pose",
+          "match_metadata",
+          "event_or_phase_anchor",
+          "ball_XY_if_ball_relative",
+          "verified_product_sync"
+        ],
+        "unit": "player-event nested in player, episode, team and match",
+        "variables": [
+          "pose.orientation",
+          "pose.stance",
+          "pose.reorientation",
+          "movement.change",
+          "movement.displacement"
+        ],
+        "estimand": "Descriptive circular-linear relationship between strictly prior body-axis/ball-relative angle and subsequent displacement/change, stratified by pre-existing motion; no pooled confirmatory effect with only two Pose matches.",
+        "comparator": "Prior orientation categories or circular summaries defined before future movement; stationary and already-moving strata separate.",
+        "inclusion": [
+          "Independent official event/phase anchor",
+          "Prior [-2,0) s and future [0,3] s slots with explicit joint/angle/position coverage",
+          "Verified period, rational XY/Pose mapping and clock"
+        ],
+        "exclusion": [
+          "No front sign inferred from later displacement or chosen to improve alignment",
+          "No future displacement used to orient prior body axis",
+          "No gaze, scanning, attention, cognitive reaction time or readiness score"
+        ],
+        "analysis_plan": "docs/statistical-analysis-plan.md#h4-body-orientation",
+        "uncertainty": "Circular summaries and case distributions; few independent matches limit inference regardless of frame/joint count.",
+        "sensitivity": [
+          "Prior/post windows",
+          "Joint support, p90/error assumptions, temporal offset and correlated perturbation designs",
+          "Pre-existing movement and censored confirmation"
+        ],
+        "known_limits": [
+          "Axial orientation and estimated front direction are different constructs",
+          "Future alignment can be displayed only as retrospective description",
+          "Observed Pose is not ground truth"
+        ],
+        "research_status": "DRAFT_PENDING_APPROVAL",
+        "conclusion_rules": "docs/scientific-conclusion-rules.md",
+        "status": {
+          "data_feasibility": "NOT_ASSESSED",
+          "execution": "NOT_EVALUATED",
+          "conclusion": "NOT_EVALUATED",
+          "summary_state": "NOT_EVALUATED",
+          "basis": null
+        }
+      },
+      {
+        "hypothesis_id": "H5",
+        "research_question_id": "RQ5",
+        "research_question": "How robust are quantities and scientific interpretations to observation quality and methodological assumptions?",
+        "statement": "Controlled hypothetical changes in coverage, precision, synchronization and configuration may alter estimates, evaluability and conclusion states.",
+        "priority": "SECONDARY",
+        "analysis_role": "METHODOLOGICAL",
+        "target_population": "The future authorized evaluable scenarios and their explicitly degraded copies, retaining the original observed reference.",
+        "required_data": [
+          "H1_to_H4_evidence_as_available",
+          "quality_flags",
+          "joint_error_metadata",
+          "source_revision",
+          "scenario_seed"
+        ],
+        "unit": "paired scenario per episode/player-event with clustering inherited from the source population",
+        "variables": [
+          "quality.coverage",
+          "quality.error",
+          "quality.sync",
+          "quality.robustness"
+        ],
+        "estimand": "Scenario-minus-existing-reference changes in numerical descriptors, candidate identity/overlap, recovery states, evaluability, effective unit counts and allowable conclusions.",
+        "comparator": "Existing observation/configuration is a reproducible reference, never ground truth; perturbations paired on the same units.",
+        "inclusion": [
+          "Frozen scenario, seed, affected variables, spatial/temporal dependence assumptions and units"
+        ],
+        "exclusion": [
+          "No distribution inferred from provider p90 alone",
+          "No scenario selected for favorable EPV relationships",
+          "No frame/joint count presented as independent sensitivity evidence"
+        ],
+        "analysis_plan": "docs/statistical-analysis-plan.md#h5-quality",
+        "uncertainty": "Sensitivity ranges describe scenarios, not sampling confidence intervals or accuracy.",
+        "sensitivity": [
+          "Independent random vs structured/correlated missingness",
+          "Spatial/joint/angular perturbation and clock offsets",
+          "Ball availability, population, detector/recovery settings and windows"
+        ],
+        "known_limits": [
+          "Synthetic error scenarios require defensible calibration",
+          "Robustness to chosen scenarios cannot establish validity",
+          "No degradation experiment is executed in F4.1"
+        ],
+        "research_status": "DRAFT_PENDING_APPROVAL",
+        "conclusion_rules": "docs/scientific-conclusion-rules.md",
+        "status": {
+          "data_feasibility": "NOT_ASSESSED",
+          "execution": "NOT_EVALUATED",
+          "conclusion": "NOT_EVALUATED",
+          "summary_state": "NOT_EVALUATED",
+          "basis": null
+        }
+      }
+    ]
+  },
+  "scientific_id": "d2e2348f33b1d2e70d1e0844ae54234cdfccf3642b432fa935aefb4e4e65228d"
+}
