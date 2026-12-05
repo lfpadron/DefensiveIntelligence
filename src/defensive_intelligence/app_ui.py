@@ -8,6 +8,7 @@ from .catalog import cache_root
 from . import catalog
 from .match_ui import render_match_selector, render_selected_match
 from .ui_state import remember_results
+from .catalog_labels import catalog_pin_labels
 
 MAIN_VIEWS = ['Data Quality Inspector','Match Replay, Body Pose & Tactical Explorer',
               '3 · Defensive Intelligence','Scientific Evaluation']
@@ -70,8 +71,10 @@ def main(project_root):
             resource_name=st.selectbox('Resource profile',list(PROFILES),index=list(PROFILES).index(profile().name),key='_resource_profile',persist_state='session')
             st.caption('Operational limits only. Scientific parameters and precision are unchanged.')
             options,_=discover(root,mid)
+            pin_labels=catalog_pin_labels(options)
             pin=st.selectbox('Episode catalog pin',[None]+[r['pin'] for r in options],
-                format_func=lambda value:'Unique compatible catalog or official phases' if value is None else value[:12]+' · '+value[65:77],
+                format_func=pin_labels.__getitem__,
+                help='Choose a saved catalog for this match. Catalog numbers are list positions, not episode IDs or dates. The final reference identifies the saved catalog and its content. Automatic selection still requires a unique compatible catalog, or uses official phases when none exists.',
                 key='_catalog_choice_'+mid,persist_state='session')
             applied=st.session_state.setdefault('_applied_catalog_pins',{})
             previous=applied.get(mid,pin)
