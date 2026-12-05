@@ -2,6 +2,30 @@
 
 ## Current authorized scope
 
+Administrative closure of F4.1R and UX-002 is complete under the user's 2026-12-05
+instruction. Stop and await further authorization. UX-002 visual acceptance is
+APPROVED. D06 remains PENDING_JUSTIFICATION; D11 (0.2.0-draft) PENDING_APPROVAL;
+D12 freeze, D13 acquisition and D14 scientific execution are NOT_AUTHORIZED.
+D15 permits draft preparation only: all nine provider questions remain DRAFT_NOT_SENT.
+No user observations were supplied. Preserve the prior nine methodological approvals.
+
+Local commits are separate: F4.1R a0f19bb5301464a612fb0c9ed8afc63e2ffb2b0b and
+UX-002 e12fd6b91c068d62982888a4e54180728a462132. This administrative record is a
+separate follow-up, not a scientific amendment. No duplicated commit or history rewrite.
+Protocol identity remains 09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9;
+definitive approval remains null; all real hypotheses remain NOT_EVALUATED.
+
+See results-administrative-closure.md,
+research/administrative/2026-12-05-closure.json and
+docs/f4.1r/provider-correspondence.md for decisions, unsent questions and future
+response handling. Closing Regression passed all 809 tests; original/revised bundles,
+24 original F4.1 files and 6/7/38 integrity boundaries remain unchanged. The 166
+inherited typing diagnostics and existing scientific/source/eligibility/EPV/sync gates
+remain unresolved. No new application functionality, scientific validation runs,
+provider contact, downloads, freeze, F4.2, push, remote modification or publication.
+
+## Previous authorized scope: F4.1R (historical)
+
 F4.1R — Protocol Review & Official Source Verification is authorized by the
 2026-12-05 attachment, including its user decision addendum dated 2026-12-04.
 Nine methodological decisions are approved (some with adjustments); D06 remains

@@ -534,3 +534,35 @@ or F2.2 functionality are part of F2.1. Multiplatform/remote CI remain unexecute
 - Correct only the revised dictionary's Recovery percentage/own-indicator-peak wording.
   No engine, historical result, formula, UI, statistical method or scientific worker
   changes. All real hypotheses remain NOT_EVALUATED; stop at F4.1R.
+
+## F4.1R and UX-002 — Administrative closure, 2026-12-05
+
+Explicit user decisions, recorded separately from the immutable scientific draft:
+
+| Decision | Status |
+|---|---|
+| UX-002 — Visual acceptance | APPROVED |
+| D06 — Practical relevance, coverage and inference | PENDING_JUSTIFICATION |
+| D11 — Protocol 0.2.0-draft | PENDING_APPROVAL |
+| D12 — Protocol freeze | NOT_AUTHORIZED |
+| D13 — Dataset acquisition | NOT_AUTHORIZED |
+| D14 — Scientific execution | NOT_AUTHORIZED |
+| D15 — Provider questions | DRAFT_PREPARATION_AUTHORIZED |
+
+User observations: None. Preserve the nine approvals D01–D05 and D07–D10, their
+2026-12-04 provenance and all outstanding conditions. UX acceptance is not scientific
+approval. The [administrative record](../research/administrative/2026-12-05-closure.json)
+binds these decisions to revised identity
+09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9 without editing it.
+
+F4.1R and UX-002 were consolidated independently as a0f19bb and e12fd6b. The shared
+test-profile file was staged with its verified F4.1R bytes for the first commit and
+the UX-only addition for the second, preserving worktree bytes and Git history.
+Administrative documentation follows separately. No push or remote change.
+
+The nine baseline provider questions retain their exact wording and IDs in an
+[unsent register](f4.1r/provider-correspondence.md). Recipient/priority/impact mappings
+are administrative routing proposals. Responses, sources and dates remain null;
+no contact is authorized. Future evidence requires explicit review of affected
+fields and any necessary amendment; no automatic protocol edit, approval or freeze.
+No unjustified inference, scientific run, new functionality, download or F4.2 work.

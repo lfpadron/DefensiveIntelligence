@@ -105,3 +105,12 @@ check; match 1925299 remains selected for inspection.
   F4.2 started or repository published.
 
 UX-002 stops here for user acceptance.
+
+## Administrative status update — 2026-12-05
+
+The user has now explicitly **APPROVED visual acceptance of UX-002**. The preceding
+report records the implementation-time state; its tests, evidence and limitations
+are unchanged. UX-002 was independently consolidated in local commit
+`e12fd6b91c068d62982888a4e54180728a462132`, after F4.1R commit
+`a0f19bb5301464a612fb0c9ed8afc63e2ffb2b0b`. No scientific protocol approval or freeze
+follows from UX acceptance. See the [administrative closure](results-administrative-closure.md).

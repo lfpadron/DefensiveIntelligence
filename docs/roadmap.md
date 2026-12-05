@@ -8,8 +8,10 @@
 | F3.6A | Resource Characterization & Scientific Readiness Audit | Completed historical diagnostic increment |
 | F3.6B | Targeted Optimization & Scientific Readiness | Consolidated locally as c7ef128 after 690 initial Regression tests |
 | F4.1 | Scientific Protocol & Hypotheses | Draft protocol, versioned declarations and synthetic/offline validation; pending user approval |
-| F4.1R | Protocol Review & Official Source Verification | Nine methodological approvals recorded; D06 pending; revised 0.2.0-draft awaits exact-identity approval; no acquisition or execution |
-| F4.2 | Multi-match Evaluation | Proposed; source authorization and eligibility required |
+| F4.1R | Protocol Review & Official Source Verification | Consolidated locally as a0f19bb; nine methodological approvals preserved; D06 pending justification and D11 revised protocol approval pending |
+| UX-002 | Human-readable Episode Catalogue Pin | Visually APPROVED by user; independently consolidated locally as e12fd6b |
+| Administrative closure | Decisions, correspondence preparation and local consolidation | Complete; all nine questions DRAFT_NOT_SENT; await further authorization |
+| F4.2 | Multi-match Evaluation | NOT_AUTHORIZED; protocol/source gates and separate acquisition/execution authorization remain required |
 | F4.3 | Uncertainty & Robustness Evaluation | Proposed controlled degradation; reference observations are not ground truth |
 | F4.4 | Scientific Findings & Evidence | Proposed positive/negative findings, limitations and source improvements |
 | F5 | Competition Release | Future delivery and competition-specific acceptance |
@@ -23,6 +25,11 @@ NOT_EVALUATED. Protocol approval and acquisition/execution authorization are sep
 The [F4.1R review](f4.1r/scientific-protocol.md) preserves the original draft and
 adds official documentary verification, decision traceability, descriptive/inferential
 gates and a separately authorized acquisition proposal. See [F4.1R results](../results-F4.1R.md).
+Current [administrative decisions](../research/administrative/2026-12-05-closure.json)
+keep D12 freeze, D13 acquisition and D14 scientific execution NOT_AUTHORIZED.
+D15 authorizes only the [unsent correspondence register](f4.1r/provider-correspondence.md)
+and response-handling design. See the [closure report](../results-administrative-closure.md).
+UX acceptance does not approve or freeze the scientific protocol.
 F4.3 includes Data Quality Requirements and a future Data Quality Sensitivity Map;
 sensitivity ranges are not statistical confidence intervals. No F4 experiment runs now.
 

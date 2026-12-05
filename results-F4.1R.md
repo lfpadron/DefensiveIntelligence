@@ -238,3 +238,13 @@ EPV/acquisition records, additive passport/approval/amendment contracts and test
 plus README, roadmap, common-contract and decision/scientific/debt handoff updates.
 The original F4.1 registry, documentation bundle, validator and historical report are
 preserved. **Stop at F4.1R and await explicit user approval of the revised identity.**
+
+## Administrative status update — 2026-12-05
+
+F4.1R has been independently consolidated in local commit
+`a0f19bb5301464a612fb0c9ed8afc63e2ffb2b0b`; the preceding report retains the
+implementation-time record. Scientific identity and content are unchanged.
+D06 remains PENDING_JUSTIFICATION; D11 remains PENDING_APPROVAL; freeze, acquisition
+and execution are NOT_AUTHORIZED. The [administrative closure](results-administrative-closure.md)
+records UX acceptance and a separate [provider correspondence draft](docs/f4.1r/provider-correspondence.md).
+No questions were sent and no definitive protocol approval was populated.
