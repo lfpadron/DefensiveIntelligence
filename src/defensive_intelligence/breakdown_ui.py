@@ -1,4 +1,5 @@
 """Explicit F3.2 controls and result-only exploration, with durable shared state."""
+from .navigation_labels import format_navigation, section_label
 import base64
 import json
 from dataclasses import asdict
@@ -77,7 +78,7 @@ def parameter_form(mid):
         relative = st.number_input('Relative increase (%)', min_value=0.0,
             value=100*next((t.relative for t in defaults.thresholds if t.relative is not None), .2), step=10.0, key=p+'relative')
         st.caption('Relative scenarios: 10 / 20 / 30 / 50%. Absolute thresholds below use each metric’s original unit; unused indicators are ignored.')
-        with st.expander('Absolute thresholds by indicator', expanded=False):
+        with st.expander(section_label('F3.2.6'), expanded=False):
             absolute = {}
             for metric in INDICATORS:
                 initial = next((t.absolute for t in defaults.thresholds if t.indicator == metric and t.absolute is not None), 0.0)
@@ -118,7 +119,7 @@ def navigate_origin(mid):
 def derived_catalog(mid):
     """Show only already-executed sets, separately from the official phase catalog."""
     model = model_for(mid)
-    st.markdown('### Derived Breakdown Candidates')
+    st.markdown('### '+section_label('F2.3.1'))
     st.caption('Separate from Official SkillCorner Phases. Only explicitly executed analyses are listed; no whole-match detection runs here.')
     if not model['sets']:
         st.info('No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.')
@@ -133,7 +134,7 @@ def derived_catalog(mid):
 
 
 def render_breakdown(mid, manifest, tree, root):
-    st.subheader(VIEW)
+    st.subheader(section_label('F3.2'))
     st.caption('Defensive Breakdown Candidates · observed geometry, not confirmed tactical errors · Eligibility: Unverified')
     explorer_toolbar(mid); model = model_for(mid)
     existing = st.session_state.get('_shapes', {}).get(mid, {}).get('runtime')
@@ -193,7 +194,7 @@ def render_breakdown(mid, manifest, tree, root):
 
 
 def saved_controls(mid, service):
-    with st.expander('Saved compatible breakdown analyses'):
+    with st.expander(section_label('F3.2.5')):
         model = model_for(mid)
         if st.button('List saved analyses', key='breakdown_list_saved'):
             model['saved'] = service.saved()
@@ -216,7 +217,7 @@ def saved_controls(mid, service):
 
 def render_result(mid, model, root):
     result = model['result']; summary = result['summary']; population = result['configuration']['population']
-    st.markdown('### Executed analysis')
+    st.markdown('### '+section_label('F3.2.7'))
     st.caption(f'{summary["candidates"]} candidates · {summary["evaluable"]}/{summary["records"]} evaluable original records · fixed team {result["analyzed_team"]} · {population.replace("_", " ")}')
     st.caption('Displayed results use the last executed configuration. Parameter edits take effect only when Detect breakdown candidates is submitted. Supported duration excludes unknown terminal time.')
     if summary['status'] == 'NOT_EVALUATED': st.warning('Analysis not evaluable: insufficient references or observations. This does not establish absence of candidates.')
@@ -257,7 +258,7 @@ def render_result(mid, model, root):
             except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
     elif result['candidates']: st.info('No candidates match these display filters.')
     st.button('Back to Tactical Episode Explorer', on_click=request_view, args=('Tactical Episode Explorer — F2.3',))
-    panel = st.segmented_control('Breakdown panel', ['Timeline and space', 'Evidence and quality', 'Context', 'Exports'], default='Timeline and space', key='breakdown_panel_'+mid, persist_state='session')
+    panel = st.segmented_control('Breakdown panel', ['Timeline and space', 'Evidence and quality', 'Context', 'Exports'], default='Timeline and space', key='breakdown_panel_'+mid, persist_state='session', format_func=lambda v: format_navigation('Breakdown panel', v))
     if panel == 'Timeline and space': spatial_temporal(mid, model, result, candidate, prefix)
     elif panel == 'Evidence and quality':
         st.json(result['summary']); st.json(candidate if candidate else {})
@@ -281,7 +282,7 @@ def render_result(mid, model, root):
         if model.get('exports'):
             for path in sorted(model['exports'].iterdir()): st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name, key='breakdown_download_'+path.name)
         if candidate: st.json(envelope(result, candidate))
-    with st.expander('Executed configuration, provenance and performance'):
+    with st.expander(section_label('F3.2.8')):
         st.json(dict(configuration=result['configuration'], identity=result['identity'], calculation=result['performance'], last_access=model['runtime'].last_access,
             visual_seconds=model.get('visual_seconds'), semantics=result['semantics']))
 

@@ -1,4 +1,5 @@
 """Explicit selected-episode calculation and lightweight result-only exploration."""
+from .navigation_labels import format_navigation, section_label
 import time
 import base64
 import streamlit as st
@@ -34,7 +35,7 @@ def open_replay(mid, runtime):
 
 
 def custom_interval(runtime, mid):
-    with st.expander('Custom XY interval (one period)', expanded=False):
+    with st.expander(section_label('SH.XY'), expanded=False):
         st.caption('Original XY frame IDs and original timestamps. End is exclusive. The shared selection keeps XY and Body Pose domains distinct.')
         periods = [int(p['period']) for p in runtime.xy.index.periods() if p['period'] != 'unassigned']
         with st.form('shape_custom_'+mid):
@@ -58,7 +59,7 @@ def custom_interval(runtime, mid):
 
 
 def render_shape(mid, manifest, tree, root):
-    st.subheader(VIEW)
+    st.subheader(section_label('F3.1'))
     st.caption('Observed XY geometry · Eligibility: Unverified · compactness does not establish defensive effectiveness')
     explorer_toolbar(mid)
     model = st.session_state.setdefault('_shapes', {}).setdefault(mid, {})
@@ -141,7 +142,7 @@ def render_shape(mid, manifest, tree, root):
     frame = bundle['frames'][cursor]; r = frame['populations'][population]
     st.caption(f'XY frame {frame["frame"]} · original {frame["timestamp"]} · {frame["zone"]} interval · {r["quality"]["included"]} included players')
     panel = st.segmented_control('Shape panel', ['Spatial and temporal', 'Summary', 'Observation sensitivity', 'Context and quality', 'Exports'],
-        default='Spatial and temporal', key='shape_panel_'+mid, persist_state='session')
+        default='Spatial and temporal', key='shape_panel_'+mid, persist_state='session', format_func=lambda v: format_navigation('Shape panel', v))
     layers = model.get('layers', list(DEFAULT_LAYERS))
     if panel == 'Spatial and temporal':
         columns = st.columns([1, 1])
@@ -191,7 +192,7 @@ def render_shape(mid, manifest, tree, root):
         st.dataframe([dict(metric=m, value=r['metrics'][m], unit=UNITS[m], status=r['statuses'][m], denominator=r['denominators'][m]) for m in METRICS],
             hide_index=True, alt='All selected-frame metrics with explicit statuses and denominators')
     elif panel == 'Exports': result_controls(model, bundle, runtime, root, cursor, population, layers)
-    with st.expander('Provenance, interval coverage and performance'):
+    with st.expander(section_label('F3.1.6')):
         st.json(dict(window=bundle['window'], sources=bundle['sources'], initial_preparation=runtime.metrics,
             calculation=bundle['performance'], last_access=runtime.last_access, layer_seconds=model.get('layer_seconds'),
             implementation=bundle['identity']['implementation'], catalog_context=bundle['catalog_context']))

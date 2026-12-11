@@ -60,10 +60,15 @@ function Assert-NoPrivateKeys {
 
 function Assert-Paths {
     param([string[]]$Paths)
-    # Small CSV fixtures are intentional; downloaded/exported CSV files are not code.
-    $badCsv = @($Paths | Where-Object { $_ -match '\.csv$' -and $_ -notmatch '^tests/fixtures/[^/]+\.csv$' })
+    # Match the documentation exception in .gitignore; other data/export CSVs stay blocked.
+    $documentationCsv = @('docs/ui-navigation-inventory.csv')
+    $badCsv = @($Paths | Where-Object {
+        $_ -match '\.csv$' -and
+        $_ -notmatch '^tests/fixtures/[^/]+\.csv$' -and
+        $documentationCsv -notcontains $_
+    })
     if ($badCsv.Count) {
-        $badCsv | ForEach-Object { Write-Host "  CSV fuera de fixtures: $_" }
+        $badCsv | ForEach-Object { Write-Host "  CSV no permitido (datos o exportaciones): $_" }
         throw 'Mueve los datos y exportaciones fuera del repositorio.'
     }
 }

@@ -1,4 +1,5 @@
 """Navigation shell: only the selected module executes."""
+from .navigation_labels import format_navigation, section_label
 import importlib
 from contextlib import nullcontext
 from inspect import signature
@@ -33,7 +34,7 @@ def navigation(label, options, key):
     memory = '_nav_'+key
     if st.session_state.get(key) is None:
         st.session_state[key] = st.session_state.get(memory,options[0])
-    value = st.segmented_control(label,options,key=key,selection_mode='single',width='stretch')
+    value = st.segmented_control(label,options,key=key,selection_mode='single',width='stretch', format_func=lambda v: format_navigation(key, v))
     value = value or options[0]
     st.session_state[memory] = value
     return value
@@ -47,7 +48,7 @@ def main(project_root):
         st.caption('SkillCorner Open Data · quality and match replay · Eligibility: Unverified')
     root = cache_root()
     with st.sidebar:
-        st.header('Data settings'); st.code(str(root),language=None)
+        st.header(section_label('SB.1')); st.code(str(root),language=None)
         st.caption('Override this path with the DI_DATA_DIR environment variable.')
         refresh = st.button('Refresh online catalog',help='Explicitly refresh the small source catalog')
         st.caption('Data stays local. No automatic tracking or Body Pose downloads.')
@@ -67,7 +68,7 @@ def main(project_root):
     from .catalog_selection import discover
     resource_name=st.session_state.get('_resource_profile',profile().name)
     if mid:
-        with st.sidebar.expander('Resource settings'):
+        with st.sidebar.expander(section_label('SB.3')):
             resource_name=st.selectbox('Resource profile',list(PROFILES),index=list(PROFILES).index(profile().name),key='_resource_profile',persist_state='session')
             st.caption('Operational limits only. Scientific parameters and precision are unchanged.')
             options,_=discover(root,mid)

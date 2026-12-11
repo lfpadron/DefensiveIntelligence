@@ -1,5 +1,6 @@
 """Explicit Streamlit controls for F1.2; full work happens only on button presses."""
 from __future__ import annotations
+from .navigation_labels import section_label
 
 import json
 import os
@@ -14,7 +15,7 @@ from .tracking_exports import TABLES, save_report, summary_json, table_csv
 
 
 def render_tracking(manifest, tree, root):
-    st.subheader('4 · Tracking Quality')
+    st.subheader(section_label('F1.2', '4 · Tracking Quality'))
     st.caption('Full XY analysis is explicit. Generic inspection stays independent. Body Pose downloads use the separately authorized Body Pose Quality workflow.')
     mid = selected_match_id()
     if mid is None:
@@ -52,7 +53,7 @@ def render_tracking(manifest, tree, root):
                 finally:
                     bar.empty()
     bins = st.selectbox('Tracking timeline interval (seconds)', [1,5,10], index=1)
-    with st.expander('Apparent movement review thresholds'):
+    with st.expander(section_label('F1.2.1')):
         st.caption('Screening thresholds only; extreme values are review candidates. Units: m/s and m/s².')
         speed = st.number_input('Player speed (m/s)', min_value=0.1, value=12.0)
         accel = st.number_input('Player acceleration (m/s²)', min_value=0.1, value=10.0)
@@ -98,7 +99,7 @@ def render_tracking(manifest, tree, root):
         plot = timeline.copy(); plot['team_period'] = plot['team'].astype(str) + ' / ' + plot['period'].astype(str)
         # Different periods remain separate series even when match clocks overlap.
         st.line_chart(plot.pivot(index='bin_start_seconds', columns='team_period', values='interval_coverage_fraction'))
-        with st.expander('Timeline numerators and denominators'):
+        with st.expander(section_label('F1.2.2')):
             st.dataframe(timeline, hide_index=True)
     st.write('Issues and checks: status and analytical impact are independent')
     display_issues = pd.DataFrame(result['issues'])

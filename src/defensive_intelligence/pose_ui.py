@@ -1,4 +1,5 @@
 """Explicit Body Pose workflow and aggregate quality schematic, never a real pose."""
+from .navigation_labels import section_label
 import json
 import os
 from pathlib import Path
@@ -49,7 +50,7 @@ def _skeleton(bundle):
 
 
 def render_pose(manifest,tree,root):
-    st.subheader('6 · Body Pose Quality')
+    st.subheader(section_label('F1.4', '6 · Body Pose Quality'))
     st.caption('25 Hz pose · 10 Hz XY · exact integer-grid comparison. Eligibility stays Unverified.')
     mid=selected_match_id()
     if mid is None:
@@ -107,7 +108,7 @@ def render_pose(manifest,tree,root):
     bundle=previous[2];q=bundle['quality'];folder=Path(previous[3]);counts=q['counts']
     st.caption(f"Saved {bundle['scope']} analysis: {bundle['analyzed_at_utc']}. Settings apply only on the next analysis; filters never rescan.")
     a,b,c,d=st.columns(4);a.metric('Body Pose quality status',bundle['status']);b.metric('Body Pose frame records',counts.get('frame_records',0));c.metric('Body Pose joint observations',counts.get('joint_entries_raw',0));d.metric('Body Pose unique players',q['unique_players'])
-    with st.expander('Body Pose provenance and validation'):st.json({'inputs':bundle['inputs'],'stage_a':bundle['stage_a'],'archive':q['archive'],'crc':q['crc_status']},expanded=False)
+    with st.expander(section_label('F1.4.1')):st.json({'inputs':bundle['inputs'],'stage_a':bundle['stage_a'],'archive':q['archive'],'crc':q['crc_status']},expanded=False)
     _skeleton(bundle)
     _table([dict(joint=r['joint'],expected_detected=r['expected_detected_observations'],
         available_xyz=r.get('xyz_valid',0),valid_detected_fraction=r['valid_detected_fraction'],
@@ -126,11 +127,11 @@ def render_pose(manifest,tree,root):
         window=st.slider('Body Pose time window (match-clock seconds)',min_value=lo,max_value=hi,value=(lo,hi),step=.1,key=f'pose_window_{mid}_{scope}_{period}_{bundle["analyzed_at_utc"]}')
         visible=visible[(visible['bin_start_seconds']+visible['bin_seconds']>window[0]) & (visible['bin_start_seconds']<=window[1])]
         st.altair_chart(alt.Chart(visible).mark_line(point=True).encode(x='bin_start_seconds:Q',y=alt.Y('detected_pose_fraction:Q',scale=alt.Scale(domain=[0,1])),tooltip=['bin_start_seconds:Q','detected_pose_fraction:Q','frames:Q']),width='stretch');_table(visible.to_dict('records'))
-    with st.expander('Body Pose / XY synchronization'):
+    with st.expander(section_label('F1.4.2')):
         st.json(q['sync']['counts']);_table(q['sync']['by_period']);_table(q['sync']['by_player']);_table(q['sync']['xy_differences'])
-    with st.expander('Body Pose phase and event coverage'):
+    with st.expander(section_label('F1.4.3')):
         st.caption('Paired roles count once. Event denominators use endpoints within this file extent. No OBE coordinates are used.')
         _table(q['by_phase']);_table(q['by_team_phase']);_table(q['contextual_coverage'])
-    with st.expander('Anatomical consistency and issues'):_table(q['anatomy']);_table(q['issues']);st.json(bundle['performance'],expanded=False)
+    with st.expander(section_label('F1.4.4')):_table(q['anatomy']);_table(q['issues']);st.json(bundle['performance'],expanded=False)
     st.caption(f'External derived reports: {folder}')
     for name in [*SUMMARIES,*TABLES]:st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime='application/json' if name.endswith('.json') else 'text/csv')

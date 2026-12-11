@@ -9,7 +9,7 @@ import time
 PROJECT=Path(__file__).resolve().parents[1]
 PROFILES={
     'smoke':['tests/test_catalog.py','tests/test_operational_contracts.py','tests/test_research_contracts.py','tests/test_protocol_review.py'],
-    'development':['tests/test_operational_contracts.py','tests/test_optimization_reuse.py','tests/test_workbench.py','tests/test_intelligence.py','tests/test_research_contracts.py','tests/test_protocol_review.py','tests/test_catalog_labels.py'],
+    'development':['tests/test_operational_contracts.py','tests/test_optimization_reuse.py','tests/test_workbench.py','tests/test_intelligence.py','tests/test_research_contracts.py','tests/test_protocol_review.py','tests/test_catalog_labels.py','tests/test_navigation_labels.py','tests/test_ui_inventory.py','tests/test_app.py','tests/test_match_selection_app.py','tests/test_pose_explorer_app.py','tests/test_readiness_handoff.py','tests/test_readiness.py'],
     'regression':['tests'],
 }
 

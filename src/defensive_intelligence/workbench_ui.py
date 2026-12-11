@@ -1,4 +1,5 @@
 """One active perspective and one shared fragment for action, clock and evidence."""
+from .navigation_labels import format_navigation, section_label
 from dataclasses import replace
 import json
 import time
@@ -11,7 +12,7 @@ from .intelligence_contracts import ENGINES,COMPATIBLE,PARTIAL
 
 
 def render_workbench(mid,manifest,tree,root):
-    st.subheader(VIEW)
+    st.subheader(section_label('F3.5B'))
     pending=st.session_state.get('_workbench_pending',{}).get(mid)
     model=st.session_state.get('_workbenches',{}).get(mid)
     with st.sidebar:
@@ -32,7 +33,7 @@ def render_workbench(mid,manifest,tree,root):
                 request_intelligence(mid,state.selection);st.rerun()
             if st.button('Open Readiness controls',key='wb_readiness'):
                 open_engine(mid,'readiness');st.rerun()
-        with st.expander('Sources and executed results'):
+        with st.expander(section_label('SB.4')):
             scope=st.selectbox('Workbench Body Pose source',['full','sample'],key='wb_scope_'+mid,persist_state='session')
             if st.button('Open existing Pose window',key='wb_pose_open'):
                 try:
@@ -157,9 +158,9 @@ def _workbench_panel(model,mid):
     st.selectbox('Key moment',[None]+list(options),format_func=lambda k:'Manual source time' if k is None else f"[{options[k]['origin']}] {options[k]['kind']} · {options[k]['clock_us']/1e6:g}s · {options[k]['frame_domain']} {options[k]['frame']}"+(f" · {options[k]['indicator']}" if options[k].get('indicator') else ''),key=moment_key,on_change=choose_moment,args=(model,moment_key),persist_state='session')
     pkey='wb_perspective_'+mid
     if st.session_state.get(pkey)!=state.perspective:st.session_state[pkey]=state.perspective
-    st.segmented_control('Perspective',PERSPECTIVES,key=pkey,on_change=change_perspective,args=(model,pkey),persist_state='session')
+    st.segmented_control('Perspective',PERSPECTIVES,key=pkey,on_change=change_perspective,args=(model,pkey),persist_state='session', format_func=lambda v: format_navigation('Perspective', v))
     labels={pid:(p.get('short_name') or p.get('last_name') or str(pid)) for pid,p in runtime.shape.xy.players.items() if pid is not None}
-    with st.expander('Player, region and visual layers'):
+    with st.expander(section_label('F3.5B.6')):
         state.interaction=st.selectbox('Pitch selection mode',['Select region','Select player'],index=['Select region','Select player'].index(state.interaction),key='wb_interaction_'+mid,persist_state='session')
         player_key='wb_player_'+mid
         if state.player_id in labels:st.session_state[player_key]=state.player_id
@@ -212,7 +213,7 @@ def _workbench_panel(model,mid):
         for label,key,action in [('Previous key moment','wb_moment_-1','previous'),('Next key moment','wb_moment_1','next'),('Go to selected key moment','wb_go_moment','selected'),('Bookmark original frame','wb_manual','bookmark')]:
             st.button(label,key=key,on_click=moment_action,args=(model,action))
     st.caption(f"{'Playing' if state.playing else 'Paused'} · source step {state.step_us/1e6:g}s · measured server updates {controller.fps:.2f}/s · skipped nominal slots {controller.skipped}. Browser paint FPS is separate; missing source slots are never filled.")
-    with st.expander('Observation quality',expanded=False):
+    with st.expander(section_label('F3.5B.7'),expanded=False):
         quality=dict(source=state.domain,source_scope=getattr(runtime.pose,'scope',None) if state.domain=='pose' else 'tracking',references=state.source_references,
             revisions={k:s.get('revision') for k,s in runtime.resolver.sources.items()},warnings=runtime.errors,window=runtime.windows.get(state.domain),
             observed_players=len(snapshot['players']) if snapshot else None,available_joints=sum(p.get('available_joints',0) for p in snapshot['players']) if snapshot and state.domain=='pose' else None,
@@ -224,7 +225,7 @@ def _workbench_panel(model,mid):
         st.caption('Integrity ≠ observation availability ≠ estimated error ≠ mathematical sensitivity ≠ scientific validity. SCI-008: sample declared 406 / observed 397. Phase 251 conflicting conversions remain rejected. No confidence score.')
     show=st.toggle('Show contextual analytics',value=False,key='wb_analytics_'+mid,persist_state='session')
     if show:
-        kind=st.segmented_control('Analytics view',['Contextual metric','Anatomy','Recovery Fingerprint','Readiness Matrix','Observation details'],default='Contextual metric',key='wb_analytics_kind_'+mid,persist_state='session')
+        kind=st.segmented_control('Analytics view',['Contextual metric','Anatomy','Recovery Fingerprint','Readiness Matrix','Observation details'],default='Contextual metric',key='wb_analytics_kind_'+mid,persist_state='session', format_func=lambda v: format_navigation('Analytics view', v))
         if kind=='Observation details':st.json(contextual_metrics(runtime,state,snapshot),expanded=False)
         else:
             if kind=='Contextual metric':

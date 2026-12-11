@@ -1,4 +1,5 @@
 """Visible selection of delivered SkillCorner intervals; no inferred importance or metrics."""
+from .navigation_labels import section_label
 import streamlit as st
 from typing import Any
 
@@ -45,7 +46,7 @@ def label(moment, engine):
 def render_moment_picker(model):
     engine=model['engine'];mid=engine.index.mid
     with st.container(border=True):
-        st.subheader('Key moments')
+        st.subheader(section_label('F2.M'))
         st.caption('Select an official phase or event and open its interval with 5 seconds before and after. Shared by Match Replay and Body Pose. Categories are supplied by SkillCorner; no importance score is inferred.')
         group=st.selectbox('Moment list',list(GROUPS),key=f'moment_group_{mid}',persist_state='session')
         cache=model.setdefault('_moment_lists',{})

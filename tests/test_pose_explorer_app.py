@@ -1,4 +1,6 @@
 from unittest.mock import patch
+from types import SimpleNamespace
+import time
 from streamlit.testing.v1 import AppTest
 from defensive_intelligence.pose_replay_engine import open_pose
 from test_app import APP,view
@@ -37,8 +39,12 @@ def test_pose_views_player_camera_layers_exports_persist_without_rescan(pose_inp
         assert select(at,'3D camera').value=='Top (XY)'
         assert len([s for s in at.selectbox if s.key=='selected_match_id'])==1
         button(at,'Pose first').click().run()
-        button(at,'Pose play / pause').click().run();assert model['playback'].playing
-        view(at,'Match Replay — F2.1');assert not model['playback'].playing
+        # Two observations last only 40 ms. Hold this UI's playback clock steady
+        # so the navigation assertion cannot race the natural end of playback.
+        clock = SimpleNamespace(perf_counter=lambda: 100.0, time=time.time)
+        with patch('defensive_intelligence.pose_explorer_ui.time', clock):
+            button(at,'Pose play / pause').click().run();assert model['playback'].playing
+            view(at,'Match Replay — F2.1');assert not model['playback'].playing
         view(at,'Body Pose Explorer — F2.2')
         at.selectbox(key='selected_match_id').set_value('22').run()
         assert button(at,'Open prepared Body Pose').disabled and not at.get('plotly_chart')
@@ -50,7 +56,7 @@ def test_no_automatic_build_or_quality_on_pose_navigation(catalog_fixture):
         at.selectbox(key='selected_match_id').set_value('11').run();view(at,'Body Pose Explorer — F2.2')
         assert not launch.called and not opened.called
         assert button(at,'Prepare local pose cache').disabled
-        assert at.segmented_control(key='pose_view_11').options==['Player skeleton (3D)','Full pitch','Player motion']
+        assert at.segmented_control(key='pose_view_11').options==['F2.2.1 · Player skeleton (3D)','F2.2.2 · Full pitch','F2.2.3 · Player motion']
         assert not at.exception
 
 

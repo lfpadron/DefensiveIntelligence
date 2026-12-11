@@ -1,0 +1,414 @@
+{
+  "commit": "b360eb7ec316f11b7cd9cc0ad6ae9eab51c78dba",
+  "description": "Actual pre-change headings, navigation helper and functional expanders; option values separately preserved by behavioral baseline fixture.",
+  "source_calls": [
+    {
+      "source": "src/defensive_intelligence/app_ui.py",
+      "line": 36,
+      "method": "segmented_control",
+      "call": "st.segmented_control(label,options,key=key,selection_mode='single',width='stretch')"
+    },
+    {
+      "source": "src/defensive_intelligence/app_ui.py",
+      "line": 46,
+      "method": "header",
+      "call": "st.header('⚽ Defensive Intelligence')"
+    },
+    {
+      "source": "src/defensive_intelligence/app_ui.py",
+      "line": 50,
+      "method": "header",
+      "call": "st.header('Data settings')"
+    },
+    {
+      "source": "src/defensive_intelligence/app_ui.py",
+      "line": 70,
+      "method": "expander",
+      "call": "st.sidebar.expander('Resource settings')"
+    },
+    {
+      "source": "src/defensive_intelligence/app_ui.py",
+      "line": 191,
+      "method": "subheader",
+      "call": "st.subheader(view)"
+    },
+    {
+      "source": "src/defensive_intelligence/breakdown_ui.py",
+      "line": 136,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/breakdown_ui.py",
+      "line": 260,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Breakdown panel', ['Timeline and space', 'Evidence and quality', 'Context', 'Exports'], default='Timeline and space', key='breakdown_panel_'+mid, persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/breakdown_ui.py",
+      "line": 196,
+      "method": "expander",
+      "call": "st.expander('Saved compatible breakdown analyses')"
+    },
+    {
+      "source": "src/defensive_intelligence/breakdown_ui.py",
+      "line": 284,
+      "method": "expander",
+      "call": "st.expander('Executed configuration, provenance and performance')"
+    },
+    {
+      "source": "src/defensive_intelligence/breakdown_ui.py",
+      "line": 80,
+      "method": "expander",
+      "call": "st.expander('Absolute thresholds by indicator', expanded=False)"
+    },
+    {
+      "source": "src/defensive_intelligence/contextual_ui.py",
+      "line": 21,
+      "method": "subheader",
+      "call": "st.subheader('5 · Contextual Data Quality')"
+    },
+    {
+      "source": "src/defensive_intelligence/contextual_ui.py",
+      "line": 58,
+      "method": "expander",
+      "call": "st.expander('Verified input provenance and preservation')"
+    },
+    {
+      "source": "src/defensive_intelligence/contextual_ui.py",
+      "line": 60,
+      "method": "expander",
+      "call": "st.expander('Dynamic Events Inspector')"
+    },
+    {
+      "source": "src/defensive_intelligence/contextual_ui.py",
+      "line": 67,
+      "method": "expander",
+      "call": "st.expander('Phases of Play Inspector')"
+    },
+    {
+      "source": "src/defensive_intelligence/contextual_ui.py",
+      "line": 126,
+      "method": "expander",
+      "call": "st.expander('Contextual issues and execution metrics')"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 49,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 126,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Episode intelligence view',['Overview','Shape','Breakdown','Recovery','Readiness','Observation Quality & Provenance'],default='Overview',key='intelligence_view_'+mid,persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 188,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Fingerprint view',['Recovery Magnitude','Recovery Timing','Stability','Observation Quality'],default='Recovery Magnitude',key='intelligence_fingerprint_'+mid,persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 131,
+      "method": "expander",
+      "call": "st.expander('Integrated exports and session measurements',on_change='rerun')"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 148,
+      "method": "expander",
+      "call": "st.expander('Key moments and original observations')"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 200,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Prior orientation domain',['axial','directional'],default='axial',key='intelligence_domain_'+mid,persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 79,
+      "method": "expander",
+      "call": "st.expander('Choose executed configurations',expanded=not bool(model['evidence']))"
+    },
+    {
+      "source": "src/defensive_intelligence/intelligence_ui.py",
+      "line": 221,
+      "method": "expander",
+      "call": "st.expander(engine.title()+' evidence',on_change='rerun')"
+    },
+    {
+      "source": "src/defensive_intelligence/moment_picker.py",
+      "line": 48,
+      "method": "subheader",
+      "call": "st.subheader('Key moments')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_explorer_ui.py",
+      "line": 29,
+      "method": "subheader",
+      "call": "st.subheader('Body Pose Explorer — F2.2')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_explorer_ui.py",
+      "line": 33,
+      "method": "segmented_control",
+      "call": "streamlit.segmented_control('Pose view',['Individual 3D','Collective','Motion sequence'],\n        format_func=lambda v:{'Individual 3D':'Player skeleton (3D)','Collective':'Full pitch','Motion sequence':'Player motion'}[v],\n        default=None if f'pose_view_{mid}' in streamlit.session_state else 'Individual 3D',key=f'pose_view_{mid}',persist_state='session',width='stretch')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_explorer_ui.py",
+      "line": 151,
+      "method": "expander",
+      "call": "st.expander('Pose display and quality',expanded=False)"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_explorer_ui.py",
+      "line": 171,
+      "method": "expander",
+      "call": "st.expander('Pose provenance and performance')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_explorer_ui.py",
+      "line": 235,
+      "method": "expander",
+      "call": "st.expander('Per-player availability and product differences')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_ui.py",
+      "line": 52,
+      "method": "subheader",
+      "call": "st.subheader('6 · Body Pose Quality')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_ui.py",
+      "line": 110,
+      "method": "expander",
+      "call": "st.expander('Body Pose provenance and validation')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_ui.py",
+      "line": 129,
+      "method": "expander",
+      "call": "st.expander('Body Pose / XY synchronization')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_ui.py",
+      "line": 131,
+      "method": "expander",
+      "call": "st.expander('Body Pose phase and event coverage')"
+    },
+    {
+      "source": "src/defensive_intelligence/pose_ui.py",
+      "line": 134,
+      "method": "expander",
+      "call": "st.expander('Anatomical consistency and issues')"
+    },
+    {
+      "source": "src/defensive_intelligence/quality_ui.py",
+      "line": 35,
+      "method": "subheader",
+      "call": "st.subheader(\"1 · Match catalog\")"
+    },
+    {
+      "source": "src/defensive_intelligence/quality_ui.py",
+      "line": 44,
+      "method": "expander",
+      "call": "st.expander(\"Catalog audit and eligibility\")"
+    },
+    {
+      "source": "src/defensive_intelligence/quality_ui.py",
+      "line": 127,
+      "method": "subheader",
+      "call": "st.subheader(\"3 · Data Quality Inspector\")"
+    },
+    {
+      "source": "src/defensive_intelligence/quality_ui.py",
+      "line": 155,
+      "method": "expander",
+      "call": "st.expander(\"File provenance\")"
+    },
+    {
+      "source": "src/defensive_intelligence/quality_ui.py",
+      "line": 121,
+      "method": "expander",
+      "call": "st.expander(\"Available fields\")"
+    },
+    {
+      "source": "src/defensive_intelligence/readiness_ui.py",
+      "line": 99,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/readiness_ui.py",
+      "line": 209,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Readiness view', ['Orientation map', 'Individual Body Pose', 'Timeline', 'Player comparison', 'Quality and sensitivity', 'Exports'], default='Orientation map', key='readiness_panel_'+mid, persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/readiness_ui.py",
+      "line": 133,
+      "method": "expander",
+      "call": "st.expander('Explicit original frame anchor')"
+    },
+    {
+      "source": "src/defensive_intelligence/readiness_ui.py",
+      "line": 224,
+      "method": "expander",
+      "call": "st.expander('Original joint inspection')"
+    },
+    {
+      "source": "src/defensive_intelligence/recovery_ui.py",
+      "line": 64,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/recovery_ui.py",
+      "line": 161,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Recovery panel', ['Timeline and space', 'Metrics and quality', 'Frozen reference', 'Context', 'Exports'], default='Timeline and space', key='recovery_panel_'+mid, persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/recovery_ui.py",
+      "line": 179,
+      "method": "expander",
+      "call": "st.expander('Recovery provenance and performance')"
+    },
+    {
+      "source": "src/defensive_intelligence/replay_ui.py",
+      "line": 15,
+      "method": "subheader",
+      "call": "st.subheader('Match Replay — F2.1')"
+    },
+    {
+      "source": "src/defensive_intelligence/replay_ui.py",
+      "line": 104,
+      "method": "expander",
+      "call": "st.expander('Visual layers and players',expanded=False)"
+    },
+    {
+      "source": "src/defensive_intelligence/replay_ui.py",
+      "line": 122,
+      "method": "expander",
+      "call": "st.expander('Replay provenance and performance')"
+    },
+    {
+      "source": "src/defensive_intelligence/replay_ui.py",
+      "line": 157,
+      "method": "expander",
+      "call": "st.expander('Jump to original frame')"
+    },
+    {
+      "source": "src/defensive_intelligence/shape_ui.py",
+      "line": 61,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/shape_ui.py",
+      "line": 143,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Shape panel', ['Spatial and temporal', 'Summary', 'Observation sensitivity', 'Context and quality', 'Exports'],\n        default='Spatial and temporal', key='shape_panel_'+mid, persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/shape_ui.py",
+      "line": 37,
+      "method": "expander",
+      "call": "st.expander('Custom XY interval (one period)', expanded=False)"
+    },
+    {
+      "source": "src/defensive_intelligence/shape_ui.py",
+      "line": 194,
+      "method": "expander",
+      "call": "st.expander('Provenance, interval coverage and performance')"
+    },
+    {
+      "source": "src/defensive_intelligence/tactical_ui.py",
+      "line": 188,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/tactical_ui.py",
+      "line": 103,
+      "method": "expander",
+      "call": "st.expander('Advanced filters (optional)', expanded=False)"
+    },
+    {
+      "source": "src/defensive_intelligence/tactical_ui.py",
+      "line": 261,
+      "method": "expander",
+      "call": "st.expander('Catalog provenance and performance')"
+    },
+    {
+      "source": "src/defensive_intelligence/tactical_ui.py",
+      "line": 298,
+      "method": "expander",
+      "call": "st.expander('Indicators, denominators and timeline details')"
+    },
+    {
+      "source": "src/defensive_intelligence/tracking_ui.py",
+      "line": 17,
+      "method": "subheader",
+      "call": "st.subheader('4 · Tracking Quality')"
+    },
+    {
+      "source": "src/defensive_intelligence/tracking_ui.py",
+      "line": 55,
+      "method": "expander",
+      "call": "st.expander('Apparent movement review thresholds')"
+    },
+    {
+      "source": "src/defensive_intelligence/tracking_ui.py",
+      "line": 101,
+      "method": "expander",
+      "call": "st.expander('Timeline numerators and denominators')"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 14,
+      "method": "subheader",
+      "call": "st.subheader(VIEW)"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 160,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Perspective',PERSPECTIVES,key=pkey,on_change=change_perspective,args=(model,pkey),persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 162,
+      "method": "expander",
+      "call": "st.expander('Player, region and visual layers')"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 215,
+      "method": "expander",
+      "call": "st.expander('Observation quality',expanded=False)"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 227,
+      "method": "segmented_control",
+      "call": "st.segmented_control('Analytics view',['Contextual metric','Anatomy','Recovery Fingerprint','Readiness Matrix','Observation details'],default='Contextual metric',key='wb_analytics_kind_'+mid,persist_state='session')"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 237,
+      "method": "expander",
+      "call": "st.expander('Workbench exports and measurements',on_change='rerun')"
+    },
+    {
+      "source": "src/defensive_intelligence/workbench_ui.py",
+      "line": 35,
+      "method": "expander",
+      "call": "st.expander('Sources and executed results')"
+    }
+  ]
+}

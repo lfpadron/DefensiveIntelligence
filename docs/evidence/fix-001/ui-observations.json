@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-10",
+  "method": "CUA browser DOM observations and inspected direct screenshots; not agent API",
+  "match_id": "1925299",
+  "readiness_identity": "aaf8d81d94c1ba7493d91be2edb018f03654a3357e723a9065dc55bfac36691b",
+  "limitations": [
+    "Only listed actions were exercised. Export preparation and all new analytical actions were not submitted.",
+    "Historical NO_EXACT_POSE_OBSERVATION and missing joints remain explicit. Walid Shour at original Pose frame 653 has 29 available joints.",
+    "Screenshots use the existing browser viewport; wider tables and tall plots require scrolling."
+  ],
+  "observations": [
+    {
+      "view": "F3.5A",
+      "labels": [
+        "Workspace",
+        "F3 Â· Defensive Intelligence",
+        "Defensive view",
+        "F3.1 Â· Defensive Shape",
+        "F3.2 Â· Defensive Breakdown",
+        "F3.3 Â· Defensive Recovery",
+        "F3.4 Â· Defensive Readiness",
+        "F3.5A Â· Defensive Episode Intelligence",
+        "F3.5B Â· Tactical Workbench",
+        "Open existing episode evidence",
+        "List saved episode results",
+        "Shape executed result",
+        "Breakdown executed result",
+        "Recovery executed result",
+        "Readiness executed result",
+        "Load selected episode results",
+        "Open Defensive Readiness"
+      ],
+      "exercised": [
+        "Open existing episode evidence",
+        "List saved episode results",
+        "Shape executed result",
+        "Breakdown executed result",
+        "Recovery executed result",
+        "Readiness executed result",
+        "Load selected episode results",
+        "Open Defensive Readiness"
+      ],
+      "screenshot": "f3-navigation.jpg"
+    },
+    {
+      "view": "F3.4.1",
+      "labels": [
+        "F3.4.1 Â· Orientation map",
+        "Readiness view",
+        "Readiness player",
+        "Original Pose observation",
+        "Orientation layers"
+      ],
+      "exercised": [
+        "Readiness player"
+      ],
+      "screenshot": "readiness-orientation.jpg"
+    },
+    {
+      "view": "F3.4.2",
+      "labels": [
+        "F3.4.2 Â· Individual Body Pose",
+        "Readiness view",
+        "Readiness camera",
+        "Color joints by provider error scenario",
+        "Show joint names",
+        "Original 29-joint skeleton with anatomical axes; missing joints stay absent",
+        "Per-metric values, required and available joints, evaluability and provider errors",
+        "F3.4.2.1 Â· Original joint inspection"
+      ],
+      "exercised": [
+        "Readiness view",
+        "F3.4.2.1 Â· Original joint inspection"
+      ],
+      "screenshot": "readiness-individual.jpg"
+    },
+    {
+      "view": "F3.4.3",
+      "labels": [
+        "F3.4.3 Â· Timeline",
+        "Readiness view",
+        "Circular orientation, target, stance, movement and quality timeline; gaps and angle wraps interrupt lines"
+      ],
+      "exercised": [
+        "Readiness view"
+      ],
+      "screenshot": "readiness-timeline.jpg"
+    },
+    {
+      "view": "F3.4.4",
+      "labels": [
+        "F3.4.4 Â· Player comparison",
+        "Readiness view",
+        "Independent player dimensions and coverage; no composite score or ranking"
+      ],
+      "exercised": [
+        "Readiness view"
+      ],
+      "screenshot": "readiness-comparison.jpg"
+    },
+    {
+      "view": "F3.4.5",
+      "labels": [
+        "F3.4.5 Â· Quality and sensitivity",
+        "Readiness view",
+        "Controlled seeded perturbation scenarios; not calibrated error or confidence intervals"
+      ],
+      "exercised": [
+        "Readiness view"
+      ],
+      "screenshot": "readiness-quality.jpg"
+    },
+    {
+      "view": "F3.4.6",
+      "labels": [
+        "F3.4.6 Â· Exports",
+        "Readiness view",
+        "Prepare readiness exports",
+        "Back to Defensive Episode Intelligence"
+      ],
+      "exercised": [
+        "Readiness view",
+        "Back to Defensive Episode Intelligence"
+      ],
+      "screenshot": "readiness-exports.jpg"
+    },
+    {
+      "view": "F3.4",
+      "labels": [
+        "F3.4 · Defensive Readiness",
+        "Readiness view",
+        "Readiness Body Pose source",
+        "Readiness player",
+        "Original Pose observation",
+        "Back to Defensive Episode Intelligence",
+        "Edit readiness analysis controls",
+        "Open existing local readiness inputs"
+      ],
+      "exercised": [
+        "Readiness view",
+        "Readiness player",
+        "Back to Defensive Episode Intelligence"
+      ],
+      "screenshot": "readiness-exports.jpg"
+    }
+  ]
+}

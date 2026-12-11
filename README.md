@@ -416,6 +416,8 @@ An extracted project is initialized on `main`; existing branches keep their name
 The script requires Git and Windows PowerShell. It excludes private files, data,
 and caches, and checks pending history for blocked paths, private-key headers,
 and files of 95 MiB or more. These checks do not detect every possible secret.
+CSV files are allowed only directly under `tests/fixtures/` and at
+`docs/ui-navigation-inventory.csv` (the UI control inventory, not match data).
 It stops if `origin` points elsewhere or the current remote branch needs integration.
 
 ## Reproducible dependencies
@@ -690,3 +692,24 @@ representation. Historical raw derivatives retain their legacy format.
 Discover the game. Understand the evidence. Teach the game.
 
 F3.6B validation and limits: [results-F3.6B.md](results-F3.6B.md).
+
+### UX-003 — navigation and validation references
+
+Existing navigation now displays stable F*/SB* prefixes while retaining original
+option values, widget keys and selection behavior. Begin with the
+[manual validation reference](docs/ui-manual-validation-reference.md); the complete
+[control inventory](docs/ui-navigation-inventory.md) also has
+[JSON](docs/ui-navigation-inventory.json) and [CSV](docs/ui-navigation-inventory.csv)
+exports. [Automation references](docs/ui-automation-reference.md) distinguish
+verified selectors from proposals. [UX-003 results](results-UX-003.md) record tests,
+screenshots, integrity boundaries and limitations. Explicit user visual acceptance
+is pending; no scientific execution or protocol freeze is authorized by this change.
+
+## FIX-001 — Historical Readiness handoff
+
+Historical F3.5A results open Readiness through the canonical episode selection
+and existing indexed observation window. Invalid or incompatible selections show
+an explicit error without an automatic analytical rerun. The user-requested F3
+labels omit redundant numeric decorations; selector values and ordering stay intact.
+See [results-FIX-001.md](results-FIX-001.md) and the
+[exact local validation route](docs/ui-manual-validation-reference.md#fix-001--exact-historical-readiness-route-2026-12-10).

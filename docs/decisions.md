@@ -566,3 +566,46 @@ are administrative routing proposals. Responses, sources and dates remain null;
 no contact is authorized. Future evidence requires explicit review of affected
 fields and any necessary amendment; no automatic protocol edit, approval or freeze.
 No unjustified inference, scientific run, new functionality, download or F4.2 work.
+
+## UX-003 — Navigation references, 2026-12-10
+
+- Prefix existing segmented navigation through `format_func`; raw options, keys,
+  callbacks, ordering and shared selection remain unchanged. Keep old English
+  labels and phase decorations, including the legacy `3 ·` main label.
+- Use F1.C/F1.E for the actual catalog/explorer nested under F1. NAV.4 identifies
+  the existing Scientific Evaluation placeholder without claiming F4 functionality.
+  SB.1–SB.4 follow actual sidebar containers; the catalog pin stays inside SB.3.
+- Keep seven identity-sensitive toggle/lazy-expander labels unchanged; assign
+  documentation references rather than new containers or replacement widget keys.
+  The inventory lists the exact exception set and all actual control instances.
+- Generate the UTF-8 inventory offline from UI source only; statically expand
+  control loops and retain source templates for dynamic values. The application
+  never reads these exports. Separate source, browser observation and action evidence.
+- Reuse local match 1925299 and selected historical results. The disk-reused
+  Readiness route exposes an inherited dict/period handoff defect; report it without
+  a functional repair, historical rewrite or compensating scientific run.
+- Keep this increment independently reviewable against b360eb7. Await explicit
+  visual acceptance. D06/D11 remain pending; D12–D14 remain NOT_AUTHORIZED and D15
+  remains draft-only. No scientific approval follows from a navigation change.
+
+## FIX-001 — Canonical historical Readiness boundary (2026-12-10)
+
+ManagedReadinessRuntime already deserialized the selection but discarded that
+canonical value at both preparation calls. Pass the validated EpisodeSelection
+to the existing indexed window and parent preparation. Validate descriptors and
+the existing 5000-observation cap before replacing the prior window cache. Keep
+all protected scientific files unchanged. At the UI boundary, reject malformed
+or incompatible integrated selections explicitly and display preparation errors.
+
+Keep the original UX-003 behavioral fingerprint fixture immutable. A separate
+`tests/fixtures/fix001-ui-delta.json` records only the authorized readiness_ui
+before/after fingerprint; every other UI behavioral fingerprint remains identical.
+Focused handoff tests assert the new behavior and forbid automatic analysis.
+The two-record Pose navigation test holds only its UI playback clock steady;
+production playback and all original assertions remain unchanged.
+
+The user's two explicit follow-ups authorize visible F3/F3-subview label cleanup.
+Keep the original registry options/labels for history and selection identity;
+apply the cleanup only in the display map. No F2 or other label cleanup is inferred.
+Preserve the user's staged UX-003 changes; deliver FIX-001 as a separate unstaged
+increment and await explicit acceptance without committing or publishing.

@@ -1,0 +1,30 @@
+{
+  "previous": 833,
+  "regression": 853,
+  "retained": 833,
+  "added": [
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[defensive_view-Defensive Breakdown \\u2014 F3.2-F3.2 \\xb7 Defensive Breakdown]",
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[defensive_view-Defensive Episode Intelligence \\u2014 F3.5A-F3.5A \\xb7 Defensive Episode Intelligence]",
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[defensive_view-Defensive Readiness \\u2014 F3.4-F3.4 \\xb7 Defensive Readiness]",
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[defensive_view-Defensive Recovery \\u2014 F3.3-F3.3 \\xb7 Defensive Recovery]",
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[defensive_view-Defensive Shape \\u2014 F3.1-F3.1 \\xb7 Defensive Shape]",
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[defensive_view-Tactical Workbench \\u2014 F3.5B-F3.5B \\xb7 Tactical Workbench]",
+    "tests/test_navigation_labels.py::test_f3_labels_show_each_reference_once[main_view-3 \\xb7 Defensive Intelligence-F3 \\xb7 Defensive Intelligence]",
+    "tests/test_readiness_handoff.py::test_historical_navigation_six_panels_return_and_identity_without_analysis",
+    "tests/test_readiness_handoff.py::test_indexed_preparation_error_is_visible_without_recalculation",
+    "tests/test_readiness_handoff.py::test_invalid_or_incompatible_selection_rejected_without_state_loss[change0-assigned period]",
+    "tests/test_readiness_handoff.py::test_invalid_or_incompatible_selection_rejected_without_state_loss[change1-frame_domain]",
+    "tests/test_readiness_handoff.py::test_invalid_or_incompatible_selection_rejected_without_state_loss[change2-margins]",
+    "tests/test_readiness_handoff.py::test_invalid_or_incompatible_selection_rejected_without_state_loss[change3-Invalid episode selection fields]",
+    "tests/test_readiness_handoff.py::test_invalid_or_incompatible_selection_rejected_without_state_loss[change4-different match]",
+    "tests/test_readiness_handoff.py::test_invalid_or_incompatible_selection_rejected_without_state_loss[change5-frame/timestamp conflict]",
+    "tests/test_readiness_handoff.py::test_malformed_or_incompatible_historical_selection_has_controlled_ui_error[change0]",
+    "tests/test_readiness_handoff.py::test_malformed_or_incompatible_historical_selection_has_controlled_ui_error[change1]",
+    "tests/test_readiness_handoff.py::test_malformed_or_incompatible_historical_selection_has_controlled_ui_error[change2]",
+    "tests/test_readiness_handoff.py::test_malformed_or_incompatible_historical_selection_has_controlled_ui_error[change3]",
+    "tests/test_readiness_handoff.py::test_serialized_handoff_canonical_window_and_warm_reuse"
+  ],
+  "missing": [],
+  "single_green_regression": true,
+  "seconds": 79.04229079999959
+}

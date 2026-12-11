@@ -1,4 +1,5 @@
 """Existing discovery and integrity views, rendered independently."""
+from .navigation_labels import section_label
 import os
 from pathlib import Path
 import pandas as pd
@@ -32,7 +33,7 @@ def render_catalog(matches, manifest, tree, cache, ROOT):
     for row in rows:
         row["Eligibility"] = audit_by_id[row["ID"]]["Eligibility"]
         row["Metadata anomaly"] = audit_by_id[row["ID"]]["Anomaly"]
-    st.subheader("1 · Match catalog")
+    st.subheader(section_label('F1.C', '1 · Match catalog'))
     cols = st.columns(4)
     cols[0].metric("Matches in matches.json", len(matches))
     cols[1].metric("Matches with Body Pose", len(set(manifest.get("matches", {})) & {str(m.get("id")) for m in matches}))
@@ -41,7 +42,7 @@ def render_catalog(matches, manifest, tree, cache, ROOT):
     st.caption("X = present in official source; ? = status unknown. Each source has a separate local availability column. The catalog does not imply cup eligibility.")
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.download_button("Export catalog to CSV", pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"), file_name="skillcorner_catalog.csv", mime="text/csv")
-    with st.expander("Catalog audit and eligibility"):
+    with st.expander(section_label('F1.C.1')):
         st.caption("Catalog membership does not confirm competition eligibility. Confirmed/Excluded require evidence in the eligibility configuration.")
         st.dataframe(pd.DataFrame(audit_rows), hide_index=True, width="stretch")
         st.download_button("Export catalog audit (CSV)", pd.DataFrame(audit_rows).to_csv(index=False).encode("utf-8-sig"),
@@ -118,13 +119,13 @@ def render_asset(selected, manifest, tree, cache, view):
                     preview_df["value"] = preview_df["value"].astype("string")
                 st.dataframe(preview_df, hide_index=True, width="stretch")
                 if info.get("column_names"):
-                    with st.expander("Available fields"):
+                    with st.expander(section_label('F1.E.1')):
                         st.write(info["column_names"])
                 st.download_button("Export preview (CSV)", pd.DataFrame(info["preview"]).to_csv(index=False).encode("utf-8-sig"), file_name=f"{selected}_{kind}_preview.csv", mime="text/csv")
 
 
     else:
-        st.subheader("3 · Data Quality Inspector")
+        st.subheader(section_label('F1.1', '3 · Data Quality Inspector'))
         st.caption("Read-only content checks. Missing files are NOT_EVALUATED. A PASS applies only to the checks actually completed; eligibility is separate.")
         quality_full = st.checkbox("Complete quality scan", value=True,
                                    help="Reads the full selected local file, verifies available hashes and counts records. Preview mode does not certify full integrity.")
@@ -152,7 +153,7 @@ def render_asset(selected, manifest, tree, cache, view):
         if path:
             try:
                 history = provenance_history(path.relative_to(cache).as_posix(), cache)
-                with st.expander("File provenance"):
+                with st.expander(section_label('F1.1.1')):
                     if history:
                         st.json(history, expanded=False)
                     else:

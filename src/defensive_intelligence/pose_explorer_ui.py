@@ -1,4 +1,5 @@
 """Conditional Body Pose views backed exclusively by a verified local compressed cache."""
+from .navigation_labels import format_navigation, section_label
 from dataclasses import asdict
 import json
 import time
@@ -26,12 +27,12 @@ def _job_status(folder):
 
 
 def render_pose_explorer(mid,manifest,tree,root):
-    st.subheader('Body Pose Explorer — F2.2')
+    st.subheader(section_label('F2.2'))
     from .tactical_ui import explorer_toolbar
     explorer_toolbar(mid)
     st.caption('Local SkillCorner Body Pose · 25 Hz original frames · independent XY and 3D joints · Eligibility: Unverified')
     view_name=streamlit.segmented_control('Pose view',['Individual 3D','Collective','Motion sequence'],
-        format_func=lambda v:{'Individual 3D':'Player skeleton (3D)','Collective':'Full pitch','Motion sequence':'Player motion'}[v],
+        format_func=lambda v: format_navigation('Pose view', v),
         default=None if f'pose_view_{mid}' in streamlit.session_state else 'Individual 3D',key=f'pose_view_{mid}',persist_state='session',width='stretch') or 'Individual 3D'
     st.caption('Player skeleton (3D) shows one player: choose Individual player below, drag to rotate, and scroll to zoom.')
     full_path=local_path(mid,'pose',manifest,root)
@@ -148,7 +149,7 @@ def _controls(model,root,view_name):
         player_id=streamlit.selectbox('Individual player',options,format_func=lambda pid:labels[pid],key=player_key,persist_state='session')
         if selection_changed and previous is not None and previous!=player_id:
             st.caption('Selected a player with joint data at this interval start. You can choose another player.')
-    with st.expander('Pose display and quality',expanded=False):
+    with st.expander(section_label('F2.2.4'),expanded=False):
         values={}
         for key,label,default in [('labels','Player labels',True),('joints','Joint markers',True),('skeleton','Skeleton segments',True),
             ('xy_overlay','Verified XY overlay',False),('ball','Body Pose ball',True),('rotate','Rotate pose view 180 degrees',False),
@@ -168,7 +169,7 @@ def _controls(model,root,view_name):
     playback=model['playback']
     if playback.playing and speed!=playback.speed: playback.start(time.perf_counter(),model['position'],speed)
     streamlit.fragment(run_every=.2 if playback.playing else None)(_player)(model,rows,config,view_name,player_id,speed,step,postures,root)
-    with st.expander('Pose provenance and performance'):
+    with st.expander(section_label('F2.2.5')):
         st.json(dict(engine.metrics,scope=engine.scope,complete_frames=engine.index.meta['records'],
             complete_joint_entries=engine.index.meta['joints'],block_reads=engine.index.reads,memory_blocks=len(engine.index.blocks),sources=engine.sources))
         st.json(engine.quality['identity'] if engine.quality else {'F1.4':'Compatible report unavailable; no analysis was rerun'})
@@ -232,7 +233,7 @@ def _player(model,rows,config,view_name,player_id,speed,step,postures,root):
         for warning in state['warnings']: st.warning(warning)
         if state['context']['phases']:
             st.dataframe([{k:p.get(k) for k in ('index','period','defensive_phase','frame_start','frame_end')} for p in state['context']['phases']],hide_index=True,alt='Official phases mapped using the exact 25 to 10 Hz frame relationship')
-        with st.expander('Per-player availability and product differences'):
+        with st.expander(section_label('F2.2.6')):
             st.dataframe([dict(player_id=p['player_id'],detection=p['detection'],joints=p['available_joints'],container=p['joint_container'],
                 xy_status=p['xy_reference']['status'],xy_distance_m=p['xy_reference']['distance_m'],flags_differ=p['xy_reference']['flag_difference']) for p in visible],
                 hide_index=True,alt='Observed joint availability and verified XY product differences')

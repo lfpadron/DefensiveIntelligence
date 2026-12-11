@@ -16,6 +16,7 @@ data/
 *.jsonl.zip
 *.csv
 !tests/fixtures/*.csv
+!docs/ui-navigation-inventory.csv
 .DS_Store
 .uv-cache/
 *.log

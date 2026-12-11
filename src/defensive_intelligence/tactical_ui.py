@@ -1,4 +1,5 @@
 """Native, match-scoped episode catalogue and explicit indexed explorer handoffs."""
+from .navigation_labels import section_label
 import time
 from typing import Any
 
@@ -100,7 +101,7 @@ def filters_ui(mid, state, rows):
     config['quick'] = st.selectbox('Quick filter', list(QUICK_FILTERS),
         index=list(QUICK_FILTERS).index(config['quick']), format_func=lambda v: f'{v} ({counts[v]})',
         key=prefix+'quick', persist_state='session')
-    with st.expander('Advanced filters (optional)', expanded=False):
+    with st.expander(section_label('F2.3.2.1'), expanded=False):
         st.caption('No quality cutoff is active by default. Unknown values are separate from measured zero.')
         columns = st.columns(3)
         for i, (field, label) in enumerate([('defending_team', 'Defending team'), ('period', 'Period'),
@@ -185,7 +186,7 @@ def open_explorer(runtime, state, row, domain):
 
 
 def render_tactical(mid, manifest, tree, root):
-    st.subheader(VIEW)
+    st.subheader(section_label('F2.3'))
     st.caption('One episode per official phase · descriptive data availability · Eligibility: Unverified')
     state = state_for(mid)
     ready = all((p := local_path(mid, k, manifest, root)) and p.is_file() for k in ('match', 'phases'))
@@ -213,7 +214,7 @@ def render_tactical(mid, manifest, tree, root):
     except (OSError, ValueError) as exc: st.error(str(exc)); return
     from .breakdown_ui import derived_catalog
     derived_catalog(mid)
-    st.markdown('### Official SkillCorner Phases')
+    st.markdown('### '+section_label('F2.3.2'))
     catalog = runtime.data; rows = catalog['episodes']
     for notice in runtime.notices: st.caption(notice)
     config, size = filters_ui(mid, state, rows)
@@ -258,13 +259,13 @@ def render_tactical(mid, manifest, tree, root):
     if state['exports']:
         for path in sorted(state['exports'].iterdir()):
             st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name, key='episode_export_'+path.name)
-    with st.expander('Catalog provenance and performance'):
+    with st.expander(section_label('F2.3.4')):
         st.json(dict(runtime.metrics, filter_seconds=state['filter_seconds'], source_provenance=catalog['provenance'],
                      product_availability=catalog['availability'], report_provenance=catalog['reports']))
 
 
 def render_summary(runtime, state, row):
-    st.markdown('### Episode Summary')
+    st.markdown('### '+section_label('F2.3.3'))
     st.markdown(f'**Phase {row["phase_id"]} · period {row["period"]} · {row["defensive_phase"]}**')
     duration = f'{row["duration_seconds"]:g}' if row['duration_seconds'] is not None else 'unknown'
     st.caption(f'Possession: {row["possession_team"]} · defending: {row["defending_team"]} · offensive category: {row["offensive_phase"]} · original duration: {duration} s')
@@ -295,7 +296,7 @@ def render_summary(runtime, state, row):
         st.plotly_chart(timeline_figure(row, timeline), width='stretch', key='episode_timeline',
                         alt='Selected official phase, original aggregate availability bins and dynamic event starts')
         st.caption('Bins retain original resolution and whole-bin counts: blue XY, purple full pose, gold sample; grey means zero or unknown (see hover). Overlaps are not apportioned. Missing tracks mean unavailable reports, not zero coverage.')
-    with st.expander('Indicators, denominators and timeline details'):
+    with st.expander(section_label('F2.3.3.1')):
         st.json(episode_summary(runtime.data, row, state['before'], state['after']))
         st.json(timeline)
         st.json({k: r['tables'].get('issues', []) for k, r in runtime.reports.items()})

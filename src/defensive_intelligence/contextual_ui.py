@@ -1,4 +1,5 @@
 """Contextual Timeline Explorer: explicit scans, cheap view-only filters."""
+from .navigation_labels import section_label
 import json
 import os
 import altair as alt
@@ -18,7 +19,7 @@ def _issues(rows):
 
 
 def render_contextual(manifest,tree,root):
-    st.subheader('5 · Contextual Data Quality')
+    st.subheader(section_label('F1.3', '5 · Contextual Data Quality'))
     st.caption('Match + period + frame. Phase gaps and missing conditional metrics are not automatically data loss. Eligibility is unchanged.')
     mid=selected_match_id()
     if mid is None:
@@ -55,16 +56,16 @@ def render_contextual(manifest,tree,root):
     st.caption(f"Saved analysis: {bundle['analyzed_at_utc']} · tolerance {bundle['configuration']['tolerance_seconds']} s · anchor {bundle['configuration']['event_anchor']}. Analysis settings apply only on the next button press.")
     a,b,c=st.columns(3);a.metric('Contextual quality status',bundle['status'])
     b.metric('Dynamic event records',events['statistics']['total_records']);c.metric('Phase records',phases['statistics']['total_records'])
-    with st.expander('Verified input provenance and preservation'):
+    with st.expander(section_label('F1.3.1')):
         st.json(bundle['inputs'],expanded=False)
-    with st.expander('Dynamic Events Inspector'):
+    with st.expander(section_label('F1.3.2')):
         st.dataframe(pd.DataFrame(events['by_type']),hide_index=True)
         st.dataframe(pd.DataFrame(events['by_subtype']),hide_index=True)
         for name,rows in events['distributions'].items():
             st.write(f'Events by {name}');st.dataframe(pd.DataFrame(rows),hide_index=True)
         st.write('Field coverage by type: applicable denominators, expected structural absence and unknown reasons')
         st.dataframe(pd.DataFrame(events['field_coverage']),hide_index=True);_issues(events['issues'])
-    with st.expander('Phases of Play Inspector'):
+    with st.expander(section_label('F1.3.3')):
         st.dataframe(pd.DataFrame(phases['by_type']),hide_index=True)
         st.dataframe(pd.DataFrame(phases['distributions']),hide_index=True)
         st.dataframe(pd.DataFrame(phases['field_coverage']),hide_index=True)
@@ -123,7 +124,7 @@ def render_contextual(manifest,tree,root):
         st.altair_chart(alt.vconcat(*charts).resolve_scale(color='independent').resolve_scale(x='shared'),width='stretch')
         st.dataframe(visible,hide_index=True)
         st.dataframe(pd.DataFrame(points),hide_index=True)
-    with st.expander('Contextual issues and execution metrics'):
+    with st.expander(section_label('F1.3.4')):
         _issues(sync['issues']);st.json(bundle['performance'],expanded=False)
     st.caption(f'Derived reports: {previous[2]}')
     for name,section in SUMMARIES.items():st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mime='application/json')

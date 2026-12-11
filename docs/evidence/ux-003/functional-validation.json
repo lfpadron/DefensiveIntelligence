@@ -1,0 +1,875 @@
+{
+  "date": "2026-12-10",
+  "method": "Local Streamlit Agent API; not visual evidence",
+  "successful_interactions": 105,
+  "failed_interactions": 1,
+  "scope": "Only existing local inputs and historical results; no analytical action submitted",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Select match = 2024-12-21 · Brisbane FC vs Perth Glory [1925299]",
+      "seconds": 0.22653019999961543,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 2,
+      "action": "Resource profile = Balanced",
+      "seconds": 0.23652140000012878,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 3,
+      "action": "Resource profile = Performance",
+      "seconds": 0.1766853999997693,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 4,
+      "action": "Resource profile = Eco",
+      "seconds": 0.21112640000046667,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 5,
+      "action": "Quality view = F1.E · Data Explorer",
+      "seconds": 0.13532779999968625,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 6,
+      "action": "Dataset to inspect = Phases of play",
+      "seconds": 0.14430750000065018,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 7,
+      "action": "Inspect selected file",
+      "seconds": 0.14200479999999516,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 8,
+      "action": "Quality view = F1.1 · Data Integrity",
+      "seconds": 0.16619439999976748,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 9,
+      "action": "Quality view = F1.2 · Tracking Quality",
+      "seconds": 0.13662600000043312,
+      "status": "ready",
+      "notices": [
+        "Large download authorization is not configured for this match. Set DI_TRACKING_MATCH_IDS only for explicitly authorized matches. Existing local files can be analyzed."
+      ]
+    },
+    {
+      "step": 10,
+      "action": "Quality view = F1.3 · Contextual Quality",
+      "seconds": 0.5309004000000641,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 11,
+      "action": "Quality view = F1.4 · Body Pose Quality",
+      "seconds": 0.1715874999999869,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 12,
+      "action": "Load saved Body Pose report",
+      "seconds": 0.471676899999693,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 13,
+      "action": "Workspace = F2 · Match Replay, Body Pose & Tactical Explorer",
+      "seconds": 0.2027754000000641,
+      "status": "ready",
+      "notices": [
+        "Open local replay to see Key moments and select an official interval with 5 seconds before and after."
+      ]
+    },
+    {
+      "step": 14,
+      "action": "Explorer view = F2.3 · Tactical Episode Explorer — F2.3",
+      "seconds": 0.15900819999933447,
+      "status": "ready",
+      "notices": [
+        "Local match metadata and phases are required. Opening verifies local sources once; no download or quality analysis runs."
+      ]
+    },
+    {
+      "step": 15,
+      "action": "Episode catalog pin = Catalog 01 · Official phases · #07e615d750f9/e7dd6fdf682f",
+      "seconds": 0.14361360000020795,
+      "status": "ready",
+      "notices": [
+        "Local match metadata and phases are required. Opening verifies local sources once; no download or quality analysis runs."
+      ]
+    },
+    {
+      "step": 16,
+      "action": "Open catalog for Defensive Shape",
+      "seconds": 0.8219626000000062,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis."
+      ]
+    },
+    {
+      "step": 17,
+      "action": "Episode catalog pin = Catalog 06 · Official phases · #84b3ca20f03d/b6f0bd038468",
+      "seconds": 0.19134110000049986,
+      "status": "ready",
+      "notices": [
+        "Local match metadata and phases are required. Opening verifies local sources once; no download or quality analysis runs."
+      ]
+    },
+    {
+      "step": 18,
+      "action": "Open catalog for Defensive Shape",
+      "seconds": 0.6973840000000564,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis."
+      ]
+    },
+    {
+      "step": 19,
+      "action": "Select episode = Phase 4 · P1 · 00:27.1 · defending_transition",
+      "seconds": 0.22142660000008618,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+        "Event temporal association requires review (see original F1.3 statuses)",
+        "possession_team_disagreement_frames: 50",
+        "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+      ]
+    },
+    {
+      "step": 20,
+      "action": "Seconds before = 2",
+      "seconds": 0.25588779999998224,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+        "Event temporal association requires review (see original F1.3 statuses)",
+        "possession_team_disagreement_frames: 50",
+        "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+      ]
+    },
+    {
+      "step": 21,
+      "action": "Seconds after = 3",
+      "seconds": 0.24492749999990338,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+        "Event temporal association requires review (see original F1.3 statuses)",
+        "possession_team_disagreement_frames: 50",
+        "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+      ]
+    },
+    {
+      "step": 22,
+      "action": "Filter Duration (seconds) = True",
+      "seconds": 0.2346760999998878,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+        "Event temporal association requires review (see original F1.3 statuses)",
+        "possession_team_disagreement_frames: 50",
+        "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+      ]
+    },
+    {
+      "step": 23,
+      "action": "Filter Duration (seconds) = False",
+      "seconds": 0.21649120000074618,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+        "Event temporal association requires review (see original F1.3 statuses)",
+        "possession_team_disagreement_frames: 50",
+        "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+      ]
+    },
+    {
+      "step": 24,
+      "action": "Open Tactical Workbench",
+      "seconds": 0.5102016000000731,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 25,
+      "action": "Open existing Pose window",
+      "seconds": 3.2882064999994327,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 26,
+      "action": "List existing Workbench results",
+      "seconds": 1.3036877000004097,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 27,
+      "action": "Shape Workbench result = 2cb038be6be5 · Compatible result available",
+      "seconds": 0.24181589999989228,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 28,
+      "action": "Breakdown Workbench result = e98a877b01ae · Compatible result available",
+      "seconds": 0.2033132000005935,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 29,
+      "action": "Recovery Workbench result = f44726194d69 · Compatible result available",
+      "seconds": 0.2199217999996108,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 30,
+      "action": "Readiness Workbench result = aaf8d81d94c1 · Compatible result available",
+      "seconds": 0.21282220000011876,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 31,
+      "action": "Load chosen Workbench evidence",
+      "seconds": 1.3011083999999755,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 32,
+      "action": "Key moment = [Derived] Representative peak · 28.6s · xy 296",
+      "seconds": 0.6281937000003381,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 33,
+      "action": "Go to selected key moment",
+      "seconds": 0.6083644999998796,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 34,
+      "action": "Workbench player = Walid Shour · 287934",
+      "seconds": 0.31412430000000313,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 35,
+      "action": "Perspective = F3.5B.1 · Tactical View",
+      "seconds": 0.3370856999999887,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 36,
+      "action": "Perspective = F3.5B.2 · Orientation View",
+      "seconds": 0.5964517000002161,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 37,
+      "action": "Perspective = F3.5B.3 · Regional Pose View",
+      "seconds": 0.6398445999993783,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 38,
+      "action": "Perspective = F3.5B.4 · Individual Analysis",
+      "seconds": 0.6569326999997429,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 39,
+      "action": "Show contextual analytics = True",
+      "seconds": 0.4091318000000683,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 40,
+      "action": "Analytics view = F3.5B.5.1 · Contextual metric",
+      "seconds": 0.3884054999998625,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 41,
+      "action": "Analytics view = F3.5B.5.2 · Anatomy",
+      "seconds": 0.41791599999942264,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 42,
+      "action": "Analytics view = F3.5B.5.3 · Recovery Fingerprint",
+      "seconds": 0.35841510000045673,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 43,
+      "action": "Analytics view = F3.5B.5.4 · Readiness Matrix",
+      "seconds": 0.3672580000002199,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 44,
+      "action": "Analytics view = F3.5B.5.5 · Observation details",
+      "seconds": 0.38562569999976404,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 45,
+      "action": "Show contextual analytics = False",
+      "seconds": 0.3644026000001759,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 46,
+      "action": "Next frame",
+      "seconds": 0.6347053999998025,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 47,
+      "action": "Previous frame",
+      "seconds": 0.6215402999996513,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 48,
+      "action": "Play",
+      "seconds": 0.6265411000003951,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 49,
+      "action": "Playback sample",
+      "seconds": 0.39321620000009716,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 50,
+      "action": "Pause",
+      "seconds": 0.6469660000002477,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 51,
+      "action": "Return to origin",
+      "seconds": 0.39807609999934357,
+      "status": "ready",
+      "notices": [
+        "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+        "Event temporal association requires review (see original F1.3 statuses)",
+        "possession_team_disagreement_frames: 50",
+        "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+      ]
+    },
+    {
+      "step": 52,
+      "action": "Back to Tactical Workbench",
+      "seconds": 0.38697939999929076,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 53,
+      "action": "Open episode evidence",
+      "seconds": 0.6371177999999418,
+      "status": "ready",
+      "notices": [
+        "Open existing local inputs explicitly. Historical results are loaded only when selected."
+      ]
+    },
+    {
+      "step": 54,
+      "action": "Open existing episode evidence",
+      "seconds": 1.2564558000003672,
+      "status": "ready",
+      "notices": [
+        "No executed results selected. Choose identities and load them explicitly."
+      ]
+    },
+    {
+      "step": 55,
+      "action": "List saved episode results",
+      "seconds": 1.3624287000002369,
+      "status": "ready",
+      "notices": [
+        "No executed results selected. Choose identities and load them explicitly."
+      ]
+    },
+    {
+      "step": 56,
+      "action": "Shape executed result = 2cb038be6be5 · Compatible result available · {\"team_mode\":\"Phase defending team\",\"team_id\":null}",
+      "seconds": 0.5546385999996346,
+      "status": "ready",
+      "notices": [
+        "No executed results selected. Choose identities and load them explicitly."
+      ]
+    },
+    {
+      "step": 57,
+      "action": "Breakdown executed result = e98a877b01ae · Compatible result available · {\"population\":\"outfield\",\"reference\":{\"mode\":\"fixed\",\"window_seconds\":1.0,\"start_offset\":-1.0,\"end_offset\":0.0,\"min_frames\":2,\"min_coverage\":0.8},\"thresholds\":[",
+      "seconds": 0.5403654000001552,
+      "status": "ready",
+      "notices": [
+        "No executed results selected. Choose identities and load them explicitly."
+      ]
+    },
+    {
+      "step": 58,
+      "action": "Recovery executed result = f44726194d69 · Compatible result available · {\"indicators\":[],\"horizon_seconds\":5.0,\"tolerance\":0.1,\"tolerance_mode\":\"relative\",\"band\":\"symmetric\",\"persistence_seconds\":0.5,\"combination\":\"ALL\",\"anchor\":\"pe",
+      "seconds": 0.5666228000000046,
+      "status": "ready",
+      "notices": [
+        "No executed results selected. Choose identities and load them explicitly."
+      ]
+    },
+    {
+      "step": 59,
+      "action": "Readiness executed result = aaf8d81d94c1 · Compatible result available · official_phase_start xy 281 · 2.0/3.0s · full",
+      "seconds": 0.5933689000003142,
+      "status": "ready",
+      "notices": [
+        "No executed results selected. Choose identities and load them explicitly."
+      ]
+    },
+    {
+      "step": 60,
+      "action": "Load selected episode results",
+      "seconds": 1.6271483000000444,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 61,
+      "action": "Episode intelligence view = F3.5A.1 · Overview",
+      "seconds": 0.7052365999998074,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 62,
+      "action": "Episode intelligence view = F3.5A.2 · Shape",
+      "seconds": 0.815090500000224,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 63,
+      "action": "Episode intelligence view = F3.5A.3 · Breakdown",
+      "seconds": 0.5588950000001205,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 64,
+      "action": "Episode intelligence view = F3.5A.4 · Recovery",
+      "seconds": 0.6123953000005713,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 65,
+      "action": "Fingerprint view = F3.5A.4.1 · Recovery Magnitude",
+      "seconds": 0.6304813999995531,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 66,
+      "action": "Fingerprint view = F3.5A.4.2 · Recovery Timing",
+      "seconds": 0.6208381999995254,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 67,
+      "action": "Fingerprint view = F3.5A.4.3 · Stability",
+      "seconds": 0.6327444999997169,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 68,
+      "action": "Fingerprint view = F3.5A.4.4 · Observation Quality",
+      "seconds": 0.592922599999838,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 69,
+      "action": "Episode intelligence view = F3.5A.5 · Readiness",
+      "seconds": 0.5993019000006825,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 70,
+      "action": "Episode intelligence view = F3.5A.6 · Observation Quality & Provenance",
+      "seconds": 0.6061737999998513,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 71,
+      "action": "Open Defensive Shape",
+      "seconds": 1.2539034000001266,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 72,
+      "action": "Shape panel = F3.1.1 · Spatial and temporal",
+      "seconds": 0.5242137000004732,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 73,
+      "action": "Shape panel = F3.1.2 · Summary",
+      "seconds": 0.4787740000001577,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 74,
+      "action": "Shape panel = F3.1.3 · Observation sensitivity",
+      "seconds": 0.4662620999997671,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 75,
+      "action": "Shape panel = F3.1.4 · Context and quality",
+      "seconds": 0.4923114000002897,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 76,
+      "action": "Shape panel = F3.1.5 · Exports",
+      "seconds": 0.48972299999968527,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 77,
+      "action": "Back to Defensive Episode Intelligence",
+      "seconds": 0.6589303000000655,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 78,
+      "action": "Open Defensive Breakdown",
+      "seconds": 2.151681600000302,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 79,
+      "action": "Breakdown panel = F3.2.1 · Timeline and space",
+      "seconds": 0.6280766999998377,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 80,
+      "action": "Breakdown panel = F3.2.2 · Evidence and quality",
+      "seconds": 0.469936499999676,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 81,
+      "action": "Breakdown panel = F3.2.3 · Context",
+      "seconds": 0.5699529000003167,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 82,
+      "action": "Breakdown panel = F3.2.4 · Exports",
+      "seconds": 0.5957796000002418,
+      "status": "ready",
+      "notices": []
+    },
+    {
+      "step": 83,
+      "action": "Back to Defensive Episode Intelligence",
+      "seconds": 0.7262842999998611,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 84,
+      "action": "Open Defensive Recovery",
+      "seconds": 1.2467814000001454,
+      "status": "ready",
+      "notices": [
+        "Compatible candidates available",
+        "Geometric criterion only; tactical recovery not established"
+      ]
+    },
+    {
+      "step": 85,
+      "action": "Recovery panel = F3.3.1 · Timeline and space",
+      "seconds": 0.563250700000026,
+      "status": "ready",
+      "notices": [
+        "Compatible candidates available",
+        "Geometric criterion only; tactical recovery not established"
+      ]
+    },
+    {
+      "step": 86,
+      "action": "Recovery panel = F3.3.2 · Metrics and quality",
+      "seconds": 0.7268138999997973,
+      "status": "ready",
+      "notices": [
+        "Compatible candidates available",
+        "Geometric criterion only; tactical recovery not established"
+      ]
+    },
+    {
+      "step": 87,
+      "action": "Recovery panel = F3.3.3 · Frozen reference",
+      "seconds": 0.43024940000032075,
+      "status": "ready",
+      "notices": [
+        "Compatible candidates available",
+        "Geometric criterion only; tactical recovery not established"
+      ]
+    },
+    {
+      "step": 88,
+      "action": "Recovery panel = F3.3.4 · Context",
+      "seconds": 0.6348606999999902,
+      "status": "ready",
+      "notices": [
+        "Compatible candidates available",
+        "Geometric criterion only; tactical recovery not established"
+      ]
+    },
+    {
+      "step": 89,
+      "action": "Recovery panel = F3.3.5 · Exports",
+      "seconds": 0.38461849999930564,
+      "status": "ready",
+      "notices": [
+        "Compatible candidates available",
+        "Geometric criterion only; tactical recovery not established"
+      ]
+    },
+    {
+      "step": 90,
+      "action": "Back to Defensive Episode Intelligence",
+      "seconds": 0.7356147999998939,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 91,
+      "action": "Back to Defensive Episode Intelligence",
+      "seconds": 1.7518372000004092,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 92,
+      "action": "Open Match Replay",
+      "seconds": 3.0341714000005595,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s"
+      ]
+    },
+    {
+      "step": 93,
+      "action": "+1",
+      "seconds": 3.543541400000322,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s"
+      ]
+    },
+    {
+      "step": 94,
+      "action": "−1",
+      "seconds": 2.7322390000008454,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s"
+      ]
+    },
+    {
+      "step": 95,
+      "action": "Play / Pause",
+      "seconds": 2.5679541999998037,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s"
+      ]
+    },
+    {
+      "step": 96,
+      "action": "Play / Pause",
+      "seconds": 3.0834836000003634,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s",
+        "Tracking group and phase possession disagree"
+      ]
+    },
+    {
+      "step": 97,
+      "action": "Back to Defensive Episode Intelligence",
+      "seconds": 1.6724875999998403,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 98,
+      "action": "Open Body Pose Explorer",
+      "seconds": 6.369042700000136,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s",
+        "Some players have no available joints"
+      ]
+    },
+    {
+      "step": 99,
+      "action": "Pose view = F2.2.1 · Player skeleton (3D)",
+      "seconds": 1.7308573000000251,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s",
+        "Some players have no available joints"
+      ]
+    },
+    {
+      "step": 100,
+      "action": "Pose view = F2.2.2 · Full pitch",
+      "seconds": 2.0079020000002856,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s",
+        "Some players have no available joints"
+      ]
+    },
+    {
+      "step": 101,
+      "action": "Pose view = F2.2.3 · Player motion",
+      "seconds": 2.4428109000000404,
+      "status": "ready",
+      "notices": [
+        "Shared episode · period 1 · phase 4 · XY frames [281, 435) · 00:27.1–00:42.5 · before/after 2/3s",
+        "Some players have no available joints"
+      ]
+    },
+    {
+      "step": 102,
+      "action": "Back to Defensive Episode Intelligence",
+      "seconds": 2.3753908999997293,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 103,
+      "action": "Workspace = NAV.4 · Scientific Evaluation",
+      "seconds": 1.708750699999655,
+      "status": "ready",
+      "notices": [
+        "Future increment — not implemented in F3.4."
+      ]
+    },
+    {
+      "step": 104,
+      "action": "Workspace = F3 · 3 · Defensive Intelligence",
+      "seconds": 2.103817700000036,
+      "status": "ready",
+      "notices": [
+        "Integrity, observation quality, mathematical sensitivity and scientific validity are distinct. No global confidence percentage is calculated."
+      ]
+    },
+    {
+      "step": 105,
+      "action": "Defensive view = F3.5B · Tactical Workbench — F3.5B",
+      "seconds": 2.572097800000847,
+      "status": "ready",
+      "notices": []
+    }
+  ],
+  "failure": {
+    "action": "Open Defensive Readiness",
+    "error": "AttributeError: 'dict' object has no attribute 'period'",
+    "location": "readiness_ui.render_result -> ManagedReadinessRuntime.prepare -> episode_runtime.window_details",
+    "baseline_unchanged": true,
+    "repair": "Outside presentation-only UX-003; not performed"
+  },
+  "screenshots": "docs/evidence/ux-003/",
+  "external_evidence": "DATA/derived/ux-003-validation/2026-12-10/agent-snapshots",
+  "final": {
+    "match_id": "1925299",
+    "catalog_suffix": "84b3ca20f03d/b6f0bd038468",
+    "profile": "Eco"
+  }
+}

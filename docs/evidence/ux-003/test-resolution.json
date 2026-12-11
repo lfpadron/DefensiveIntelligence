@@ -1,0 +1,27 @@
+{
+  "baseline_tests": 809,
+  "new_tests": 24,
+  "total_tests": 833,
+  "all_baseline_ids_retained": true,
+  "regression_full_runs": 1,
+  "regression": {
+    "passed": 828,
+    "failed": [
+      "tests/test_match_selection_app.py::test_empty_start_single_selector_and_no_automatic_work",
+      "tests/test_match_selection_app.py::test_shared_context_all_sections_and_persistence",
+      "tests/test_match_selection_app.py::test_open_session_refreshes_legacy_ui_imports_without_losing_results",
+      "tests/test_pose_explorer_app.py::test_pose_views_player_camera_layers_exports_persist_without_rescan",
+      "tests/test_pose_explorer_app.py::test_no_automatic_build_or_quality_on_pose_navigation"
+    ],
+    "exit_code": 1,
+    "seconds": 115.13478479999958
+  },
+  "focused_development": {
+    "passed": 288,
+    "exit_code": 0,
+    "seconds": 61.639423300001
+  },
+  "combined_verified_passes": 833,
+  "full_regression_green": false,
+  "note": "One full Regression run: four stale label assertions and one two-frame playback timing race failed. Only exact expected label strings were changed. All five cases pass in subsequent affected-component Development; playback assertion remains unchanged. No second full Regression was run under the once-only instruction."
+}

@@ -1,4 +1,5 @@
 """Explicit local preparation and nonblocking Streamlit replay fragments."""
+from .navigation_labels import section_label
 from dataclasses import asdict
 import time
 import streamlit as streamlit
@@ -12,7 +13,7 @@ from .replay_exports import export_replay
 
 
 def render_replay(mid, manifest, tree, root):
-    st.subheader('Match Replay — F2.1')
+    st.subheader(section_label('F2.1'))
     from .tactical_ui import explorer_toolbar
     explorer_toolbar(mid)
     ready = all((p:=local_path(mid,k,manifest,root)) and p.is_file() for k in ('match','tracking','events','phases'))
@@ -101,7 +102,7 @@ def _replay_controls(model, root):
     from .readiness_navigation import apply_cursor
     apply_cursor(model, rows)
     if not rows: st.info('No original records in this interval.'); return
-    with st.expander('Visual layers and players',expanded=False):
+    with st.expander(section_label('F2.1.1'),expanded=False):
         labels = {pid:f"{p.get('short_name') or p.get('last_name','Player')} · #{p.get('number','?')} · {pid}" for pid,p in engine.players.items() if pid is not None}
         selected = st.multiselect('Selected players',list(labels),format_func=labels.get)
         choices={}
@@ -119,7 +120,7 @@ def _replay_controls(model, root):
     if model['playback'].playing and speed!=model['playback'].speed:
         model['playback'].start(time.perf_counter(),model['position'],speed)
     streamlit.fragment(run_every=.2 if model['playback'].playing else None)(_player)(model,rows,config,speed,step,root)
-    with st.expander('Replay provenance and performance'):
+    with st.expander(section_label('F2.1.3')):
         st.json(dict(engine.metrics, indexed_records=engine.index.meta['records'], random_record_reads=engine.index.reads,
                      cached_records=len(engine.cache), sequence_records=len(rows), sources=engine.sources))
         st.json({k:{a:b for a,b in v.items() if a!='report'} for k,v in engine.quality.items()})
@@ -154,7 +155,7 @@ def _player(model, rows, config, speed, step, root):
             if st.form_submit_button('Go to record'):
                 model['position']=position; playback.playing=False
                 st.rerun()
-        with st.expander('Jump to original frame'):
+        with st.expander(section_label('F2.1.2')):
             with st.form('frame_jump_'+engine.index.mid):
                 frame=st.number_input('Original frame number',min_value=0,value=max(0,rows[model['position']]['frame'] or 0),step=1)
                 if st.form_submit_button('Go to frame'):

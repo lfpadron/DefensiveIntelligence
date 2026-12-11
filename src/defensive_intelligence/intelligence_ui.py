@@ -1,4 +1,5 @@
 """Compact episode card; only the active visualization is rendered."""
+from .navigation_labels import format_navigation, section_label
 from dataclasses import asdict
 import json
 import time
@@ -46,7 +47,7 @@ def select_cursor(model,chart_key,matrix=False):
 
 def render_intelligence(mid,manifest,tree,root):
     started=time.perf_counter();model=model_for(mid)
-    st.subheader(VIEW)
+    st.subheader(section_label('F3.5A'))
     st.caption('Four independent dimensions · original observations · Eligibility: Unverified')
     raw=st.session_state.get('_episode_selections',{}).get(mid)
     if raw is None:
@@ -76,7 +77,7 @@ def render_intelligence(mid,manifest,tree,root):
         model['inventory']={e:model['resolver'].inventory(e,draft) for e in ENGINES}
     inventory=model.get('inventory')
     if inventory:
-        with st.expander('Choose executed configurations',expanded=not bool(model['evidence'])):
+        with st.expander(section_label('F3.5A.7'),expanded=not bool(model['evidence'])):
             chosen={}
             for e in ENGINES:
                 candidates=[]
@@ -123,7 +124,7 @@ def render_intelligence(mid,manifest,tree,root):
             if st.button('Open '+button_label,key='intelligence_nav_'+target):
                 try:navigate(mid,target,manifest,tree,root);st.rerun()
                 except (OSError,ValueError,KeyError) as exc:st.error(str(exc))
-    view=st.segmented_control('Episode intelligence view',['Overview','Shape','Breakdown','Recovery','Readiness','Observation Quality & Provenance'],default='Overview',key='intelligence_view_'+mid,persist_state='session')
+    view=st.segmented_control('Episode intelligence view',['Overview','Shape','Breakdown','Recovery','Readiness','Observation Quality & Provenance'],default='Overview',key='intelligence_view_'+mid,persist_state='session', format_func=lambda v: format_navigation('Episode intelligence view', v))
     if view in ('Overview','Shape','Breakdown'):render_anatomy(model,mid,view)
     elif view=='Recovery':render_fingerprint(model,mid)
     elif view=='Readiness':render_matrix(model,mid)
@@ -145,7 +146,7 @@ def render_intelligence(mid,manifest,tree,root):
 
 
 def moment_controls(model,mid):
-    with st.expander('Key moments and original observations'):
+    with st.expander(section_label('F3.5A.8')):
         rows=model['moments'];kinds=sorted({r['kind'] for r in rows})
         chosen=st.multiselect('Moment types',kinds,key='intelligence_moment_types_'+mid,persist_state='session')
         team=st.selectbox('Moment team filter',[None]+sorted({r['team_id'] for r in rows if r.get('team_id') is not None}),key='intelligence_moment_team_'+mid,persist_state='session')
@@ -185,7 +186,7 @@ def render_fingerprint(model,mid):
     if not fp:st.info('Recovery Fingerprint: no compatible recovery evidence loaded.');return
     candidate=st.selectbox('Fingerprint candidate',list(dict.fromkeys(f['candidate_id'] for f in fp)),key='intelligence_fingerprint_candidate_'+mid,persist_state='session')
     fp=[f for f in fp if f['candidate_id']==candidate]
-    view=st.segmented_control('Fingerprint view',['Recovery Magnitude','Recovery Timing','Stability','Observation Quality'],default='Recovery Magnitude',key='intelligence_fingerprint_'+mid,persist_state='session')
+    view=st.segmented_control('Fingerprint view',['Recovery Magnitude','Recovery Timing','Stability','Observation Quality'],default='Recovery Magnitude',key='intelligence_fingerprint_'+mid,persist_state='session', format_func=lambda v: format_navigation('Fingerprint view', v))
     metric=st.selectbox('Magnitude measure',['proportion','magnitude','residual','reference'],key='intelligence_magnitude_'+mid,persist_state='session') if view=='Recovery Magnitude' else 'proportion'
     st.plotly_chart(fingerprint_figure(fp,view,metric),alt='Independent recovery indicator magnitudes, timing or stability without a composite score')
     st.dataframe(compact_table(fingerprint_rows(fp,view)),hide_index=True,alt='Independent indicator evidence and original reference anchors')

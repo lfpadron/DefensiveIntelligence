@@ -1,0 +1,7 @@
+  - combobox "Episode catalog pin": "Catalog 06 · Official phases · #84b3ca20f03d/b6f0bd038468"
+  - combobox "Select match": 2024-12-21 · Brisbane FC vs Perth Glory [1925299]
+  - paragraph: Match 1925299 · period 1 · phase 4 · XY [281, 435) · margins 2/3s
+  - combobox "Shape executed result": "2cb038be6be5 · Compatible result available · {\"team_mode\":\"Phase defending team\",\"team_id\":null}"
+  - combobox "Breakdown executed result": "e98a877b01ae · Compatible result available · {\"population\":\"outfield\",\"reference\":{\"mode\":\"fixed\",\"window_seconds\":1.0,\"start_offset\":-1.0,\"end_offset\":0.0,\"min_frames\":2,\"min_coverage\":0.8},\"thresholds\":["
+  - combobox "Recovery executed result": "f44726194d69 · Compatible result available · {\"indicators\":[],\"horizon_seconds\":5.0,\"tolerance\":0.1,\"tolerance_mode\":\"relative\",\"band\":\"symmetric\",\"persistence_seconds\":0.5,\"combination\":\"ALL\",\"anchor\":\"pe"
+  - combobox "Readiness executed result": aaf8d81d94c1 · Compatible result available · official_phase_start xy 281 · 2.0/3.0s · full

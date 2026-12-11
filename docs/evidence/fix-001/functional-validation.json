@@ -1,0 +1,54 @@
+{
+  "before": {
+    "selected_match_id": "2024-12-21 \u00c2\u00b7 Brisbane FC vs Perth Glory [1925299]",
+    "intelligence_pick_shape_1925299": "2cb038be6be5 \u00c2\u00b7 Compatible result available \u00c2\u00b7 {\"team_mode\":\"Phase defending team\",\"team_id\":null}",
+    "intelligence_pick_breakdown_1925299": "e98a877b01ae \u00c2\u00b7 Compatible result available \u00c2\u00b7 {\"population\":\"outfield\",\"reference\":{\"mode\":\"fixed\",\"window_seconds\":1.0,\"start_offset\":-1.0,\"end_offset\":0.0,\"min_frames\":2,\"min_coverage\":0.8},\"thresholds\":[",
+    "intelligence_pick_recovery_1925299": "f44726194d69 \u00c2\u00b7 Compatible result available \u00c2\u00b7 {\"indicators\":[],\"horizon_seconds\":5.0,\"tolerance\":0.1,\"tolerance_mode\":\"relative\",\"band\":\"symmetric\",\"persistence_seconds\":0.5,\"combination\":\"ALL\",\"anchor\":\"pe",
+    "intelligence_pick_readiness_1925299": "aaf8d81d94c1 \u00c2\u00b7 Compatible result available \u00c2\u00b7 official_phase_start xy 281 \u00c2\u00b7 2.0/3.0s \u00c2\u00b7 full",
+    "_catalog_choice_1925299": "Catalog 06 \u00c2\u00b7 Official phases \u00c2\u00b7 #84b3ca20f03d/b6f0bd038468"
+  },
+  "after": {
+    "selected_match_id": "2024-12-21 \u00c2\u00b7 Brisbane FC vs Perth Glory [1925299]",
+    "intelligence_pick_shape_1925299": "2cb038be6be5 \u00c2\u00b7 Compatible result available \u00c2\u00b7 {\"team_mode\":\"Phase defending team\",\"team_id\":null}",
+    "intelligence_pick_breakdown_1925299": "e98a877b01ae \u00c2\u00b7 Compatible result available \u00c2\u00b7 {\"population\":\"outfield\",\"reference\":{\"mode\":\"fixed\",\"window_seconds\":1.0,\"start_offset\":-1.0,\"end_offset\":0.0,\"min_frames\":2,\"min_coverage\":0.8},\"thresholds\":[",
+    "intelligence_pick_recovery_1925299": "f44726194d69 \u00c2\u00b7 Compatible result available \u00c2\u00b7 {\"indicators\":[],\"horizon_seconds\":5.0,\"tolerance\":0.1,\"tolerance_mode\":\"relative\",\"band\":\"symmetric\",\"persistence_seconds\":0.5,\"combination\":\"ALL\",\"anchor\":\"pe",
+    "intelligence_pick_readiness_1925299": "aaf8d81d94c1 \u00c2\u00b7 Compatible result available \u00c2\u00b7 official_phase_start xy 281 \u00c2\u00b7 2.0/3.0s \u00c2\u00b7 full",
+    "_catalog_choice_1925299": "Catalog 06 \u00c2\u00b7 Official phases \u00c2\u00b7 #84b3ca20f03d/b6f0bd038468"
+  },
+  "preserved": true,
+  "panels": 6,
+  "steps": 24,
+  "new_analysis_actions": 0,
+  "export_actions": 0,
+  "selection": {
+    "match_id": "1925299",
+    "period": 1,
+    "phase_id": 4,
+    "frame_domain": "xy",
+    "start_frame": 281,
+    "end_frame": 435,
+    "start_timestamp": "00:27.1",
+    "end_timestamp": "00:42.5",
+    "seconds_before": 2,
+    "seconds_after": 3
+  },
+  "analysis_identity": "aaf8d81d94c1ba7493d91be2edb018f03654a3357e723a9065dc55bfac36691b",
+  "configuration_preserved": true,
+  "provenance_preserved": true,
+  "frame_domains_preserved": true,
+  "summary": {
+    "player_observations": 2000,
+    "selected_players": 16,
+    "original_pose_frames": 125,
+    "selected_interval_pose_frames": 510,
+    "synchronization": {
+      "pose_only": 1600,
+      "verified": 400
+    },
+    "movement_states": {
+      "MOVEMENT_CHANGE_OBSERVED": 11,
+      "CHANGE_NOT_OBSERVED_WITHIN_WINDOW": 5
+    }
+  },
+  "browser_evidence": "docs/evidence/fix-001/ui-observations.json"
+}

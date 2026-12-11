@@ -1,4 +1,5 @@
 """Explicit local preparation and independent observation-aware posture views."""
+from .navigation_labels import format_navigation, section_label
 import base64
 from dataclasses import asdict
 import json
@@ -96,13 +97,21 @@ def navigate(mid, target):
 
 
 def render_readiness(mid, manifest, tree, root):
-    st.subheader(VIEW); st.caption('Observable posture, orientation and movement · original Body Pose · Eligibility: Unverified')
+    st.subheader(section_label('F3.4')); st.caption('Observable posture, orientation and movement · original Body Pose · Eligibility: Unverified')
     model = model_for(mid)
     raw = st.session_state.get('_episode_selections', {}).get(mid)
     if raw is None:
         st.info('Select an official episode or a compatible Breakdown/Recovery candidate first.')
         st.button('Open Tactical Episode Explorer', on_click=request_view, args=('Tactical Episode Explorer — F2.3',)); return
-    selection = parse_selection(raw)
+    try:
+        selection = parse_selection(raw)
+        if selection.match_id != str(mid): raise ValueError('Shared selection belongs to a different match')
+        if model.get('_integrated_result') and model.get('result'):
+            historical = parse_selection(model['result']['selection'])
+            if not compatible_selection(historical, selection):
+                raise ValueError('Historical Readiness selection differs from the shared selection')
+    except (ValueError, KeyError, TypeError) as exc:
+        st.error('Cannot open historical Readiness selection: '+str(exc)); return
     if model.get('selection_token') != selection.token:
         model.update(selection_token=selection.token, exports=None); model['epoch'] += 1
     st.caption(f'Match {mid} · period {selection.period} · phase {selection.phase_id} · {selection.frame_domain.upper()} [{selection.start_frame}, {selection.end_frame}) · margins {selection.seconds_before:g}/{selection.seconds_after:g}s')
@@ -130,7 +139,7 @@ def render_readiness(mid, manifest, tree, root):
         if st.button('Edit readiness analysis controls', key='readiness_edit_integrated'):
             model['_integrated_result'] = False; st.rerun()
         render_result(mid, model, root); return
-    with st.expander('Explicit original frame anchor'):
+    with st.expander(section_label('F3.4.7')):
         with st.form(p+'explicit'):
             domain = st.selectbox('Anchor frame domain', ['xy', 'pose']); frame = st.number_input('Original anchor frame', min_value=0, value=selection.start_frame, step=1)
             if st.form_submit_button('Use original frame anchor'):
@@ -200,13 +209,16 @@ def render_result(mid, model, root):
     index = st.slider('Original Pose observation', 0, len(rows)-1, None if 'readiness_cursor_'+key in st.session_state else 0, key='readiness_cursor_'+key, persist_state='session') if len(rows) > 1 else 0
     record = rows[index]; model['cursor_us'] = record['clock_us']
     # Disk-reused analyses prepare only the same authorized indexed selection for raw visual inspection.
-    if record['ordinal'] not in runtime.states: runtime.prepare(result['selection'])
-    state = runtime.states[record['ordinal']]
+    try:
+        if record['ordinal'] not in runtime.states: runtime.prepare(result['selection'])
+        state = runtime.states[record['ordinal']]
+    except (OSError, ValueError, KeyError) as exc:
+        st.error('Cannot prepare historical Readiness observations: '+str(exc)); return
     st.caption(f'Pose {record["frame"]} · {record["timestamp"]} · {record["detection"]} · {len(record["anatomy"]["available_joints"])}/29 available joints · sync {record["synchronization"]["status"]}')
     with st.container(horizontal=True):
         for label, target in [('Open in Body Pose Explorer', 'pose'), ('Open in Match Replay', 'replay'), ('Open Defensive Shape', 'shape'), ('Open Defensive Breakdown', 'breakdown'), ('Open Defensive Recovery', 'recovery'), ('Back to Tactical Episode Explorer', 'catalog')]:
             st.button(label, key='readiness_nav_'+target, on_click=navigate, args=(mid, target))
-    panel = st.segmented_control('Readiness view', ['Orientation map', 'Individual Body Pose', 'Timeline', 'Player comparison', 'Quality and sensitivity', 'Exports'], default='Orientation map', key='readiness_panel_'+mid, persist_state='session')
+    panel = st.segmented_control('Readiness view', ['Orientation map', 'Individual Body Pose', 'Timeline', 'Player comparison', 'Quality and sensitivity', 'Exports'], default='Orientation map', key='readiness_panel_'+mid, persist_state='session', format_func=lambda v: format_navigation('Readiness view', v))
     if panel == 'Orientation map':
         layers = st.multiselect('Orientation layers', ['shoulder', 'hip', 'axis', 'front', 'target'], default=['shoulder', 'hip', 'axis', 'front', 'target'], key='readiness_layers_'+mid, persist_state='session')
         svg = orientation_svg(state, [r for r in result['by_frame'] if r['ordinal'] == record['ordinal']], layers)
@@ -221,7 +233,7 @@ def render_result(mid, model, root):
             st.plotly_chart(fig, width='stretch', key='readiness_3d_'+key, alt='Original 29-joint skeleton with anatomical axes; missing joints stay absent')
         else: st.info('No original joints for this player at this frame. Choose another player or observation to inspect an available posture.')
         st.dataframe([dict(metric=k, **v) for k, v in record['anatomy']['metrics'].items()], hide_index=True, alt='Per-metric values, required and available joints, evaluability and provider errors')
-        with st.expander('Original joint inspection'):
+        with st.expander(section_label('F3.4.2.1')):
             original = next((p['original'] for p in state['players'] if p['player_id'] == pid), None)
             if original is not None: st.json(original)
             else: st.info('No original player object at this frame.')

@@ -52,7 +52,7 @@ def test_empty_start_single_selector_and_no_automatic_work(catalog_fixture, expl
     assert len(at.selectbox) == 1 and at.selectbox[0].value is None
     assert at.selectbox[0].label == 'Select match'
     assert any(x.value == 'Please select a match.' for x in at.info)
-    assert '**Selected match:**' in sidebar_text(at)
+    assert '**SB.2 · Selected match:**' in sidebar_text(at)
     assert 'No match selected' in sidebar_text(at)
     assert [x.label for x in at.button] == ['Refresh online catalog']
     for mid in ('11', '22', '11', None):
@@ -183,7 +183,7 @@ def test_shared_context_all_sections_and_persistence(catalog_fixture, explicit_w
             assets = next(d.value for d in at.dataframe if 'Path / file' in d.value)
             assert f'data/matches/{mid}/{mid}_match.json' in set(assets['Path / file'])
             assert f'Match ID: {mid}' in sidebar_text(at)
-            for name,title in [('Tracking Quality','4 · Tracking Quality'),('Contextual Quality','5 · Contextual Data Quality'),('Body Pose Quality','6 · Body Pose Quality')]:
+            for name,title in [('Tracking Quality','F1.2 · 4 · Tracking Quality'),('Contextual Quality','F1.3 · 5 · Contextual Data Quality'),('Body Pose Quality','F1.4 · 6 · Body Pose Quality')]:
                 view(at,name)
                 assert title in {x.value for x in at.subheader}
         for name,label in [('Tracking Quality','Tracking timeline interval (seconds)'), ('Contextual Quality','Contextual bin size (seconds)'), ('Body Pose Quality','Body Pose bin size (seconds)')]:
@@ -302,7 +302,7 @@ def test_open_session_refreshes_legacy_ui_imports_without_losing_results(catalog
         assert at.session_state[SELECTED_MATCH_KEY] == '11'
         assert at.session_state['profile'] == saved
         assert metric(at, 'Records') == original_count
-        for name,title in [('Tracking Quality','4 · Tracking Quality'),('Contextual Quality','5 · Contextual Data Quality'),('Body Pose Quality','6 · Body Pose Quality')]:
+        for name,title in [('Tracking Quality','F1.2 · 4 · Tracking Quality'),('Contextual Quality','F1.3 · 5 · Contextual Data Quality'),('Body Pose Quality','F1.4 · 6 · Body Pose Quality')]:
             view(at,name)
             assert title in {x.value for x in at.subheader}
         assert len([x for x in at.selectbox if '[11]' in ' '.join(x.options)]) == 1

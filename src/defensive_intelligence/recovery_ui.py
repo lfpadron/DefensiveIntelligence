@@ -1,4 +1,5 @@
 """Explicit recovery configuration, stored results and synchronized navigation."""
+from .navigation_labels import format_navigation, section_label
 import base64
 import json
 from dataclasses import asdict, replace
@@ -61,7 +62,7 @@ def navigate(mid, target, candidate):
 
 
 def render_recovery(mid, manifest, tree, root):
-    st.subheader(VIEW)
+    st.subheader(section_label('F3.3'))
     st.caption('Frozen-reference geometry · fixed team and original population · Eligibility: Unverified')
     model = model_for(mid); source = breakdown_model(mid)
     if 'runtime' not in model:
@@ -158,7 +159,7 @@ def render_recovery(mid, manifest, tree, root):
             if st.button(label, key='recovery_nav_'+target, disabled=not available):
                 try: navigate(mid, target, candidate); st.rerun()
                 except (OSError, ValueError, KeyError) as exc: st.error(str(exc))
-    panel = st.segmented_control('Recovery panel', ['Timeline and space', 'Metrics and quality', 'Frozen reference', 'Context', 'Exports'], default='Timeline and space', key='recovery_panel_'+mid, persist_state='session')
+    panel = st.segmented_control('Recovery panel', ['Timeline and space', 'Metrics and quality', 'Frozen reference', 'Context', 'Exports'], default='Timeline and space', key='recovery_panel_'+mid, persist_state='session', format_func=lambda v: format_navigation('Recovery panel', v))
     if panel == 'Timeline and space': spatial(model, candidate)
     elif panel == 'Metrics and quality':
         st.json(candidate['indicator_results'], expanded=False)
@@ -176,7 +177,7 @@ def render_recovery(mid, manifest, tree, root):
             model['exports'] = export_recovery(result, root, model['bundle'], chosen_id)
         if model.get('exports'):
             for path in sorted(model['exports'].iterdir()): st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name, key='recdownload_'+path.name)
-    with st.expander('Recovery provenance and performance'):
+    with st.expander(section_label('F3.3.6')):
         st.json(dict(identity=result['identity'], preparation=result['performance'], last_access=service.last_access))
 
 

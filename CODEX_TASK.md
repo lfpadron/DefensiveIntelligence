@@ -1,6 +1,52 @@
 # Codex handoff — Defensive Intelligence
 
-## Current authorized scope
+## Current authorized scope: FIX-001
+
+Historical Readiness Handoff repair is authorized by the 2026-12-10 attachment.
+The user also explicitly requests display-only cleanup of F3 and its six subviews:
+`F3 · Defensive Intelligence`, `F3.1 · Defensive Shape`, etc., preserving raw options.
+Correct only the unprotected integration boundary; canonical EpisodeSelection,
+existing indexed access, controlled invalid/incompatible selection errors, no new
+scientific analysis. Reuse match 1925299, pinned phase 4 P1 XY [281,435), margins
+2/3s, historical Readiness aaf8d81d94c1ba7493d91be2edb018f03654a3357e723a9065dc55bfac36691b.
+Preserve all 833 existing test IDs, six originals, seven historical analyses,
+38 protected files, 24 original F4.1 files and both protocol bundles. One new
+complete Regression is explicitly authorized after corrections. Preserve the
+user-staged UX-003 index; FIX-001 remains an independently reviewable working delta.
+See results-FIX-001.md for completion evidence and limitations. Stop after validation
+and await explicit acceptance. No protocol freeze, F4.2, new data, index rebuild,
+provider contact, unrelated fixes, scientific runs or publication.
+
+FIX-001 validation is complete: Development 346 passed; one full Regression 853
+passed (all 833 prior IDs retained, 20 added). Real local API/browser handoff, all
+six panels and return passed; 6/7/38 hashes, 24 F4.1 files and both bundles remain
+unchanged. Full-source typing retains exactly the same 166 diagnostics. Owned
+validation server 8507 is closed; user server 8501 was not stopped. Await acceptance.
+
+## Previous authorized scope: UX-003
+
+UX-003 — Hierarchical Navigation & UI Control Inventory is authorized by the
+2026-12-10 attachment. Presentation prefixes, actual-control documentation and
+focused offline/local UI validation only. Preserve the accepted b360eb7 baseline,
+809 existing tests, six originals, seven historical analyses, 38 protected analytical
+files, 24 original F4.1 files and both protocol bundles. No new science, downloads,
+valid-index rebuilds, protocol freeze, F4.2, provider contact or publication.
+The revised identity remains 09f880f620eae4dc06f69f5e6049b008bea251f90284b0093266733e9f639de9.
+
+See results-UX-003.md and docs/ui-navigation-inventory.md,
+docs/ui-manual-validation-reference.md, docs/ui-automation-reference.md.
+After implementation and validation, stop and await explicit user visual acceptance.
+Local implementation and validation are complete: one full Regression produced
+828 passed / 5 failures; the subsequent affected-component Development passed 288,
+including all five failed cases after four exact-label expectation updates. All
+809 baseline IDs plus 24 new tests are retained (833 combined verified cases).
+Do not describe this as a green single full Regression. See the resolution receipt.
+Seven identity-sensitive section labels retain their original text and use
+documentation-only references. The inherited disk-result Readiness handoff raises
+dict/period AttributeError; repairing that functional defect is outside UX-003.
+All prior scientific/administrative decisions and inherited typing debt remain open.
+
+## Previous authorized scope: administrative closure (completed)
 
 Administrative closure of F4.1R and UX-002 is complete under the user's 2026-12-05
 instruction. Stop and await further authorization. UX-002 visual acceptance is

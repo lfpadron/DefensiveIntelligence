@@ -1,4 +1,5 @@
 """UX-001: one session-owned match selection for every Streamlit section."""
+from .navigation_labels import section_label
 from datetime import date
 import json
 
@@ -30,7 +31,7 @@ def render_selected_match(match, manifest, root):
     """Use catalog and already-cached small match metadata, without fetching data."""
     with st.sidebar:
         st.divider()
-        st.markdown("**Selected match:**")
+        st.markdown('**'+section_label('SB.2')+'**')
         if match is None:
             st.write("No match selected")
             return

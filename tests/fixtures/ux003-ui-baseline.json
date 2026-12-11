@@ -1,0 +1,22 @@
+{
+  "commit": "b360eb7ec316f11b7cd9cc0ad6ae9eab51c78dba",
+  "normalization": "Only navigation formatting/imports and literal section headings; every other AST node retained",
+  "behavioral_sha256": {
+    "app_ui": "5f376784a350ecf954d106e48783b2b70d0e6bd5b077a5d1d4f8ced4ca661ff7",
+    "breakdown_ui": "e69906feaa4be2b66b92886e354b758f942dc47f853b2fec540939ef2ddac74d",
+    "contextual_ui": "499a653a80c60c6437e7913ac752104c6bc4e5e7a06d70ede45f0bf6635da47b",
+    "intelligence_ui": "7c5a0687c363487b4d6283274fd0eafd857f181a893fdcddc66f45b6798355c7",
+    "match_ui": "a253e285e645d09ae0c4820f76d8ec1f3dd6add4d4e6c967a9483f3a6127a218",
+    "moment_picker": "f9b1d3088affc71055acdbc25da0dff8590cf8471ab2b47b0858aaf0d02fbfbb",
+    "pose_explorer_ui": "6172e7fb440c8ebaef7a4c751b17fad59672d1f72bbea2daf589526fe1ef265a",
+    "pose_ui": "9e062e4012c8d4ea0aace766b005538cb6780be7ddb84e557ae1f8293a594164",
+    "quality_ui": "fc3f8369564674a383af56f527baf64b5b65cc9c3aac0347c5fe69610f80e980",
+    "readiness_ui": "c886bedd259d0f70849ba6d88b72af22b94983b5f1be3fc2659ad45619d9f48d",
+    "recovery_ui": "58fddeeec8a9d218f07460117ef3afb720ff488907abd09268fbc203e089c531",
+    "replay_ui": "ca1539ea85d721b48d805b24d1ad94be2984db2d4f4b0eab6b53814a5b3bbbb7",
+    "shape_ui": "1b972fc8cfb233ffde884ebaeb4ff07cf4e3abe5a2230e6df9548d5b97b37760",
+    "tactical_ui": "42444df8acd318cfa33ea99df5621e0dc0b1b958be5410f0223c43121fe290fe",
+    "tracking_ui": "45d4804866b7e2032f1ddd0d2243ab16bb767d781887f149658773e26faadb9a",
+    "workbench_ui": "21f333b6a88f52b1fda67f99653d9988c55238a304d4a4527ba3061d8177d57e"
+  }
+}

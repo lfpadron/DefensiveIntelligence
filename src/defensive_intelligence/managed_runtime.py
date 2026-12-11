@@ -86,10 +86,10 @@ class ManagedReadinessRuntime(ReadinessRuntime):
     def prepare(self,selection):
         from .episode_selection import parse_selection
         selected=parse_selection(selection)
-        if self._window_token!=selected.token:
-            self.states.clear(); self.geometry.clear(); self._window_token=selected.token
         # Inspect indexed descriptors before materializing source observations.
         from .readiness_runtime import window_details
-        rows,_=window_details(self.pose,selection)
+        rows,_=window_details(self.pose,selected)
         if len(rows)>5000: raise ValueError('Selected readiness window exceeds 5000 observations; choose a shorter interval')
-        return super().prepare(selection)
+        if self._window_token!=selected.token:
+            self.states.clear(); self.geometry.clear(); self._window_token=selected.token
+        return super().prepare(selected)
