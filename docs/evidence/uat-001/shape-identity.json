@@ -1,0 +1,82 @@
+{
+  "key": "2cb038be6be552d3171ca03f8f35a19a4107c5e3b227e4ed30e0862d120dbf74",
+  "exists": true,
+  "manifest": {
+    "identity": {
+      "version": "1.0.0",
+      "match_id": "1925299",
+      "sources": {
+        "match": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "git_blob_sha1": "62b69aba5be11f795ccdbcf65c6d07f662832b66",
+          "size_bytes": 28396,
+          "sha256": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2"
+        },
+        "tracking": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "git_blob_sha1": "6889be6095e51fc9f8754dee3d567d362a15dd7e",
+          "size_bytes": 97091519,
+          "sha256": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9"
+        },
+        "events": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "git_blob_sha1": "09f226d38a3d9955d38ec32529a24c30c7958d22",
+          "size_bytes": 5043601,
+          "sha256": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3"
+        },
+        "phases": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "git_blob_sha1": "20c06b378f9a7181ab0e02de7c4a37779316386a",
+          "size_bytes": 131104,
+          "sha256": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274"
+        }
+      },
+      "selection": {
+        "match_id": "1925299",
+        "period": 1,
+        "phase_id": 4,
+        "frame_domain": "xy",
+        "start_frame": 281,
+        "end_frame": 435,
+        "start_timestamp": "00:27.1",
+        "end_timestamp": "00:42.5",
+        "seconds_before": 2,
+        "seconds_after": 3
+      },
+      "configuration": {
+        "team_mode": "Phase defending team",
+        "team_id": null
+      },
+      "populations": [
+        "full_team",
+        "outfield",
+        "detected_full_team",
+        "detected_outfield"
+      ],
+      "implementation": {
+        "shape_contracts.py": "1b60d5b180c21fb75e387a839d68f7e2bdb549a324ebddbd916b6a6f66d6d633",
+        "shape_geometry.py": "efbe2c3055c2425a84f76884e1eb160fa2960fbece660ac9f8ca2ab56a071fee",
+        "shape_population.py": "b2ae2c8fab590916b5dd27ae08740059692bf2c4d2ce0c32abcd0403ad5db795",
+        "shape_quality.py": "f1917c9e35f5d938c383d9ef7c09c012530666df6df806fa7262e812af660437",
+        "shape_summaries.py": "971c574ba72874b62beb3aa4ea4f294424d712a6eb03177528b8104c1b1890a3",
+        "shape_temporal.py": "0cd1bb0fd9ae80e1479287fcc7e2e3bc47b3edbf6ada049910e151f236aff673",
+        "shape_runtime.py": "cd335e368142da275ba6496918bd544127bbfc2cfd83cfcfb30f361e1b843581",
+        "episode_selection.py": "a39375b3656693d56defbbf2afa25b4b1d534a0932545590a2014401f134e652",
+        "episode_runtime.py": "7982e6dac39c03b8e0e4b23014d6e9c20ba4ca4fa28c51eb4697e4af71587ee0",
+        "replay_engine.py": "d553c941cc4a2e35957f28c7274362c4f40cc621f3178a2a1fc9d79cba1815ac",
+        "replay_context.py": "ba12d6559e9d67141e3f30a7f387d4fcd63b6caa75a522fb965d9bab72a649ff",
+        "contextual_contracts.py": "54fdf7b1cb109ecedfa2d3d70f73dddd64c6281a77ad4e7f23edabdb1d7232e8",
+        "replay_index.py": "92ee392794869a795408be3d0c01393b57ecb8de79d6aeb882efdd72ecdd8c8b"
+      }
+    },
+    "complete": true,
+    "sha256": "667307f602a9edf9a788b739f15f17bcd44423e5a354f3d2720318517759c6c8"
+  },
+  "actual_sha256": "667307f602a9edf9a788b739f15f17bcd44423e5a354f3d2720318517759c6c8",
+  "actual_analyzed_team": 1802,
+  "implementation_matches": true
+}

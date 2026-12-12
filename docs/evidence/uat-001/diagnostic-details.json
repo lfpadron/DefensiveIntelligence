@@ -1,0 +1,420 @@
+{
+  "79": [
+    {
+      "type": "dataframe",
+      "alt": "Recovery states, original clock times, stability and independent censoring reasons",
+      "columns": [
+        {
+          "name": "candidate_id",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "first_return_seconds",
+          "type": "double"
+        },
+        {
+          "name": "confirmation_seconds",
+          "type": "null"
+        },
+        {
+          "name": "stability_seconds",
+          "type": "double"
+        },
+        {
+          "name": "censoring",
+          "type": "list<item: string>"
+        }
+      ],
+      "selected_rows": [
+        [
+          "dbc-4aa6770cf81071d0",
+          "RETURN_OBSERVED_NOT_CONFIRMED",
+          31.3,
+          null,
+          0.1,
+          []
+        ],
+        [
+          "dbc-a27234ef0646f746",
+          "CENSORED_BY_SELECTION_LIMIT",
+          null,
+          null,
+          null,
+          [
+            "CENSORED_BY_SELECTION_LIMIT"
+          ]
+        ]
+      ],
+      "preview_complete": true
+    },
+    {
+      "type": "json",
+      "body": {
+        "summary": {
+          "status": "RETURN_OBSERVED_NOT_CONFIRMED",
+          "censoring": [],
+          "first_return_index": 62,
+          "first_return_us": 31300000,
+          "confirmation_index": null,
+          "confirmation_us": null,
+          "first_return_crossing_uncertain": false,
+          "onset_uncertain": true,
+          "stability_seconds": 0.1,
+          "subsequent_excursions": 1,
+          "reentries": 0,
+          "available_records": 50,
+          "evaluable_records": 50,
+          "coverage": 1.0,
+          "coverage_denominator": 50,
+          "composition_conditioned": false,
+          "interpretation": "Geometric criterion only; tactical recovery not established",
+          "seconds_from_onset_to_first_return": 4.2,
+          "seconds_from_candidate_confirmation_to_first_return": 3.7,
+          "seconds_from_representative_peak_to_first_return": 2.7,
+          "seconds_from_candidate_end_to_first_return": 2.3,
+          "seconds_to_confirmed_stability": null,
+          "post_confirmation_stability_seconds": null
+        },
+        "window": {
+          "applicable": true,
+          "anchor_index": 35,
+          "start_us": 28600000,
+          "requested_end_us": 33600000,
+          "effective_end_us": 33600000,
+          "requested_seconds": 5.0,
+          "effective_seconds": 5.0,
+          "authorized_start_us": 25100000,
+          "authorized_end_us": 45500000,
+          "censoring": [],
+          "requested_slots": 50,
+          "effective_slots": 50,
+          "extra_requested_us": 0
+        }
+      }
+    }
+  ],
+  "80": [
+    {
+      "type": "dataframe",
+      "alt": "Recovery states, original clock times, stability and independent censoring reasons",
+      "columns": [
+        {
+          "name": "candidate_id",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "first_return_seconds",
+          "type": "double"
+        },
+        {
+          "name": "confirmation_seconds",
+          "type": "null"
+        },
+        {
+          "name": "stability_seconds",
+          "type": "double"
+        },
+        {
+          "name": "censoring",
+          "type": "list<item: string>"
+        }
+      ],
+      "selected_rows": [
+        [
+          "dbc-4aa6770cf81071d0",
+          "RETURN_OBSERVED_NOT_CONFIRMED",
+          31.3,
+          null,
+          0.1,
+          []
+        ],
+        [
+          "dbc-a27234ef0646f746",
+          "CENSORED_BY_SELECTION_LIMIT",
+          null,
+          null,
+          null,
+          [
+            "CENSORED_BY_SELECTION_LIMIT"
+          ]
+        ]
+      ],
+      "preview_complete": true
+    },
+    {
+      "type": "json",
+      "body": {
+        "summary": {
+          "status": "CENSORED_BY_SELECTION_LIMIT",
+          "censoring": [
+            "CENSORED_BY_SELECTION_LIMIT"
+          ],
+          "first_return_index": null,
+          "first_return_us": null,
+          "confirmation_index": null,
+          "confirmation_us": null,
+          "first_return_crossing_uncertain": null,
+          "onset_uncertain": false,
+          "stability_seconds": null,
+          "subsequent_excursions": 0,
+          "reentries": 0,
+          "available_records": 48,
+          "evaluable_records": 48,
+          "coverage": 1.0,
+          "coverage_denominator": 48,
+          "composition_conditioned": false,
+          "interpretation": "Geometric criterion only; tactical recovery not established",
+          "seconds_from_onset_to_first_return": null,
+          "seconds_from_candidate_confirmation_to_first_return": null,
+          "seconds_from_representative_peak_to_first_return": null,
+          "seconds_from_candidate_end_to_first_return": null,
+          "seconds_to_confirmed_stability": null,
+          "post_confirmation_stability_seconds": null
+        },
+        "window": {
+          "applicable": true,
+          "anchor_index": 156,
+          "start_us": 40700000,
+          "requested_end_us": 45700000,
+          "effective_end_us": 45500000,
+          "requested_seconds": 5.0,
+          "effective_seconds": 4.8,
+          "authorized_start_us": 25100000,
+          "authorized_end_us": 45500000,
+          "censoring": [
+            "CENSORED_BY_SELECTION_LIMIT"
+          ],
+          "requested_slots": 50,
+          "effective_slots": 48,
+          "extra_requested_us": 200000
+        }
+      }
+    }
+  ],
+  "137": [
+    {
+      "type": "dataframe",
+      "alt": "Explicit result identity and compatibility",
+      "columns": [
+        {
+          "name": "engine",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reasons",
+          "type": "string"
+        },
+        {
+          "name": "key",
+          "type": "string"
+        }
+      ],
+      "selected_rows": [
+        [
+          "shape",
+          "Compatible result available",
+          "",
+          "2cb038be6be552d3171ca03f8f35a19a4107c5e3b227e4ed30e0862d120dbf74"
+        ]
+      ],
+      "preview_complete": true
+    }
+  ],
+  "172": [
+    {
+      "type": "dataframe",
+      "alt": "Incompatible historical results and explicit rejection reasons",
+      "columns": [
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "reasons",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        }
+      ],
+      "selected_rows": [
+        [
+          "2cb038be6be552d3171ca03f8f35a19a4107c5e3b227e4ed30e0862d120dbf74",
+          "Incompatible result",
+          "[\"No authorized temporal intersection\", \"Official episode identity differs\"]",
+          null
+        ]
+      ],
+      "preview_complete": true
+    },
+    {
+      "type": "dataframe",
+      "alt": "Independent availability and compatibility of four dimensions",
+      "columns": [
+        {
+          "name": "dimension",
+          "type": "string"
+        },
+        {
+          "name": "availability",
+          "type": "string"
+        },
+        {
+          "name": "identity",
+          "type": "string"
+        },
+        {
+          "name": "context",
+          "type": "string"
+        }
+      ],
+      "selected_rows": [
+        [
+          "Shape",
+          "Compatible result available",
+          "2cb038be6be552d3171ca03f8f35a19a4107c5e3b227e4ed30e0862d120dbf74",
+          ""
+        ]
+      ],
+      "preview_complete": true
+    },
+    {
+      "type": "dataframe",
+      "alt": "Independent indicator evidence and original reference anchors",
+      "columns": [
+        {
+          "name": "indicator",
+          "type": "string"
+        },
+        {
+          "name": "candidate_id",
+          "type": "string"
+        },
+        {
+          "name": "source_key",
+          "type": "string"
+        },
+        {
+          "name": "population",
+          "type": "string"
+        },
+        {
+          "name": "coverage",
+          "type": "double"
+        },
+        {
+          "name": "composition_conditioned",
+          "type": "bool"
+        },
+        {
+          "name": "warnings",
+          "type": "string"
+        },
+        {
+          "name": "censoring",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ],
+      "selected_rows": [
+        [
+          "ball_centroid",
+          "dbc-a27234ef0646f746",
+          "f44726194d69de625490c020a1177dab6afa9a543c3925c7cb64edc67cf63097",
+          "outfield",
+          1.0,
+          false,
+          "[\"Extrapolated player positions included\", \"Event endpoint clock conflict; frame association retained with uncertainty\"]",
+          "[\"CENSORED_BY_SELECTION_LIMIT\"]",
+          "RETURN_OBSERVED_NOT_CONFIRMED"
+        ],
+        [
+          "ball_nearest",
+          "dbc-a27234ef0646f746",
+          "f44726194d69de625490c020a1177dab6afa9a543c3925c7cb64edc67cf63097",
+          "outfield",
+          1.0,
+          false,
+          "[\"Extrapolated player positions included\", \"Event endpoint clock conflict; frame association retained with uncertainty\"]",
+          "[\"CENSORED_BY_SELECTION_LIMIT\"]",
+          "CENSORED_BY_SELECTION_LIMIT"
+        ]
+      ],
+      "preview_complete": true
+    }
+  ],
+  "192": [
+    {
+      "type": "json",
+      "body": {
+        "stage_a": {
+          "expected_frames": 309,
+          "observed_frames": 309,
+          "expected_joint_observations": 143637,
+          "observed_joint_observations": 143637,
+          "declared_phase_index": 406,
+          "observed_phase_indices": [
+            397
+          ],
+          "approved": true
+        }
+      }
+    },
+    {
+      "type": "dataframe",
+      "alt": null,
+      "columns": [
+        {
+          "name": "rule",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "impact",
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "type": "int64"
+        },
+        {
+          "name": "examples",
+          "type": "string"
+        }
+      ],
+      "selected_rows": [
+        [
+          "sample_phase_reference_difference",
+          "WARNING",
+          "CONTEXTUAL",
+          1,
+          "[{\"declared\": 406, \"observed\": [397]}]"
+        ]
+      ],
+      "preview_complete": true
+    }
+  ]
+}

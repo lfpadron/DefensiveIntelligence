@@ -17,6 +17,7 @@ data/
 *.csv
 !tests/fixtures/*.csv
 !docs/ui-navigation-inventory.csv
+!docs/uat-001-findings.csv
 .DS_Store
 .uv-cache/
 *.log

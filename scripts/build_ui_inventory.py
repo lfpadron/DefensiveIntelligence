@@ -29,6 +29,7 @@ VIEW = {
     'replay_ui': 'F2.1', 'pose_explorer_ui': 'F2.2', 'tactical_ui': 'F2.3',
     'shape_ui': 'F3.1', 'breakdown_ui': 'F3.2', 'recovery_ui': 'F3.3',
     'readiness_ui': 'F3.4', 'intelligence_ui': 'F3.5A', 'workbench_ui': 'F3.5B',
+    'evidence_ui': 'SH.EVIDENCE',
     'app_ui': 'SH.NAV', 'match_ui': 'SH.MATCH', 'episode_ui': 'SH.EPISODE', 'moment_picker': 'F2.M',
 }
 SHARED = {
@@ -36,6 +37,7 @@ SHARED = {
     'SH.MATCH': (None, 'Select match', ['F1', 'F2', 'F3', 'NAV.4']),
     'SH.DATA': (None, 'Dataset to inspect', ['F1.E', 'F1.1']),
     'SH.EPISODE': ('F2', 'Shared episode', ['F2.1', 'F2.2']),
+    'SH.EVIDENCE': ('F3', 'Historical result decisions', ['F3.5A', 'F3.5B']),
 }
 PREREQUISITES = {
     'F1.C': 'Cached source catalog; match selection is optional.',
@@ -59,6 +61,7 @@ PREREQUISITES = {
     'SH.MATCH': 'Cached match catalog. The sole selected_match_id is shared by all views.',
     'SH.DATA': 'Data Explorer or Data Integrity active; available kinds come from source catalog and local files.',
     'SH.EPISODE': 'Replay/Pose model open and shared episode compatible with original frame domain and period.',
+    'SH.EVIDENCE': 'F3.5A.7 or Workbench sidebar SB.4. List for preliminary decisions. Load for verification of selected identities.',
     'SB.1': 'Always displayed.', 'SB.2': 'Always displayed; No match selected is valid.',
     'SB.3': 'A match is selected.', 'SB.4': 'Tactical Workbench active with an open episode.',
     'NAV.4': 'Existing placeholder only. No scientific evaluation functionality is implemented here.',
@@ -373,6 +376,9 @@ def build():
                 source_function=func,source_call=ast.get_source_segment(source,n),
                 verification_status=status,verification_note=gate_note or 'Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API.',
                 ui_observed=False,ui_exercised=False)
+            if label_text in ('Select breakdown candidate', 'Breakdown candidates', 'Displayed recovery candidate',
+                              'Episode candidate context', 'Fingerprint candidate', 'Displayed candidate'):
+                row['display_rule'] += ' — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta.'
             controls.append(row)
 
         def calls(expr,env,ctx,func,section,sidebar,form):
@@ -475,10 +481,11 @@ def build():
         row['prefix_location']='Documentation only: identity-sensitive widget label retained' if ident in DOCUMENT_ONLY else 'Existing navigation option / functional section'
         if ident in {'F1.2.2','F1.3.1','F1.3.2','F1.3.3','F1.3.4'}:
             row['verification_status']='NOT_VERIFIED'
-    inventory=dict(schema_version='1.0',increment='FIX-001 (UX-003 inventory update)',baseline='b360eb7',encoding='UTF-8',
+    inventory=dict(schema_version='1.0',increment='UX-004',baseline='bd7b06a',encoding='UTF-8',
         scope='Implemented application only; Scientific Evaluation is a placeholder',
         navigation=navigation,controls=controls)
-    for logical in ('docs/evidence/ux-003/ui-observations.json', 'docs/evidence/fix-001/ui-observations.json'):
+    for logical in ('docs/evidence/ux-003/ui-observations.json', 'docs/evidence/fix-001/ui-observations.json',
+                    'docs/evidence/ux-004/ui-observations.json'):
         evidence_path=PROJECT/logical
         if not evidence_path.is_file():continue
         evidence=json.loads(evidence_path.read_text(encoding='utf-8'))
@@ -514,8 +521,11 @@ def export_markdown(inventory, folder):
     def cell(value):
         text=json.dumps(value,ensure_ascii=False) if isinstance(value,(list,dict)) else str(value or '—')
         return text.replace('|','\\|').replace('\n','<br>')
-    lines=['# UX-003 — Implemented UI navigation and controls','',
-        'Baseline: `b360eb7` (809 approved tests). Presentation-only increment, 2026-12-10.',
+    lines=['# UX-004 — Implemented UI navigation and controls','',
+        'Based on `bd7b06a` with 853 existing tests. Updated 2026-12-11.',
+        'See the [V03 validation delta](ux-004-validation-delta.csv) and [UX-004 results](../results-UX-004.md) '
+        'for current candidate labels, player availability, listing decisions, sharing and SCI-008. '
+        'Earlier observations retain their original scope.',
         'This inventory describes actual Streamlit controls, not the development roadmap. '
         'See [manual validation](ui-manual-validation-reference.md), [automation reference](ui-automation-reference.md) '
         'and [results](../results-UX-003.md).','',
@@ -565,7 +575,7 @@ def export_markdown(inventory, folder):
                 if field in ('control_id','source_call'):continue
                 lines.append('| '+field.replace('_',' ')+' | '+cell(value)+' |')
             lines+=['','<details><summary>Exact source call</summary>','','```python',row['source_call'],'```','','</details>','']
-    (folder/'ui-navigation-inventory.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (folder/'ui-navigation-inventory.md').write_text('\n'.join(lines).rstrip()+'\n',encoding='utf-8')
 
 
 if __name__=='__main__':

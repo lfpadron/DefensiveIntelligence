@@ -12,6 +12,7 @@ from .episode_exports import export_episodes
 from .episode_filters import QUICK_FILTERS, SORTS, default_filters, filtered_catalog, quick_counts, page_rows, neighbor
 from .episode_runtime import EpisodeCatalog, window_details, digest
 from .episode_selection import publish_episode, clear_episode
+from .guided_ui import sharing_note
 from .replay_playback import Playback
 
 VIEW = 'Tactical Episode Explorer — F2.3'
@@ -250,6 +251,8 @@ def render_tactical(mid, manifest, tree, root):
         st.button('Clear episode selection', on_click=clear, args=(mid,))
     if row is not None:
         render_summary(runtime, state, row)
+    else:
+        st.caption('No local episode selected. ' + sharing_note(None, st.session_state.get('_episode_selections', {}).get(mid)))
     export_signature = digest(dict(filters=config, selected=state['selected'], before=state['before'],
                                    after=state['after'], windows=state['windows']))
     if state.get('export_signature') != export_signature: state['exports'] = None
@@ -289,6 +292,13 @@ def render_summary(runtime, state, row):
                 key=f'episode_custom_{runtime.mid}_{field}', persist_state='session') if choice == 'Custom' else float(choice)
             state[field] = seconds
             if previous != seconds: state['windows'] = {}; state['exports'] = None
+    local = selection_for_episode(row, state['before'], state['after']) if row['selectable'] else None
+    shared = st.session_state.get('_episode_selections', {}).get(runtime.mid)
+    st.info(f"Selected locally · {row['episode_id']} · before/after {state['before']:g}/{state['after']:g}s. "
+            + sharing_note(local, shared))
+    if local:
+        st.caption('Select episode and margin edits stay local. Open in Match Replay, Open Defensive Episode Intelligence '
+                   'or Open Tactical Workbench publishes this selection. Previous episode and Next episode also share their selection.')
     requested_duration = f'{row["duration_seconds"]+state["before"]+state["after"]:g}' if row['duration_seconds'] is not None else 'unknown'
     st.caption(f'Requested window: {requested_duration} s. Indexed limits still apply (XY 6001 / pose 1501 records); no preview truncation.')
     timeline = selected_timeline(row, runtime.events, runtime.reports, state['before'], state['after'])

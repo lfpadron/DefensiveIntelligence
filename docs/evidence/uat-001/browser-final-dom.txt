@@ -1,0 +1,168 @@
+- log
+- log
+- link "Skip to main content":
+  - /url: "#stMain"
+- region "Sidebar":
+  - heading "SB.1 · Data settings" [level=2]
+  - code: DATA
+  - paragraph: Override this path with the DI_DATA_DIR environment variable.
+  - button "Refresh online catalog":
+    - paragraph: Refresh online catalog
+  - paragraph: Data stays local. No automatic tracking or Body Pose downloads.
+  - paragraph:
+    - link "Official dataset":
+      - /url: https://github.com/SkillCorner/opendata
+  - paragraph: Select match
+  - combobox "Select match": 2024-12-21 · Brisbane FC vs Perth Glory [1925299]
+  - button "Clear value":
+  - button "Open":
+  - separator
+  - paragraph:
+    - strong: "SB.2 · Selected match:"
+  - paragraph: Brisbane Roar FC 0 – Perth Glory Football Club 1
+  - paragraph: December 21, 2024
+  - paragraph: "Match ID: 1925299"
+  - generic "SB.3 · Resource settings":
+    - generic: keyboard_arrow_right
+    - paragraph: SB.3 · Resource settings
+  - paragraph: Workspace
+  - radiogroup "Workspace":
+    - radio "F1 · Data Quality Inspector":
+      - paragraph: F1 · Data Quality Inspector
+    - radio "F2 · Match Replay, Body Pose & Tactical Explorer":
+      - paragraph: F2 · Match Replay, Body Pose & Tactical Explorer
+    - radio "F3 · Defensive Intelligence" [checked]:
+      - paragraph: F3 · Defensive Intelligence
+    - radio "NAV.4 · Scientific Evaluation":
+      - paragraph: NAV.4 · Scientific Evaluation
+  - paragraph: Defensive view
+  - radiogroup "Defensive view":
+    - radio "F3.1 · Defensive Shape":
+      - paragraph: F3.1 · Defensive Shape
+    - radio "F3.2 · Defensive Breakdown":
+      - paragraph: F3.2 · Defensive Breakdown
+    - radio "F3.3 · Defensive Recovery":
+      - paragraph: F3.3 · Defensive Recovery
+    - radio "F3.4 · Defensive Readiness":
+      - paragraph: F3.4 · Defensive Readiness
+    - radio "F3.5A · Defensive Episode Intelligence":
+      - paragraph: F3.5A · Defensive Episode Intelligence
+    - radio "F3.5B · Tactical Workbench" [checked]:
+      - paragraph: F3.5B · Tactical Workbench
+  - button "Open selected Workbench episode":
+    - paragraph: Open selected Workbench episode
+  - button "Return to origin":
+    - generic "Return to origin":
+      - paragraph: Return to origin
+  - button "Open episode evidence":
+    - generic "Open episode evidence":
+      - paragraph: Open episode evidence
+  - button "Open Readiness controls":
+    - generic "Open Readiness controls":
+      - paragraph: Open Readiness controls
+  - generic "SB.4 · Sources and executed results":
+    - generic: keyboard_arrow_right
+    - paragraph: SB.4 · Sources and executed results
+- banner:
+  - button "Expand sidebar":
+    - generic: keyboard_double_arrow_right
+  - button "Deploy":
+    - generic: Deploy
+  - button "Main menu":
+- main:
+  - heading "F3.5B · Tactical Workbench" [level=3]:
+    - text: F3.5B · Tactical Workbench
+    - link "Link to heading":
+      - /url: "#f3-5-b-tactical-workbench"
+  - paragraph: Match 1925299 · period 1 · phase 4 · margins 2/3s · candidate None
+  - paragraph: Key moment
+  - combobox "Key moment": Manual source time
+  - button "Clear value":
+  - button "Open":
+  - paragraph: Perspective
+  - radiogroup "Perspective":
+    - radio "F3.5B.1 · Tactical View" [checked]:
+      - paragraph: F3.5B.1 · Tactical View
+    - radio "F3.5B.2 · Orientation View":
+      - paragraph: F3.5B.2 · Orientation View
+    - radio "F3.5B.3 · Regional Pose View":
+      - paragraph: F3.5B.3 · Regional Pose View
+    - radio "F3.5B.4 · Individual Analysis":
+      - paragraph: F3.5B.4 · Individual Analysis
+  - generic "F3.5B.6 · Player, region and visual layers":
+    - generic: keyboard_arrow_right
+    - paragraph: F3.5B.6 · Player, region and visual layers
+  - generic: Players
+  - button:
+  - generic: Ball
+  - button:
+  - generic: Centroid
+  - button:
+  - generic: Convex hull
+  - button:
+  - generic: Bounding rectangle
+  - button:
+  - generic: shoulder
+  - button:
+  - generic: hip
+  - button:
+  - generic: axis
+  - button:
+  - generic: front
+  - button:
+  - generic: Player movement
+  - button:
+  - generic: Ball direction
+  - button:
+  - figure "Tactical View at the requested original clock; no interpolated observations":
+    - toolbar:
+      - button "Download plot as a PNG":
+      - button "Zoom":
+      - button "Pan":
+      - button "Box Select":
+      - button "Zoom in":
+      - button "Zoom out":
+      - button "Autoscale":
+      - button "Reset axes":
+      - button "Fullscreen":
+  - paragraph: "Requested 25.100s · XY: Source-exclusive frame / frame 261 / effective 25.1 · POSE: Unavailable observation / frame None / effective unavailable"
+  - paragraph: "Active region (source metres): (-14.782608695652172, -28.66087009595788, 13.043478260869563, -12.139130965523098)"
+  - button "Start":
+    - paragraph: Start
+  - button "Previous frame":
+    - paragraph: Previous frame
+  - button "Play":
+    - paragraph: Play
+  - button "Pause":
+    - paragraph: Pause
+  - button "Next frame":
+    - paragraph: Next frame
+  - button "End":
+    - paragraph: End
+  - paragraph: Playback speed
+  - combobox "Playback speed": "1.0"
+  - button "Open":
+  - paragraph: Shared timeline (seconds)
+  - button "Help for Shared timeline (seconds)":
+  - group "Shared timeline (seconds)":
+    - slider "Shared timeline (seconds) Shared timeline (seconds)": "25.1"
+    - paragraph: "25.10"
+    - paragraph: "25.10"
+    - paragraph: "45.50"
+  - button "Previous key moment":
+    - paragraph: Previous key moment
+  - button "Next key moment":
+    - paragraph: Next key moment
+  - button "Go to selected key moment":
+    - paragraph: Go to selected key moment
+  - button "Bookmark original frame":
+    - paragraph: Bookmark original frame
+  - paragraph: Paused · source step 0.1s · measured server updates 0.00/s · skipped nominal slots 0. Browser paint FPS is separate; missing source slots are never filled.
+  - generic "F3.5B.7 · Observation quality":
+    - generic: keyboard_arrow_right
+    - paragraph: F3.5B.7 · Observation quality
+  - switch "Show contextual analytics"
+  - paragraph: Show contextual analytics
+  - generic "Workbench exports and measurements":
+    - generic: keyboard_arrow_right
+    - paragraph: Workbench exports and measurements

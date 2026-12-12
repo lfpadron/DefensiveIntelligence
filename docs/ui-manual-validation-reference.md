@@ -1,11 +1,133 @@
-# UX-003 — Manual validation reference
+# UX-004 — Manual validation reference
 
-Date: 2026-12-10. Application baseline: `b360eb7`; labels are the UX-003 increment.
+Updated 2026-12-11 from application baseline `bd7b06a`. UX-004 builds on UX-003 and FIX-001.
+Earlier coverage statements below describe their original checks. For the current scope see
+[UX-004 results](../results-UX-004.md), the [V03 test delta](ux-004-validation-delta.csv),
+[browser observations](evidence/ux-004/ui-observations.json) [server route](evidence/ux-004/api-route.json) and [direct Workbench route](evidence/ux-004/api-workbench-direct.json).
 Use the existing local match **1925299**. No sporting downloads, index preparation,
 new analytical runs or scientific experiments are part of these instructions.
 The [inventory](ui-navigation-inventory.md) gives every control's ID, exact source,
 range, default, conditional visibility, existing key and verification status.
 The [automation reference](ui-automation-reference.md) explains readiness and selectors.
+
+## V03 preparation and restoration
+
+Wait for each rerun and check the new heading or notice before continuing.
+Use `Expand sidebar` when needed. In Workbench, the match and navigation controls
+move to the sidebar. Record an unavailable prerequisite and stop the affected case
+if the saved source or result is missing. Keep all human V02 verdicts separate.
+Run T21 before T14–T20. Use R0 again after changing episode or margins.
+
+### R0 — Choose and share the reference episode
+
+1. Choose `Select match` → `2024-12-21 · Brisbane FC vs Perth Glory [1925299]`.
+   In `SB.3 · Resource settings` set `Resource profile` → `Eco`, then
+   `Episode catalog pin` → `Catalog 06 · Official phases · #84b3ca20f03d/b6f0bd038468`.
+   Check the identity suffix. An intentional pin change can release session references.
+2. Choose `Workspace` → `F2 · Match Replay, Body Pose & Tactical Explorer` →
+   `Explorer view` → `F2.3 · Tactical Episode Explorer — F2.3`.
+   Click `Open catalog for Defensive Shape` if the catalog is closed.
+   Use `Reset filters` inside `F2.3.2.1 · Advanced filters (optional)` only if needed.
+3. Under `F2.3.2 · Official SkillCorner Phases` set `Quick filter` → `Defensive transitions (2)`,
+   `Sort episodes` → `Chronology`, `Descending order` off, `Rows per page` → `25`,
+   `Catalog page` → `1`. Set `Select episode` → `Phase 4 · P1 · 00:27.1 · defending_transition`.
+4. In `F2.3.3 · Episode Summary`, set `Seconds before` → `2` and `Seconds after` → `3`.
+   Check `Selected locally`, episode `1925299:p1:phase4:row5`, XY [281, 435),
+   00:27.1–00:42.5. The padded interval is [25.1, 45.5) seconds.
+   A fresh session shows `No shared episode available`. Direct F3 navigation explains
+   how to return. Editing these selectors alone leaves any shared interval intact.
+5. Click `Open in Match Replay`. Verify `Shared episode`, phase 4, margins 2/3s
+   and 204 original XY observations. Click `Back to episode catalog` and verify
+   `Published to shared analytical context`. Setting only `Seconds before` to `0`
+   now shows `Shared context differs` with the previous 2/3s. Restore `2`.
+   For direct R1 or R2 entry the corresponding Open button below also publishes the selection.
+   The existing previous/next buttons share their own choices. The F2.M picker opens
+   another interval with its own margins.
+
+### R1 — Inspect and load existing episode results
+
+1. In R0 click `Open Defensive Episode Intelligence`. Verify `F3 · Defensive Intelligence` →
+   `F3.5A · Defensive Episode Intelligence`. Click `Open existing episode evidence`.
+2. Choose `Episode analyzed team` → `Brisbane Roar FC` and `XY population context` →
+   `outfield`. Verify team 1802, the R0 catalog and episode, original bounds and margins.
+   Source revision prefixes are `4340d2745728` for XY, match, events, phases and sample
+   and `a62e1ec1e3b8` for full Pose when present.
+3. Click `List saved episode results`. Expand `F3.5A.7 · Choose executed configurations`.
+   This is a preliminary listing. In `Shape executed result`, `Breakdown executed result`,
+   `Recovery executed result` and `Readiness executed result`, respectively, select
+   `2cb038be6be5`, `e98a877b01ae`, `f44726194d69` and `aaf8d81d94c1`.
+   Compare the full keys with the table below. Leave `Episode candidate context` at `None`.
+4. Click `Load selected episode results`. Read `Load verification` and check all four
+   `Compatible result available` rows. A missing choice leaves compatibility unknown.
+   `Result not found in listed local manifests for this match` applies only to a completed,
+   empty engine listing without discovery issues. Rejected identities show reasons.
+   Verify the load context again after editing controls. Prior evidence keeps its original context.
+5. For T32, use `Open Tactical Episode Explorer`, set 0/3, open the same F3.5A view,
+   list again and choose the same Shape prefix. Expect `Partially compatible result`
+   and `Different interval`. Return to F2.3, set 2/3, select
+   `Phase 50 · P1 · 09:02.8 · defending_transition`, reopen F3.5A and list again.
+   Find the earlier ID in the rejection table. Expect `No authorized temporal intersection`
+   and `Official episode identity differs`. Leave that listing unloaded. Repeat R0 and R1
+   with phase 4 and 2/3. Reselect the four IDs explicitly if the controls were cleared.
+
+### R2 — Enter Workbench with the same evidence
+
+1. Click `Open Tactical Workbench` in the R0 summary or the R1 card. Confirm
+   `F3.5B · Tactical Workbench`, phase 4 and margins 2/3s. Remember the entry view.
+2. Expand sidebar → `SB.4 · Sources and executed results`. Select
+   `Workbench Body Pose source` → `full`. Click `Open existing Pose window`.
+   Choose `Metric population` → `outfield` and click `List existing Workbench results`.
+   Repeat the listing when scope, population or parent identities change.
+3. Use `Shape Workbench result`, `Breakdown Workbench result`, `Recovery Workbench result`
+   and `Readiness Workbench result` with the same four R1 prefixes in that order.
+   Click `Load chosen Workbench evidence`. Check the four load decisions and IDs.
+   Choose A under `Displayed candidate`. Its complete label appears below.
+4. Set `Key moment` → `[Derived] Representative peak · 28.6s · xy 296`.
+   Click `Go to selected key moment`. Check `Requested 28.600s` and
+   `Verified exact association` for XY 296 and Pose 740. Switch `Perspective` →
+   `F3.5B.4 · Individual Analysis`, open `F3.5B.6 · Player, region and visual layers`,
+   then choose `Workbench player` → `Walid Shour · 287934` or `M. Freke · 50999`.
+   Test `Next frame` here for Pose 741 at 28.640s. Restore the key moment and Walid.
+5. Use `Return to origin` to reach the actual entry view. `Back to Tactical Workbench`
+   should retain the compatible episode, candidate, perspective, player and time.
+   After an explicit release, use `Open selected Workbench episode` and repeat steps 2–4.
+
+If `Open Defensive Shape` after a Workbench return shows a configuration change,
+check `Analyzed team mode`. The historical Shape identity uses `Phase defending team`.
+Restoring that mode recovered `Shape panel` without clicking `Calculate defensive shape`.
+A previously retained `User-selected team` can name the same club while using a different configuration.
+
+### Visible checks for P1, P2 and P5
+
+| Candidate | Exact visible option | XY start / last true / first evaluated end |
+|---|---|---|
+| A | `1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0` | 281 / 299 / 300, onset uncertain |
+| B | `1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746` | 395 / 420 / 421 |
+
+From R1, `Open Defensive Breakdown` → `Select breakdown candidate` or
+`Open Defensive Recovery` → `Displayed recovery candidate`. The `Breakdown candidates`
+multiselect belongs to the unsubmitted form. Return via `Back to Defensive Episode Intelligence`.
+Choose `Episode intelligence view` → `F3.5A.4 · Recovery` → `Fingerprint candidate`.
+`Episode candidate context` in F3.5A.7 and `Displayed candidate` in SB.4 also offer `None`.
+Only records already loaded into the current context can supply names and bounds.
+
+For the F2.2 counterpart to R2, after R0 use `Explorer view` →
+`F2.2 · Body Pose Explorer — F2.2`, `Body Pose source` → `full` →
+`Open prepared Body Pose`. Verify 510 observations. Select `F2.2.1 · Player skeleton (3D)`,
+set `Original pose frame` to `740` and click `Go to pose frame`.
+Under `Individual player`, compare `Walid Shour · #8 · 287934` (29/29, detected)
+and `M. Freke · #1 · 50999` (0/29, extrapolated). Both views should report 28.600s.
+`Frame-wide quality` applies to the entire frame. The selected player remains selected
+while stepping within this interval. Opening a new interval can initialize its own player.
+
+For T05/T31, choose `Workspace` → `F1 · Data Quality Inspector` → `Quality view` →
+`F1.4 · Body Pose Quality` → `Body Pose source` → `sample` → `Load saved Body Pose report`.
+Wait for the page to settle and verify the saved report timestamp. Avoid `Analyze Body Pose quality`.
+See the [report incident](../results-UX-004.md) for the additional sample run and restoration.
+Open `F1.4.3 · Body Pose phase and event coverage`. The existing sample issue shows
+declared phase_index 406 and observed 397. Verify `stage_a` in
+`F1.4.1 · Body Pose provenance and validation` and `sample_phase_reference_difference`
+in `F1.4.4 · Anatomical consistency and issues`. Use the index column, independently of phase_key.
 
 ## How to find a control
 
@@ -183,16 +305,15 @@ Main label: `F3 · Defensive Intelligence`. FIX-001 removes the redundant numeri
 ### F3.5A — Obtain compatible results before entering engine panels
 
 Secondary `F3.5A · Defensive Episode Intelligence`.
-With the selected phase 4 and historical pin/margins, click
-`Open existing episode evidence`, then `List saved episode results`.
+Publish phase 4 from R0 using `Open Defensive Episode Intelligence`. Click
+`Open existing episode evidence`. Choose `Brisbane Roar FC` and `outfield` before `List saved episode results`.
 Expand `F3.5A.7 · Choose executed configurations`. Select the four exact identities
 above in `Shape executed result`, `Breakdown executed result`, `Recovery executed result`,
 `Readiness executed result`; search by the 12-character prefix and confirm
 `Compatible result available`. Click `Load selected episode results`.
 
-Set `Episode analyzed team` to the observed `Brisbane Roar FC` and
-`XY population context` to `outfield` (already selected). Do not force-load a
-partially compatible option. The `Episode intelligence view` routes are:
+Verify all four load decisions in the requested context before continuing.
+The following table describes the `Episode intelligence view` routes.
 
 | Exact third-level option | Existing controls / expected result |
 |---|---|
@@ -247,7 +368,7 @@ navigation moves to the sidebar; main heading is
    `Breakdown Workbench result`, `Recovery Workbench result`, `Readiness Workbench result`.
    Click `Load chosen Workbench evidence`. No missing-result calculation is automatic.
 3. Collapse sidebar. `Key moment` → `[Derived] Representative peak · 28.6s · xy 296`;
-   click `Go to selected key moment`. Candidate becomes `dbc-4aa6770cf81071d0`.
+   click `Go to selected key moment`. Check `Displayed candidate` → `1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0`.
    Expected exact association: XY 296 / Pose 740 / 28.6 seconds.
 4. In `Perspective`, visit all four options in order:
    `F3.5B.1 · Tactical View`, `F3.5B.2 · Orientation View`,
@@ -268,7 +389,7 @@ navigation moves to the sidebar; main heading is
 8. Click `Play`; verify the original-source cursor advances, then `Pause`.
    Do not interpret server update rate as browser FPS. The final browser cursor was
    34.560, Pose 889, paused; XY unavailable there is expected.
-9. Sidebar → `Return to origin`; verify the catalog retains phase 4, 2/3 margins.
+9. Sidebar → `Return to origin`. Verify the entry view retains phase 4 and 2/3 margins.
    Click `Back to Tactical Workbench`. Verify candidate, player, Individual Analysis,
    clock and paused state remain compatible. This browser round trip passed.
 

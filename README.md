@@ -416,9 +416,15 @@ An extracted project is initialized on `main`; existing branches keep their name
 The script requires Git and Windows PowerShell. It excludes private files, data,
 and caches, and checks pending history for blocked paths, private-key headers,
 and files of 95 MiB or more. These checks do not detect every possible secret.
-CSV files are allowed only directly under `tests/fixtures/` and at
-`docs/ui-navigation-inventory.csv` (the UI control inventory, not match data).
 It stops if `origin` points elsewhere or the current remote branch needs integration.
+
+CSV files are limited to fixtures directly under `tests/fixtures/` and documentation
+directly under `docs/`. For a new documentation CSV, add its exact filename to
+`docs/.gitignore` (for example, `!/review-notes.csv`) alongside the file. Use only
+letters A–Z or a–z, digits, periods, underscores and hyphens, starting with a letter
+or digit. The script also recognizes exact `!docs/filename.csv` entries in the root
+`.gitignore`. It checks the staged rules and each pending commit's own rules.
+Wildcards cannot authorize documentation CSVs. Keep match data and exports outside Git.
 
 ## Reproducible dependencies
 

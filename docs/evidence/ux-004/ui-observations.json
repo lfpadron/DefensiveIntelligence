@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-11",
+  "match": "1925299",
+  "evidence": "Browser, separate session from api-route.json. Screenshots are representative for each route. No human V03 verdict.",
+  "observations": [
+    {
+      "view": "F1.4",
+      "labels": [
+        "Select match",
+        "Quality view",
+        "Load saved Body Pose report",
+        "F1.4.3 · Body Pose phase and event coverage",
+        "Body Pose source"
+      ],
+      "exercised": [
+        "Select match",
+        "Quality view",
+        "Load saved Body Pose report",
+        "F1.4.3 · Body Pose phase and event coverage"
+      ],
+      "screenshots": [
+        "p5-sample.jpg"
+      ]
+    },
+    {
+      "view": "F2.3",
+      "labels": [
+        "Workspace",
+        "Explorer view",
+        "Episode catalog pin",
+        "Open catalog for Defensive Shape",
+        "Quick filter",
+        "Select episode",
+        "Seconds before",
+        "Seconds after",
+        "Open in Match Replay",
+        "Open Defensive Episode Intelligence",
+        "Sort episodes",
+        "Resource profile"
+      ],
+      "exercised": [
+        "Workspace",
+        "Explorer view",
+        "Episode catalog pin",
+        "Open catalog for Defensive Shape",
+        "Quick filter",
+        "Select episode",
+        "Seconds before",
+        "Seconds after",
+        "Open in Match Replay",
+        "Open Defensive Episode Intelligence"
+      ],
+      "screenshots": [
+        "p4-local.jpg",
+        "p4-shared.jpg",
+        "p4-different.jpg"
+      ]
+    },
+    {
+      "view": "F2.2",
+      "labels": [
+        "Open prepared Body Pose",
+        "Original pose frame",
+        "Go to pose frame",
+        "Individual player",
+        "Back to episode catalog",
+        "Body Pose source",
+        "Pose view"
+      ],
+      "exercised": [
+        "Open prepared Body Pose",
+        "Original pose frame",
+        "Go to pose frame",
+        "Individual player",
+        "Back to episode catalog"
+      ],
+      "screenshots": [
+        "p2-walid.jpg",
+        "p2-freke.jpg"
+      ]
+    },
+    {
+      "view": "F3.5A",
+      "labels": [
+        "Open existing episode evidence",
+        "List saved episode results",
+        "F3.5A.7 · Choose executed configurations",
+        "Shape executed result",
+        "Breakdown executed result",
+        "Recovery executed result",
+        "Readiness executed result",
+        "Load selected episode results",
+        "Open Defensive Breakdown",
+        "Open Tactical Episode Explorer",
+        "Open Tactical Workbench",
+        "Episode analyzed team",
+        "XY population context"
+      ],
+      "exercised": [
+        "Open existing episode evidence",
+        "List saved episode results",
+        "F3.5A.7 · Choose executed configurations",
+        "Shape executed result",
+        "Breakdown executed result",
+        "Recovery executed result",
+        "Readiness executed result",
+        "Load selected episode results",
+        "Open Defensive Breakdown",
+        "Open Tactical Episode Explorer",
+        "Open Tactical Workbench"
+      ],
+      "screenshots": [
+        "p3-listing.jpg",
+        "p3-loaded.jpg",
+        "p3-partial.jpg",
+        "p3-rejection.jpg"
+      ]
+    },
+    {
+      "view": "F3.2",
+      "labels": [
+        "Select breakdown candidate",
+        "Back to Defensive Episode Intelligence"
+      ],
+      "exercised": [
+        "Select breakdown candidate",
+        "Back to Defensive Episode Intelligence"
+      ],
+      "screenshots": [
+        "p1-candidates.jpg"
+      ]
+    },
+    {
+      "view": "F3.5B",
+      "labels": [
+        "Key moment",
+        "Go to selected key moment",
+        "Perspective",
+        "F3.5B.6 · Player, region and visual layers",
+        "Workbench player",
+        "Return to origin",
+        "SB.4 · Sources and executed results"
+      ],
+      "exercised": [
+        "Key moment",
+        "Go to selected key moment",
+        "Perspective",
+        "F3.5B.6 · Player, region and visual layers",
+        "Workbench player",
+        "Return to origin"
+      ],
+      "screenshots": [
+        "p2-workbench-walid.jpg",
+        "p2-workbench-freke.jpg"
+      ]
+    }
+  ],
+  "scope_note": "F1.4.3 was also observed before the additional sample quality run. The stored browser screenshot is from the second pass. See integrity.json and results-UX-004.md for the incident. The active report reference was restored. Other screenshots verify presentation within a selected interval, independently of new-interval initialization."
+}

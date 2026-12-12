@@ -13,6 +13,7 @@ from .recovery_graphics import timeline_figure
 from .recovery_exports import export_recovery
 from .recovery_navigation import publish
 from .episode_selection import parse_selection, publish_episode
+from .guided_ui import candidate_labels, candidate_note
 from .shape_graphics import shape_svg, DEFAULT_LAYERS, LAYERS
 from .shape_ui import open_replay, chart_select
 from .breakdown_navigation import shape_view
@@ -103,7 +104,9 @@ def render_recovery(mid, manifest, tree, root):
     p = f'rcfg_{mid}_{model["epoch"]}_'; st.button('Reset parameters', on_click=reset, args=(mid,), key='recovery_reset')
     ids = [c['candidate_id'] for c in parent['candidates']]
     with st.form(p+'form'):
-        chosen = st.multiselect('Breakdown candidates', ids, default=model.get('selected') or ids[:1], key=p+'candidates', persist_state='session')
+        labels, uncertain = candidate_labels(parent['candidates'])
+        chosen = st.multiselect('Breakdown candidates', ids, default=model.get('selected') or ids[:1], key=p+'candidates', persist_state='session', format_func=labels.__getitem__)
+        st.caption(candidate_note(None, uncertain) + (' Uncertain onset · ' + ', '.join(k for k in ids if k in uncertain) if uncertain else ''))
         metrics = st.multiselect('Recovery indicators (empty = original triggers)', [t['indicator'] for t in parent['configuration']['thresholds']], key=p+'indicators', persist_state='session')
         cols = st.columns(3)
         with cols[0]: horizon = st.number_input('Search horizon (seconds)', min_value=.1, max_value=600.0, value=5.0, step=1.0, key=p+'horizon', persist_state='session')
@@ -134,7 +137,9 @@ def render_recovery(mid, manifest, tree, root):
         confirmation_seconds=c['summary']['confirmation_us']/1e6 if c['summary']['confirmation_us'] is not None else None,
         stability_seconds=c['summary']['stability_seconds'], censoring=c['summary']['censoring']) for c in result['candidates']],
         hide_index=True, alt='Recovery states, original clock times, stability and independent censoring reasons')
-    chosen_id = st.selectbox('Displayed recovery candidate', [c['candidate_id'] for c in result['candidates']], key='recovery_display_'+result['cache_key'][:12], persist_state='session')
+    labels, uncertain = candidate_labels(result['candidates'])
+    chosen_id = st.selectbox('Displayed recovery candidate', [c['candidate_id'] for c in result['candidates']], key='recovery_display_'+result['cache_key'][:12], persist_state='session', format_func=labels.__getitem__)
+    st.caption(candidate_note(chosen_id, uncertain))
     candidate = next(c for c in result['candidates'] if c['candidate_id'] == chosen_id)
     summary = candidate['summary']
     st.markdown('**'+summary['status']+'**')

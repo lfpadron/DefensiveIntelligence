@@ -1,0 +1,235 @@
+{
+  "workbook": "Defensive_Intelligence_Guion_Validacion_V02_results.xlsx",
+  "sha256": "9d9bd2735454a35df23fc9f40e187cf1c4888e442f81a7b8f8739f2cfd6ce0dc",
+  "counts": {
+    "PASS": 19,
+    "FAIL": 4,
+    "Bloqueada": 12,
+    "Pendiente": 2
+  },
+  "sheet": "Guion de pruebas",
+  "cases": [
+    {
+      "id": "T01",
+      "row": 5,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T02",
+      "row": 6,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T03",
+      "row": 7,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T04",
+      "row": 8,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T05",
+      "row": 9,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T06",
+      "row": 10,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T07",
+      "row": 11,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T08",
+      "row": 12,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T09",
+      "row": 13,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T10",
+      "row": 14,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T11",
+      "row": 15,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T12",
+      "row": 16,
+      "status": "FAIL",
+      "observation": "Clic en \"prepare local pose cache\" y luego en \"open prepared body pose\".  Pero No aparece el esqueleto del jugador. Mensaje amarillo: \"Some players have no available joints\". Varios mensajes: Orange: home / anatomical left · blue: away / anatomical right · purple: anatomical centre. Circle: detected · square: extrapolated · diamond: unknown. Yellow cross: verified independent XY reference. Ball source: Body Pose.\n\nError colours: green ≤ threshold, pink > threshold, grey unavailable. 3D cross: above threshold; diamond: error unavailable. Provider p90 is an estimate, not measured ground truth. No high-error joints are removed.\n\nJoint XY is already in pitch coordinates. Z is relative to the player centroid, not height above grass. Camera presets use pitch axes; they do not estimate body orientation.\n\nNominal data: 25 Hz · measured server updates: 0.00/s · skipped records: 0 · Paused · render submission 7.2 ms. Browser paint rate is separate."
+    },
+    {
+      "id": "T13",
+      "row": 17,
+      "status": "PASS",
+      "observation": "Pues funcionó sin desviaciones encontradas."
+    },
+    {
+      "id": "T14",
+      "row": 18,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T15",
+      "row": 19,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T16",
+      "row": 20,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T17",
+      "row": 21,
+      "status": "FAIL",
+      "observation": "¿Cómo selecciono el episodio: Select breakdown candidate: dbc-4aa6770cf81071d0. ?"
+    },
+    {
+      "id": "T18",
+      "row": 22,
+      "status": "Bloqueada",
+      "observation": null
+    },
+    {
+      "id": "T19",
+      "row": 23,
+      "status": "Bloqueada",
+      "observation": null
+    },
+    {
+      "id": "T20",
+      "row": 24,
+      "status": "Bloqueada",
+      "observation": "FIX-001 pendiente; defecto histórico confirmado por Codex."
+    },
+    {
+      "id": "T21",
+      "row": 25,
+      "status": "FAIL",
+      "observation": "Se alternó entre los dos equipos.  En shape executed result no se encuentra (2cb038be6be5)."
+    },
+    {
+      "id": "T22",
+      "row": 26,
+      "status": "Bloqueada",
+      "observation": "Instrucciones confusas. No se ejecutó."
+    },
+    {
+      "id": "T23",
+      "row": 27,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T24",
+      "row": 28,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T25",
+      "row": 29,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T26",
+      "row": 30,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T27",
+      "row": 31,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T28",
+      "row": 32,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T29",
+      "row": 33,
+      "status": "Bloqueada",
+      "observation": "No se ha seleccionado el episodio."
+    },
+    {
+      "id": "T30",
+      "row": 34,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T31",
+      "row": 35,
+      "status": "FAIL",
+      "observation": "No están listadas las discrepancias 406/397"
+    },
+    {
+      "id": "T32",
+      "row": 36,
+      "status": "Bloqueada",
+      "observation": "No están listadas las discrepancias 406/397"
+    },
+    {
+      "id": "T33",
+      "row": 37,
+      "status": "Pendiente",
+      "observation": null
+    },
+    {
+      "id": "T34",
+      "row": 38,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T35",
+      "row": 39,
+      "status": "Pendiente",
+      "observation": "No ejecutado. Instrucciones confusas"
+    },
+    {
+      "id": "T36",
+      "row": 40,
+      "status": "PASS",
+      "observation": null
+    },
+    {
+      "id": "T37",
+      "row": 41,
+      "status": "PASS",
+      "observation": null
+    }
+  ]
+}

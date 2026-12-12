@@ -1,0 +1,115 @@
+[
+  {
+    "action": "Select match = 2024-12-21 · Brisbane FC vs Perth Glory [1925299]",
+    "seconds": 0.9878554999995686,
+    "status": "ready",
+    "notices": []
+  },
+  {
+    "action": "Episode catalog pin = Catalog 06 · Official phases · #84b3ca20f03d/b6f0bd038468",
+    "seconds": 0.9756780999996408,
+    "status": "ready",
+    "notices": []
+  },
+  {
+    "action": "Workspace = F2 · Match Replay, Body Pose & Tactical Explorer",
+    "seconds": 0.9490873999984615,
+    "status": "ready",
+    "notices": [
+      "Open local replay to see Key moments and select an official interval with 5 seconds before and after."
+    ]
+  },
+  {
+    "action": "Explorer view = F2.3 · Tactical Episode Explorer — F2.3",
+    "seconds": 0.9540190000006987,
+    "status": "ready",
+    "notices": [
+      "Local match metadata and phases are required. Opening verifies local sources once; no download or quality analysis runs."
+    ]
+  },
+  {
+    "action": "Open catalog for Defensive Shape",
+    "seconds": 1.5991162999998778,
+    "status": "ready",
+    "notices": [
+      "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis."
+    ]
+  },
+  {
+    "action": "Select episode = Phase 4 · P1 · 00:27.1 · defending_transition",
+    "seconds": 1.0067936000014015,
+    "status": "ready",
+    "notices": [
+      "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+      "Event temporal association requires review (see original F1.3 statuses)",
+      "possession_team_disagreement_frames: 50",
+      "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+    ]
+  },
+  {
+    "action": "Seconds before = 2",
+    "seconds": 0.9765284000004613,
+    "status": "ready",
+    "notices": [
+      "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+      "Event temporal association requires review (see original F1.3 statuses)",
+      "possession_team_disagreement_frames: 50",
+      "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+    ]
+  },
+  {
+    "action": "Seconds after = 3",
+    "seconds": 0.9776002999988123,
+    "status": "ready",
+    "notices": [
+      "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+      "Event temporal association requires review (see original F1.3 statuses)",
+      "possession_team_disagreement_frames: 50",
+      "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+    ]
+  },
+  {
+    "action": "Workspace = F3 · Defensive Intelligence",
+    "seconds": 1.0127164000004996,
+    "status": "ready",
+    "notices": [
+      "Choose an episode from the catalog, or publish a custom interval above."
+    ]
+  },
+  {
+    "action": "Defensive view = F3.5B · Tactical Workbench",
+    "seconds": 0.9975431999991997,
+    "status": "ready",
+    "notices": [
+      "Select an episode in Tactical Episode Explorer, then open Workbench."
+    ]
+  },
+  {
+    "action": "Workspace = F2 · Match Replay, Body Pose & Tactical Explorer",
+    "seconds": 1.012795600001482,
+    "status": "ready",
+    "notices": [
+      "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+      "Event temporal association requires review (see original F1.3 statuses)",
+      "possession_team_disagreement_frames: 50",
+      "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+    ]
+  },
+  {
+    "action": "Explorer view = F2.3 · Tactical Episode Explorer — F2.3",
+    "seconds": 1.0020145999988017,
+    "status": "ready",
+    "notices": [
+      "No breakdown analysis has been executed in this session. Open Defensive Breakdown to detect candidates or load a saved analysis.",
+      "Event temporal association requires review (see original F1.3 statuses)",
+      "possession_team_disagreement_frames: 50",
+      "Prepared Body Pose source unavailable. This episode remains selectable; no cache is automatically prepared."
+    ]
+  },
+  {
+    "action": "Open Tactical Workbench",
+    "seconds": 2.0008280000001832,
+    "status": "ready",
+    "notices": []
+  }
+]

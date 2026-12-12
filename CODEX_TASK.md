@@ -1,6 +1,24 @@
 # Codex handoff — Defensive Intelligence
 
-## Current authorized scope: FIX-001
+## Current authorized scope: UAT-001 (diagnostic closure)
+
+The user supplied the authoritative V02 results workbook on 2026-12-11.
+Root-cause investigation and documentation only; no production UI/engine corrections.
+See results-UAT-001.md and docs/uat-001-findings.md / .csv plus
+docs/uat-001-manual-validation-reference.md. Human totals remain 19 PASS, 4 FAIL,
+12 blocked, 2 pending. Actual baseline bd7b06a includes FIX-001 and clean F3 titles.
+Current inventory retains all 853 test IDs; latest complete Regression is FIX-001
+853 PASS (2026-12-10). No new Regression was run for this documentation-only increment.
+The normal route preserves shared selection; local catalogue choice alone does not
+publish it. Shape 2cb038be6be5 is listed/compatible in the prescribed context.
+Pose740/Walid has 29 joints; missing-player examples and SCI-008 locations documented.
+T28 requires a Pose perspective before expecting Pose741. FIX-001 handoff rechecked.
+Originals/history/protected 6/7/38 hashes and both protocol bundles remain preserved.
+Owned diagnostic server 8507 is closed. Proposed P1–P5 corrections are NOT implemented.
+Stop and await explicit authorization. No new science, data, cache preparation,
+index rebuild, protocol freeze, F4.2, provider contact or publication.
+
+## Previous authorized scope: FIX-001
 
 Historical Readiness Handoff repair is authorized by the 2026-12-10 attachment.
 The user also explicitly requests display-only cleanup of F3 and its six subviews:

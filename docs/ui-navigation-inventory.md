@@ -1,6 +1,7 @@
-# UX-003 — Implemented UI navigation and controls
+# UX-004 — Implemented UI navigation and controls
 
-Baseline: `b360eb7` (809 approved tests). Presentation-only increment, 2026-12-10.
+Based on `bd7b06a` with 853 existing tests. Updated 2026-12-11.
+See the [V03 validation delta](ux-004-validation-delta.csv) and [UX-004 results](../results-UX-004.md) for current candidate labels, player availability, listing decisions, sharing and SCI-008. Earlier observations retain their original scope.
 This inventory describes actual Streamlit controls, not the development roadmap. See [manual validation](ui-manual-validation-reference.md), [automation reference](ui-automation-reference.md) and [results](../results-UX-003.md).
 
 ## Reading the inventory
@@ -123,7 +124,7 @@ Shared controls have one authoritative row and `applies_to` lists the views. `SH
 | F3.3.6 | F3.3 | Recovery provenance and performance | F3.3.6 · Recovery provenance and performance | functional section | SOURCE_VERIFIED |
 | F3.4.7 | F3.4 | Explicit original frame anchor | F3.4.7 · Explicit original frame anchor | functional section | SOURCE_VERIFIED |
 | F3.4.2.1 | F3.4.2 | Original joint inspection | F3.4.2.1 · Original joint inspection | functional section | SOURCE_VERIFIED |
-| F3.5A.7 | F3.5A | Choose executed configurations | F3.5A.7 · Choose executed configurations | functional section | SOURCE_VERIFIED |
+| F3.5A.7 | F3.5A | Choose executed configurations | F3.5A.7 · Choose executed configurations | functional section | SOURCE_AND_UI_VERIFIED |
 | F3.5A.8 | F3.5A | Key moments and original observations | F3.5A.8 · Key moments and original observations | functional section | SOURCE_VERIFIED |
 | F3.5A.9 | F3.5A | Integrated exports and session measurements | Integrated exports and session measurements | functional section | SOURCE_VERIFIED |
 | F3.5A.6.1 | F3.5A.6 | Shape evidence | Shape evidence | functional section | SOURCE_VERIFIED |
@@ -138,10 +139,11 @@ Shared controls have one authoritative row and `applies_to` lists the views. `SH
 | SH.MATCH | — | Select match | Select match | shared control location (documentation reference) | SOURCE_AND_UI_VERIFIED |
 | SH.DATA | — | Dataset to inspect | Dataset to inspect | shared control location (documentation reference) | SOURCE_AND_UI_VERIFIED |
 | SH.EPISODE | F2 | Shared episode | Shared episode | shared control location (documentation reference) | SOURCE_VERIFIED |
+| SH.EVIDENCE | F3 | Historical result decisions | Historical result decisions | shared control location (documentation reference) | SOURCE_VERIFIED |
 
 ## Complete control reference
 
-683 source widget/component records. Search by the visible label, navigation ID, control ID or source function. JSON and CSV retain the same fields.
+682 source widget/component records. Search by the visible label, navigation ID, control ID or source function. JSON and CSV retain the same fields.
 
 ### F1.C — F1.C · Match Catalog
 
@@ -3652,7 +3654,7 @@ st.altair_chart((line+points).properties(height=480),width='stretch')
 | user action | Set Body Pose source within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_ui.py:64 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -4085,7 +4087,7 @@ st.button('Analyze Body Pose quality',disabled=not ready,type='primary')
 | user action | Click Load saved Body Pose report and inspect the returned identities/status. |
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_ui.py:102 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -4245,7 +4247,7 @@ st.altair_chart(alt.Chart(visible).mark_line(point=True).encode(x='bin_start_sec
 
 </details>
 
-#### C-085f17b183c9 — Export body-pose-quality-summary.json
+#### C-868e08dd9d37 — Export body-pose-quality-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -4278,7 +4280,7 @@ st.altair_chart(alt.Chart(visible).mark_line(point=True).encode(x='bin_start_sec
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4293,7 +4295,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-b687732beb24 — Export body-pose-xy-sync-summary.json
+#### C-cde70a6ee3a6 — Export body-pose-xy-sync-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -4326,7 +4328,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4341,7 +4343,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-7b5e2533a201 — Export body-pose-quality-by-joint.csv
+#### C-cedc9fba5374 — Export body-pose-quality-by-joint.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4374,7 +4376,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4389,7 +4391,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-d43fe88ccb1c — Export body-pose-quality-joint-coverage.csv
+#### C-de2f821c2b51 — Export body-pose-quality-joint-coverage.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4422,7 +4424,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4437,7 +4439,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-d1f583db0fa2 — Export body-pose-quality-by-player.csv
+#### C-040f660cdb7c — Export body-pose-quality-by-player.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4470,7 +4472,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4485,7 +4487,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-ef8f08c1f97a — Export body-pose-quality-by-period.csv
+#### C-7350fc237306 — Export body-pose-quality-by-period.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4518,7 +4520,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4533,7 +4535,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-4ecc94f33d0f — Export body-pose-quality-by-phase.csv
+#### C-722cd48e68e7 — Export body-pose-quality-by-phase.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4566,7 +4568,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4581,7 +4583,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-8df47631021b — Export body-pose-quality-by-team-phase.csv
+#### C-f4a80a73cfe4 — Export body-pose-quality-by-team-phase.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4614,7 +4616,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4629,7 +4631,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-0d3aa4e39b31 — Export body-pose-quality-timeline.csv
+#### C-c8576864f647 — Export body-pose-quality-timeline.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4662,7 +4664,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4677,7 +4679,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-0a17547cd482 — Export body-pose-anatomical-consistency.csv
+#### C-c62e8fe46bef — Export body-pose-anatomical-consistency.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4710,7 +4712,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4725,7 +4727,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-50e12cb70965 — Export body-pose-xy-sync-by-period.csv
+#### C-f87aa89d5915 — Export body-pose-xy-sync-by-period.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4758,7 +4760,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4773,7 +4775,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-ba58911cdca2 — Export body-pose-xy-sync-by-player.csv
+#### C-0e12977de913 — Export body-pose-xy-sync-by-player.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4806,7 +4808,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4821,7 +4823,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-b6148fe69a97 — Export body-pose-contextual-coverage.csv
+#### C-ce87856e5ab1 — Export body-pose-contextual-coverage.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4854,7 +4856,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4869,7 +4871,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-7b5066af89a6 — Export body-pose-event-associations.csv
+#### C-87d354a8c2d7 — Export body-pose-event-associations.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4902,7 +4904,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4917,7 +4919,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-b104d8105128 — Export body-pose-quality-issues.csv
+#### C-4bf92a77abd6 — Export body-pose-quality-issues.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4950,7 +4952,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -6395,7 +6397,7 @@ st.button('Cancel cache preparation',key='cancel_pose_job')
 | user action | Choose one displayed navigation option. |
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:34 |
 | source function | render_pose_explorer |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -6445,7 +6447,7 @@ streamlit.segmented_control('Pose view',['Individual 3D','Collective','Motion se
 | user action | Set Body Pose source within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:41 |
 | source function | render_pose_explorer |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -6542,7 +6544,7 @@ st.button('Prepare local pose cache',disabled=not ready)
 | user action | Click Open prepared Body Pose. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:55 |
 | source function | render_pose_explorer |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -7071,13 +7073,13 @@ st.multiselect('Pose players',list(labels),format_func=labels.get)
 | user action | Set Individual player within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:149 |
 | source function | _controls |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -7599,13 +7601,13 @@ st.button(label,disabled=delta is None and rows[0]['period']=='unassigned')
 | user action | Set Original pose frame within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:198 |
 | source function | _player |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -7647,13 +7649,13 @@ st.number_input('Original pose frame',min_value=0,value=max(0,rows[model['positi
 | user action | Click Go to pose frame after opening the compatible bounded selection. |
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:199 |
 | source function | _player |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -7711,7 +7713,7 @@ st.image(collective_svg(state,config),width='stretch',alt='Original Body Pose sk
 
 </details>
 
-#### C-06bb16a2d791 — Selected original postures including unavailable observations
+#### C-f31a42911b54 — Selected original postures including unavailable observations
 
 | Field | Implemented value |
 |---|---|
@@ -7744,7 +7746,7 @@ st.image(collective_svg(state,config),width='stretch',alt='Original Body Pose sk
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:218 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:220 |
 | source function | _player |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -7759,7 +7761,7 @@ st.dataframe([dict(frame=p['frame'],timestamp=p['timestamp'],available_joints=p[
 
 </details>
 
-#### C-f4c263bec5d1 — Original player joints in 3D; drag to rotate and scroll to zoom
+#### C-3f2064028718 — Original player joints in 3D; drag to rotate and scroll to zoom
 
 | Field | Implemented value |
 |---|---|
@@ -7792,7 +7794,7 @@ st.dataframe([dict(frame=p['frame'],timestamp=p['timestamp'],available_joints=p[
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:221 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:223 |
 | source function | _player |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -7808,7 +7810,7 @@ st.plotly_chart(skeleton_figure(poses,config),key='pose_3d',config={'displaylogo
 
 </details>
 
-#### C-5e8c1830c5c3 — All original joint coordinates, availability and provider error estimates
+#### C-399eb44e7f20 — All original joint coordinates, availability and provider error estimates
 
 | Field | Implemented value |
 |---|---|
@@ -7841,7 +7843,7 @@ st.plotly_chart(skeleton_figure(poses,config),key='pose_3d',config={'displaylogo
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:226 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:228 |
 | source function | _player |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -7856,7 +7858,7 @@ st.dataframe([{k:j[k] for k in ('joint','present','container','available','xyz',
 
 </details>
 
-#### C-cc83fc1b4046 — Official phases mapped using the exact 25 to 10 Hz frame relationship
+#### C-ded6bfb5c993 — Official phases mapped using the exact 25 to 10 Hz frame relationship
 
 | Field | Implemented value |
 |---|---|
@@ -7889,7 +7891,7 @@ st.dataframe([{k:j[k] for k in ('joint','present','container','available','xyz',
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:235 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:238 |
 | source function | _player |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -7904,7 +7906,7 @@ st.dataframe([{k:p.get(k) for k in ('index','period','defensive_phase','frame_st
 
 </details>
 
-#### C-575d59406e6b — Prepare pose exports
+#### C-fb07f4e704df — Prepare pose exports
 
 | Field | Implemented value |
 |---|---|
@@ -7937,7 +7939,7 @@ st.dataframe([{k:p.get(k) for k in ('index','period','defensive_phase','frame_st
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:241 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:244 |
 | source function | _player |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -7952,7 +7954,7 @@ st.button('Prepare pose exports')
 
 </details>
 
-#### C-cbb43e8287c8 — Source expression: 'Download ' + path.name
+#### C-5e13349ae5e3 — Source expression: 'Download ' + path.name
 
 | Field | Implemented value |
 |---|---|
@@ -7985,7 +7987,7 @@ st.button('Prepare pose exports')
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:248 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:251 |
 | source function | _player |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -8002,7 +8004,7 @@ st.download_button('Download '+path.name,path.read_bytes(),file_name=path.name,k
 
 ### F2.3 — F2.3 · Tactical Episode Explorer — F2.3
 
-#### C-9fe8ab983dfd — Quick filter
+#### C-0248af57cccd — Quick filter
 
 | Field | Implemented value |
 |---|---|
@@ -8034,13 +8036,13 @@ st.download_button('Download '+path.name,path.read_bytes(),file_name=path.name,k
 | user action | Set Quick filter within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:101 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:102 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -8052,7 +8054,7 @@ st.selectbox('Quick filter', list(QUICK_FILTERS),
 
 </details>
 
-#### C-d2b94f472e94 — Sort episodes
+#### C-4ff2e203e6f6 — Sort episodes
 
 | Field | Implemented value |
 |---|---|
@@ -8084,8 +8086,8 @@ st.selectbox('Quick filter', list(QUICK_FILTERS),
 | user action | Set Sort episodes within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:135 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:136 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8100,7 +8102,7 @@ st.selectbox('Sort episodes', list(SORTS), index=list(SORTS).index(config['sort'
 
 </details>
 
-#### C-a6a868796225 — Descending order
+#### C-1e2148ef6e67 — Descending order
 
 | Field | Implemented value |
 |---|---|
@@ -8133,7 +8135,7 @@ st.selectbox('Sort episodes', list(SORTS), index=list(SORTS).index(config['sort'
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:136 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:137 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8148,7 +8150,7 @@ st.checkbox('Descending order', value=config['descending'], key=prefix+'descendi
 
 </details>
 
-#### C-21d2f855a6a3 — Rows per page
+#### C-cfb8233b0bb4 — Rows per page
 
 | Field | Implemented value |
 |---|---|
@@ -8181,7 +8183,7 @@ st.checkbox('Descending order', value=config['descending'], key=prefix+'descendi
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:138 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8196,7 +8198,7 @@ st.selectbox('Rows per page', [10, 25, 50], index=1, key=prefix+'size', persist_
 
 </details>
 
-#### C-945b101b4da9 — Open local episode catalog
+#### C-a350c9720f40 — Open local episode catalog
 
 | Field | Implemented value |
 |---|---|
@@ -8229,7 +8231,7 @@ st.selectbox('Rows per page', [10, 25, 50], index=1, key=prefix+'size', persist_
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:193 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:194 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8244,7 +8246,7 @@ st.button('Open local episode catalog', disabled=not ready, type='primary')
 
 </details>
 
-#### C-721bef6e71f3 — Open catalog for Defensive Shape
+#### C-bebe415d4125 — Open catalog for Defensive Shape
 
 | Field | Implemented value |
 |---|---|
@@ -8276,13 +8278,13 @@ st.button('Open local episode catalog', disabled=not ready, type='primary')
 | user action | Click Open catalog for Defensive Shape. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:199 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:200 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -8293,7 +8295,7 @@ st.button('Open catalog for Defensive Shape', disabled=not ready,
 
 </details>
 
-#### C-4c4ce9a3ee41 — Catalog page
+#### C-655463eb7ab6 — Catalog page
 
 | Field | Implemented value |
 |---|---|
@@ -8326,7 +8328,7 @@ st.button('Open catalog for Defensive Shape', disabled=not ready,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:227 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:228 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8341,7 +8343,7 @@ st.selectbox('Catalog page', list(range((len(filtered)-1)//size+1)), format_func
 
 </details>
 
-#### C-374395b86f96 — Paginated official phases with unknown values separate from zero
+#### C-9e0c954c1fef — Paginated official phases with unknown values separate from zero
 
 | Field | Implemented value |
 |---|---|
@@ -8374,7 +8376,7 @@ st.selectbox('Catalog page', list(range((len(filtered)-1)//size+1)), format_func
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:231 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:232 |
 | source function | render_tactical |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -8396,7 +8398,7 @@ st.dataframe([{k: r[k] for k in columns} for r in visible], hide_index=True, wid
 
 </details>
 
-#### C-3573087bcb0f — Select episode
+#### C-1115e0df8615 — Select episode
 
 | Field | Implemented value |
 |---|---|
@@ -8428,8 +8430,8 @@ st.dataframe([{k: r[k] for k in columns} for r in visible], hide_index=True, wid
 | user action | Set Select episode within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:242 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:243 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8445,7 +8447,7 @@ st.selectbox('Select episode', options, index=None, key=key, persist_state='sess
 
 </details>
 
-#### C-eb852c15e722 — Previous episode
+#### C-981caf540aad — Previous episode
 
 | Field | Implemented value |
 |---|---|
@@ -8478,7 +8480,7 @@ st.selectbox('Select episode', options, index=None, key=key, persist_state='sess
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:249 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:250 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8493,7 +8495,7 @@ st.button(label, disabled=neighbor(filtered, state['selected'], delta) is None, 
 
 </details>
 
-#### C-181dc3547c7c — Next episode
+#### C-d55c1cde1eed — Next episode
 
 | Field | Implemented value |
 |---|---|
@@ -8526,7 +8528,7 @@ st.button(label, disabled=neighbor(filtered, state['selected'], delta) is None, 
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:249 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:250 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8541,7 +8543,7 @@ st.button(label, disabled=neighbor(filtered, state['selected'], delta) is None, 
 
 </details>
 
-#### C-dcf25f76ce1a — Clear episode selection
+#### C-12a6c7c1dbb9 — Clear episode selection
 
 | Field | Implemented value |
 |---|---|
@@ -8574,7 +8576,7 @@ st.button(label, disabled=neighbor(filtered, state['selected'], delta) is None, 
 | observable expected result | The named reference/selection is cleared; original files and historical analyses remain on disk. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:250 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:251 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8589,7 +8591,7 @@ st.button('Clear episode selection', on_click=clear, args=(mid,))
 
 </details>
 
-#### C-5719eb45379e — Prepare episode exports
+#### C-53ba852346c5 — Prepare episode exports
 
 | Field | Implemented value |
 |---|---|
@@ -8622,7 +8624,7 @@ st.button('Clear episode selection', on_click=clear, args=(mid,))
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:256 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:259 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -8637,7 +8639,7 @@ st.button('Prepare episode exports')
 
 </details>
 
-#### C-58d070fc8826 — Source expression: 'Download ' + path.name
+#### C-050967a40a9d — Source expression: 'Download ' + path.name
 
 | Field | Implemented value |
 |---|---|
@@ -8670,7 +8672,7 @@ st.button('Prepare episode exports')
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:261 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:264 |
 | source function | render_tactical |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10284,7 +10286,7 @@ st.dataframe([by_id[c['candidate_id']] for c in candidates], hide_index=True, al
 
 </details>
 
-#### C-d31257555689 — Select breakdown candidate
+#### C-e9ae321c5356 — Select breakdown candidate
 
 | Field | Implemented value |
 |---|---|
@@ -10305,7 +10307,7 @@ st.dataframe([by_id[c['candidate_id']] for c in candidates], hide_index=True, al
 | options kind | Data-dependent options |
 | available options | Source expression: list(lookup) |
 | options source | list(lookup) |
-| display rule | Original values displayed directly |
+| display rule | labels.__getitem__ — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta. |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
@@ -10316,24 +10318,24 @@ st.dataframe([by_id[c['candidate_id']] for c in candidates], hide_index=True, al
 | user action | Set Select breakdown candidate within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:237 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:239 |
 | source function | render_result |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
+| verification status | SOURCE_AND_UI_VERIFIED |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| ui observed | True |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
 ```python
-st.selectbox('Select breakdown candidate', list(lookup), key=prefix+'_candidate', persist_state='session',
+st.selectbox('Select breakdown candidate', list(lookup), key=prefix+'_candidate', persist_state='session', format_func=labels.__getitem__,
             on_change=choose_candidate, args=(mid, prefix))
 ```
 
 </details>
 
-#### C-bc9b50ebc198 — Candidate seconds before
+#### C-3b7d13cccba5 — Candidate seconds before
 
 | Field | Implemented value |
 |---|---|
@@ -10366,7 +10368,7 @@ st.selectbox('Select breakdown candidate', list(lookup), key=prefix+'_candidate'
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:241 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:244 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10381,7 +10383,7 @@ st.number_input('Candidate seconds before', min_value=0.0, value=0.0, step=1.0, 
 
 </details>
 
-#### C-4c40f83b8be5 — Candidate seconds after
+#### C-9bb652ef61d6 — Candidate seconds after
 
 | Field | Implemented value |
 |---|---|
@@ -10414,7 +10416,7 @@ st.number_input('Candidate seconds before', min_value=0.0, value=0.0, step=1.0, 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:242 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:245 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10429,7 +10431,7 @@ st.number_input('Candidate seconds after', min_value=0.0, value=0.0, step=1.0, k
 
 </details>
 
-#### C-7e1cfe5b47dd — Open in Match Replay
+#### C-29c78c3a45a5 — Open in Match Replay
 
 | Field | Implemented value |
 |---|---|
@@ -10462,7 +10464,7 @@ st.number_input('Candidate seconds after', min_value=0.0, value=0.0, step=1.0, k
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:247 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:250 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10477,7 +10479,7 @@ st.button(label, disabled=not available, key=prefix+'_'+target)
 
 </details>
 
-#### C-9b2f224621db — Open Defensive Shape
+#### C-048ee2d44468 — Open Defensive Shape
 
 | Field | Implemented value |
 |---|---|
@@ -10510,7 +10512,7 @@ st.button(label, disabled=not available, key=prefix+'_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:247 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:250 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10525,7 +10527,7 @@ st.button(label, disabled=not available, key=prefix+'_'+target)
 
 </details>
 
-#### C-51aaf9ad7714 — Open in Body Pose Explorer
+#### C-6473ce367b1d — Open in Body Pose Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -10558,7 +10560,7 @@ st.button(label, disabled=not available, key=prefix+'_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:247 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:250 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10573,7 +10575,7 @@ st.button(label, disabled=not available, key=prefix+'_'+target)
 
 </details>
 
-#### C-0cbd0b435886 — Open Defensive Readiness
+#### C-b211fd07ae91 — Open Defensive Readiness
 
 | Field | Implemented value |
 |---|---|
@@ -10606,7 +10608,7 @@ st.button(label, disabled=not available, key=prefix+'_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:251 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:254 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10621,7 +10623,7 @@ st.button('Open Defensive Readiness', key='breakdown_open_readiness')
 
 </details>
 
-#### C-b0247e0f16f0 — Open Defensive Recovery
+#### C-36ce2fee7693 — Open Defensive Recovery
 
 | Field | Implemented value |
 |---|---|
@@ -10654,7 +10656,7 @@ st.button('Open Defensive Readiness', key='breakdown_open_readiness')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:254 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:257 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10669,7 +10671,7 @@ st.button('Open Defensive Recovery', key='breakdown_open_recovery')
 
 </details>
 
-#### C-4c68bb2f18fa — Back to Tactical Episode Explorer
+#### C-6322427c2431 — Back to Tactical Episode Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -10702,7 +10704,7 @@ st.button('Open Defensive Recovery', key='breakdown_open_recovery')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:260 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:263 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10717,7 +10719,7 @@ st.button('Back to Tactical Episode Explorer', on_click=request_view, args=('Tac
 
 </details>
 
-#### C-1fd630602f4e — Breakdown panel
+#### C-aa763076fc68 — Breakdown panel
 
 | Field | Implemented value |
 |---|---|
@@ -10750,7 +10752,7 @@ st.button('Back to Tactical Episode Explorer', on_click=request_view, args=('Tac
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:261 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:264 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10767,7 +10769,7 @@ st.segmented_control('Breakdown panel', ['Timeline and space', 'Evidence and qua
 
 ### F3.3 — F3.3 · Defensive Recovery
 
-#### C-73a5f46d080a — Open local XY inputs for recovery
+#### C-7699c2bbf1ca — Open local XY inputs for recovery
 
 | Field | Implemented value |
 |---|---|
@@ -10800,7 +10802,7 @@ st.segmented_control('Breakdown panel', ['Timeline and space', 'Evidence and qua
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:70 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:71 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10815,7 +10817,7 @@ st.button('Open local XY inputs for recovery', key='recovery_open_xy')
 
 </details>
 
-#### C-772cb983c61d — List compatible breakdown analyses
+#### C-3f85d47976f8 — List compatible breakdown analyses
 
 | Field | Implemented value |
 |---|---|
@@ -10848,7 +10850,7 @@ st.button('Open local XY inputs for recovery', key='recovery_open_xy')
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:79 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:80 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10863,7 +10865,7 @@ st.button('List compatible breakdown analyses', key='recovery_list')
 
 </details>
 
-#### C-8fd185d7d0ef — Originating F3.2 analysis
+#### C-59fa4433a1ea — Originating F3.2 analysis
 
 | Field | Implemented value |
 |---|---|
@@ -10896,7 +10898,7 @@ st.button('List compatible breakdown analyses', key='recovery_list')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:88 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:89 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10912,7 +10914,7 @@ st.selectbox('Originating F3.2 analysis', model['saved'], key='recovery_parent_'
 
 </details>
 
-#### C-a6592a51179e — Load originating analysis
+#### C-fb18d95b27ab — Load originating analysis
 
 | Field | Implemented value |
 |---|---|
@@ -10945,7 +10947,7 @@ st.selectbox('Originating F3.2 analysis', model['saved'], key='recovery_parent_'
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:90 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:91 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -10960,7 +10962,7 @@ st.button('Load originating analysis', key='recovery_load')
 
 </details>
 
-#### C-0c3edeb6fd37 — Reset parameters
+#### C-e11b8ea69a10 — Reset parameters
 
 | Field | Implemented value |
 |---|---|
@@ -10993,7 +10995,7 @@ st.button('Load originating analysis', key='recovery_load')
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:103 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:104 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11008,7 +11010,7 @@ st.button('Reset parameters', on_click=reset, args=(mid,), key='recovery_reset')
 
 </details>
 
-#### C-c82d47c008b5 — Breakdown candidates
+#### C-4584cea0dfde — Breakdown candidates
 
 | Field | Implemented value |
 |---|---|
@@ -11029,7 +11031,7 @@ st.button('Reset parameters', on_click=reset, args=(mid,), key='recovery_reset')
 | options kind | Data-dependent options |
 | available options | Source expression: [c['candidate_id'] for c in parent['candidates']] |
 | options source | ids |
-| display rule | Original values displayed directly |
+| display rule | labels.__getitem__ — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta. |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | Source expression: model.get('selected') or ids[:1] |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
@@ -11041,7 +11043,7 @@ st.button('Reset parameters', on_click=reset, args=(mid,), key='recovery_reset')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:106 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:108 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11051,12 +11053,12 @@ st.button('Reset parameters', on_click=reset, args=(mid,), key='recovery_reset')
 <details><summary>Exact source call</summary>
 
 ```python
-st.multiselect('Breakdown candidates', ids, default=model.get('selected') or ids[:1], key=p+'candidates', persist_state='session')
+st.multiselect('Breakdown candidates', ids, default=model.get('selected') or ids[:1], key=p+'candidates', persist_state='session', format_func=labels.__getitem__)
 ```
 
 </details>
 
-#### C-04f484aed918 — Recovery indicators (empty = original triggers)
+#### C-b04fd4c36ed7 — Recovery indicators (empty = original triggers)
 
 | Field | Implemented value |
 |---|---|
@@ -11089,7 +11091,7 @@ st.multiselect('Breakdown candidates', ids, default=model.get('selected') or ids
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:107 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:110 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11104,7 +11106,7 @@ st.multiselect('Recovery indicators (empty = original triggers)', [t['indicator'
 
 </details>
 
-#### C-6002daa13fc7 — Search horizon (seconds)
+#### C-1fa3bf5fd285 — Search horizon (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -11137,7 +11139,7 @@ st.multiselect('Recovery indicators (empty = original triggers)', [t['indicator'
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:109 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:112 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11152,7 +11154,7 @@ st.number_input('Search horizon (seconds)', min_value=.1, max_value=600.0, value
 
 </details>
 
-#### C-9e83e690d08f — Tolerance units
+#### C-adff5edf23a2 — Tolerance units
 
 | Field | Implemented value |
 |---|---|
@@ -11185,7 +11187,7 @@ st.number_input('Search horizon (seconds)', min_value=.1, max_value=600.0, value
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:110 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:113 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11200,7 +11202,7 @@ st.selectbox('Tolerance units', ['relative', 'absolute'], key=p+'mode', persist_
 
 </details>
 
-#### C-d64d65e4bbe7 — Tolerance (fraction or original metric unit)
+#### C-76e801f74e17 — Tolerance (fraction or original metric unit)
 
 | Field | Implemented value |
 |---|---|
@@ -11233,7 +11235,7 @@ st.selectbox('Tolerance units', ['relative', 'absolute'], key=p+'mode', persist_
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:111 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:114 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11248,7 +11250,7 @@ st.number_input('Tolerance (fraction or original metric unit)', min_value=0.0, v
 
 </details>
 
-#### C-6c1ced9751f9 — Recovery band
+#### C-e205a8dc721e — Recovery band
 
 | Field | Implemented value |
 |---|---|
@@ -11281,7 +11283,7 @@ st.number_input('Tolerance (fraction or original metric unit)', min_value=0.0, v
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:114 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:117 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11296,7 +11298,7 @@ st.selectbox('Recovery band', ['symmetric', 'upper'], key=p+'band', persist_stat
 
 </details>
 
-#### C-0aacb68d6379 — Persistence (seconds)
+#### C-754d8202d0f9 — Persistence (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -11329,7 +11331,7 @@ st.selectbox('Recovery band', ['symmetric', 'upper'], key=p+'band', persist_stat
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:115 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:118 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11344,7 +11346,7 @@ st.number_input('Persistence (seconds)', min_value=0.0, max_value=600.0, value=.
 
 </details>
 
-#### C-ed4015470ea9 — Recovery combination
+#### C-0887f5071f81 — Recovery combination
 
 | Field | Implemented value |
 |---|---|
@@ -11377,7 +11379,7 @@ st.number_input('Persistence (seconds)', min_value=0.0, max_value=600.0, value=.
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:116 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:119 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11392,7 +11394,7 @@ st.selectbox('Recovery combination', ['ALL', 'ANY'], key=p+'rule', persist_state
 
 </details>
 
-#### C-d9f3d41fdaca — Search anchor
+#### C-b9a003b65864 — Search anchor
 
 | Field | Implemented value |
 |---|---|
@@ -11425,7 +11427,7 @@ st.selectbox('Recovery combination', ['ALL', 'ANY'], key=p+'rule', persist_state
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:117 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:120 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11440,7 +11442,7 @@ st.selectbox('Search anchor', ANCHORS, key=p+'anchor', persist_state='session')
 
 </details>
 
-#### C-963d55870b56 — Analyze defensive recovery
+#### C-a34d4689c106 — Analyze defensive recovery
 
 | Field | Implemented value |
 |---|---|
@@ -11473,7 +11475,7 @@ st.selectbox('Search anchor', ANCHORS, key=p+'anchor', persist_state='session')
 | observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:118 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:121 |
 | source function | render_recovery |
 | verification status | NOT_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11488,7 +11490,7 @@ st.form_submit_button('Analyze defensive recovery', key='recovery_analyze', type
 
 </details>
 
-#### C-62425b090158 — Recovery states, original clock times, stability and independent censoring reasons
+#### C-2f71418b3417 — Recovery states, original clock times, stability and independent censoring reasons
 
 | Field | Implemented value |
 |---|---|
@@ -11521,7 +11523,7 @@ st.form_submit_button('Analyze defensive recovery', key='recovery_analyze', type
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:132 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:135 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11540,7 +11542,7 @@ st.dataframe([dict(candidate_id=c['candidate_id'], state=c['summary']['status'],
 
 </details>
 
-#### C-5c3bd0dd4ff3 — Displayed recovery candidate
+#### C-284ea72cde12 — Displayed recovery candidate
 
 | Field | Implemented value |
 |---|---|
@@ -11561,7 +11563,7 @@ st.dataframe([dict(candidate_id=c['candidate_id'], state=c['summary']['status'],
 | options kind | Scientific-configuration-dependent options |
 | available options | Source expression: [c['candidate_id'] for c in result['candidates']] |
 | options source | [c['candidate_id'] for c in result['candidates']] |
-| display rule | Original values displayed directly |
+| display rule | labels.__getitem__ — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta. |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
@@ -11573,7 +11575,7 @@ st.dataframe([dict(candidate_id=c['candidate_id'], state=c['summary']['status'],
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:137 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:141 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11583,12 +11585,12 @@ st.dataframe([dict(candidate_id=c['candidate_id'], state=c['summary']['status'],
 <details><summary>Exact source call</summary>
 
 ```python
-st.selectbox('Displayed recovery candidate', [c['candidate_id'] for c in result['candidates']], key='recovery_display_'+result['cache_key'][:12], persist_state='session')
+st.selectbox('Displayed recovery candidate', [c['candidate_id'] for c in result['candidates']], key='recovery_display_'+result['cache_key'][:12], persist_state='session', format_func=labels.__getitem__)
 ```
 
 </details>
 
-#### C-2283bb7da8bd — Source expression: Unlabelled json in render_recovery
+#### C-6b94454faec0 — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -11621,7 +11623,7 @@ st.selectbox('Displayed recovery candidate', [c['candidate_id'] for c in result[
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:150 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:155 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11636,7 +11638,7 @@ st.json(dict(summary=candidate['summary'], window=candidate['window']), expanded
 
 </details>
 
-#### C-01638d0656f5 — Open Defensive Readiness
+#### C-da922c6fa644 — Open Defensive Readiness
 
 | Field | Implemented value |
 |---|---|
@@ -11669,7 +11671,7 @@ st.json(dict(summary=candidate['summary'], window=candidate['window']), expanded
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:152 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:157 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11684,7 +11686,7 @@ st.button('Open Defensive Readiness', key='recovery_open_readiness')
 
 </details>
 
-#### C-4efa7f4b931e — Open Defensive Shape
+#### C-de3c8fc9d164 — Open Defensive Shape
 
 | Field | Implemented value |
 |---|---|
@@ -11717,7 +11719,7 @@ st.button('Open Defensive Readiness', key='recovery_open_readiness')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:159 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:164 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11732,7 +11734,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 
 </details>
 
-#### C-1523035ae6e3 — Open Defensive Breakdown
+#### C-7f414156e118 — Open Defensive Breakdown
 
 | Field | Implemented value |
 |---|---|
@@ -11765,7 +11767,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:159 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:164 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11780,7 +11782,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 
 </details>
 
-#### C-b939b7a22f34 — Open in Match Replay
+#### C-730844f89437 — Open in Match Replay
 
 | Field | Implemented value |
 |---|---|
@@ -11813,7 +11815,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:159 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:164 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11828,7 +11830,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 
 </details>
 
-#### C-a31b5eb0fde2 — Open in Body Pose Explorer
+#### C-b845425a36f3 — Open in Body Pose Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -11861,7 +11863,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:159 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:164 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11876,7 +11878,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 
 </details>
 
-#### C-cd02620cc2ed — Back to Tactical Episode Explorer
+#### C-d452793e7e97 — Back to Tactical Episode Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -11909,7 +11911,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:159 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:164 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11924,7 +11926,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 
 </details>
 
-#### C-924989159537 — Recovery panel
+#### C-d8e936c7b7ca — Recovery panel
 
 | Field | Implemented value |
 |---|---|
@@ -11957,7 +11959,7 @@ st.button(label, key='recovery_nav_'+target, disabled=not available)
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:162 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:167 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -11972,7 +11974,7 @@ st.segmented_control('Recovery panel', ['Timeline and space', 'Metrics and quali
 
 </details>
 
-#### C-52f8092c4108 — Confirm extended shared selection
+#### C-23d4ccf27cfa — Confirm extended shared selection
 
 | Field | Implemented value |
 |---|---|
@@ -12005,7 +12007,7 @@ st.segmented_control('Recovery panel', ['Timeline and space', 'Metrics and quali
 | observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:192 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:197 |
 | source function | extension_ui |
 | verification status | NOT_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -13610,7 +13612,7 @@ st.segmented_control('Readiness view', ['Orientation map', 'Individual Body Pose
 
 ### F3.5A — F3.5A · Defensive Episode Intelligence
 
-#### C-b24f2db1623c — Open Tactical Episode Explorer
+#### C-6f2990ffb136 — Open Tactical Episode Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -13642,13 +13644,13 @@ st.segmented_control('Readiness view', ['Orientation map', 'Individual Body Pose
 | user action | Click Open Tactical Episode Explorer. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:56 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:58 |
 | source function | render_intelligence |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
+| verification status | SOURCE_AND_UI_VERIFIED |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| ui observed | True |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -13658,7 +13660,7 @@ st.button('Open Tactical Episode Explorer',on_click=request_view,args=('Tactical
 
 </details>
 
-#### C-d07c3237213a — Open existing episode evidence
+#### C-89d4660e8907 — Open existing episode evidence
 
 | Field | Implemented value |
 |---|---|
@@ -13690,8 +13692,8 @@ st.button('Open Tactical Episode Explorer',on_click=request_view,args=('Tactical
 | user action | Click Open existing episode evidence. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:59 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:61 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -13706,7 +13708,7 @@ st.button('Open existing episode evidence',key='intelligence_open')
 
 </details>
 
-#### C-535934ab4f35 — Episode analyzed team
+#### C-3cb758ac4d63 — Episode analyzed team
 
 | Field | Implemented value |
 |---|---|
@@ -13738,8 +13740,8 @@ st.button('Open existing episode evidence',key='intelligence_open')
 | user action | Set Episode analyzed team within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:73 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:75 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -13754,7 +13756,7 @@ st.selectbox('Episode analyzed team',list(teams),index=list(teams).index(team_de
 
 </details>
 
-#### C-9f7b2dadbe08 — XY population context
+#### C-1f317a604da5 — XY population context
 
 | Field | Implemented value |
 |---|---|
@@ -13786,8 +13788,8 @@ st.selectbox('Episode analyzed team',list(teams),index=list(teams).index(team_de
 | user action | Set XY population context within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:74 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:76 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -13802,7 +13804,7 @@ st.selectbox('XY population context',['outfield','full_team','detected_outfield'
 
 </details>
 
-#### C-b2b9e3dfcdab — List saved episode results
+#### C-b1c8f4ac6c2d — List saved episode results
 
 | Field | Implemented value |
 |---|---|
@@ -13834,8 +13836,8 @@ st.selectbox('XY population context',['outfield','full_team','detected_outfield'
 | user action | Click List saved episode results and inspect the returned identities/status. |
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:76 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:79 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -13850,55 +13852,7 @@ st.button('List saved episode results',key='intelligence_inventory')
 
 </details>
 
-#### C-1b3a46d6b544 — Independent availability and compatibility of four dimensions
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F3.5A |
-| parent navigation id | F3 |
-| main tab label | F3 · Defensive Intelligence |
-| sub tab label | F3.5A · Defensive Episode Intelligence |
-| third level or section label | F3.5A · Defensive Episode Intelligence |
-| sidebar section | — |
-| full navigation path | F3 · Defensive Intelligence > F3.5A · Defensive Episode Intelligence |
-| applies to | ["F3.5A"] |
-| visible control label | Independent availability and compatibility of four dimensions |
-| applicable navigation paths | ["F3 · Defensive Intelligence > F3.5A · Defensive Episode Intelligence"] |
-| label kind | Exact |
-| control type | dataframe |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Shared episode required; Open existing episode evidence, List saved episode results, choose exact identities and Load selected episode results. |
-| conditional visibility | NOT (raw is None) AND NOT ('resolver' not in model) AND NOT (not evidence) |
-| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
-| form | — |
-| user action | Inspect the table; use its built-in search/column/fullscreen/CSV toolbar where available. |
-| observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:120 |
-| source function | render_intelligence |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.dataframe([dict(dimension=e.title(),availability=r['status'],identity=r.get('key'),context='; '.join(r.get('reasons',[]))) for e,r in evidence.items()],hide_index=True,alt='Independent availability and compatibility of four dimensions')
-```
-
-</details>
-
-#### C-3b7e833083c2 — Open Tactical Episode Explorer
+#### C-b7e4930210fd — Open Tactical Episode Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -13930,13 +13884,13 @@ st.dataframe([dict(dimension=e.title(),availability=r['status'],identity=r.get('
 | user action | Click Open Tactical Episode Explorer. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
+| verification status | SOURCE_AND_UI_VERIFIED |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| ui observed | True |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -13946,7 +13900,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-653f0258e8ba — Open Defensive Shape
+#### C-7fc71eaead66 — Open Defensive Shape
 
 | Field | Implemented value |
 |---|---|
@@ -13979,7 +13933,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -13994,7 +13948,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-f6d85f1e551c — Open Defensive Breakdown
+#### C-2877cba39e25 — Open Defensive Breakdown
 
 | Field | Implemented value |
 |---|---|
@@ -14026,13 +13980,13 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | user action | Click Open Defensive Breakdown. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
+| verification status | SOURCE_AND_UI_VERIFIED |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| ui observed | True |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -14042,7 +13996,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-d482a8932b93 — Open Defensive Recovery
+#### C-8eacfa395711 — Open Defensive Recovery
 
 | Field | Implemented value |
 |---|---|
@@ -14075,7 +14029,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14090,7 +14044,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-fc1ce346587e — Open Defensive Readiness
+#### C-e7068a57ab57 — Open Defensive Readiness
 
 | Field | Implemented value |
 |---|---|
@@ -14123,7 +14077,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14138,7 +14092,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-2efea107fad4 — Open Body Pose Explorer
+#### C-f51007d11199 — Open Body Pose Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -14171,7 +14125,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14186,7 +14140,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-412b5a3ad834 — Open Match Replay
+#### C-8d0f5508c35a — Open Match Replay
 
 | Field | Implemented value |
 |---|---|
@@ -14219,7 +14173,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:128 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14234,7 +14188,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 
 </details>
 
-#### C-4af88a1fd19f — Episode intelligence view
+#### C-dadf2a851e4c — Episode intelligence view
 
 | Field | Implemented value |
 |---|---|
@@ -14267,7 +14221,7 @@ st.button('Open '+button_label,key='intelligence_nav_'+target)
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:127 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:131 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14282,7 +14236,7 @@ st.segmented_control('Episode intelligence view',['Overview','Shape','Breakdown'
 
 </details>
 
-#### C-dfd5568ed61f — Timeline layers
+#### C-ed0e1e57f81c — Timeline layers
 
 | Field | Implemented value |
 |---|---|
@@ -14315,7 +14269,7 @@ st.segmented_control('Episode intelligence view',['Overview','Shape','Breakdown'
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:173 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:177 |
 | source function | render_anatomy |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14330,7 +14284,7 @@ st.multiselect('Timeline layers',list(LAYERS),default=defaults,key='intelligence
 
 </details>
 
-#### C-fbb6bca6f239 — Timeline metrics
+#### C-fed2da685f89 — Timeline metrics
 
 | Field | Implemented value |
 |---|---|
@@ -14363,7 +14317,7 @@ st.multiselect('Timeline layers',list(LAYERS),default=defaults,key='intelligence
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:175 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:179 |
 | source function | render_anatomy |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14378,7 +14332,7 @@ st.multiselect('Timeline metrics',metrics,default=metrics[:6] if view=='Shape' e
 
 </details>
 
-#### C-e1533ab2de6c — Original-clock episode timeline; markers preserve missing observations and frame domains
+#### C-028500d92711 — Original-clock episode timeline; markers preserve missing observations and frame domains
 
 | Field | Implemented value |
 |---|---|
@@ -14411,7 +14365,7 @@ st.multiselect('Timeline metrics',metrics,default=metrics[:6] if view=='Shape' e
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:180 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:184 |
 | source function | render_anatomy |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14428,7 +14382,7 @@ st.plotly_chart(fig,key=key,on_select=lambda:select_cursor(model,key),selection_
 
 ### F3.5B — F3.5B · Tactical Workbench
 
-#### C-c613070fc185 — Open selected Workbench episode
+#### C-31871f74e7d2 — Open selected Workbench episode
 
 | Field | Implemented value |
 |---|---|
@@ -14461,7 +14415,7 @@ st.plotly_chart(fig,key=key,on_select=lambda:select_cursor(model,key),selection_
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:19 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:21 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14476,7 +14430,7 @@ st.button('Open selected Workbench episode',key='wb_open')
 
 </details>
 
-#### C-b2912541b467 — Return to origin
+#### C-43b52ff99205 — Return to origin
 
 | Field | Implemented value |
 |---|---|
@@ -14508,13 +14462,13 @@ st.button('Open selected Workbench episode',key='wb_open')
 | user action | Click Return to origin. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:30 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:35 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -14524,7 +14478,7 @@ st.button('Return to origin',on_click=return_origin,args=(mid,),key='wb_return')
 
 </details>
 
-#### C-5300f406380b — Open episode evidence
+#### C-df293308842b — Open episode evidence
 
 | Field | Implemented value |
 |---|---|
@@ -14557,7 +14511,7 @@ st.button('Return to origin',on_click=return_origin,args=(mid,),key='wb_return')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:31 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:36 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14572,7 +14526,7 @@ st.button('Open episode evidence',key='wb_evidence')
 
 </details>
 
-#### C-d9eb6236a3a7 — Open Readiness controls
+#### C-07dabc683503 — Open Readiness controls
 
 | Field | Implemented value |
 |---|---|
@@ -14605,7 +14559,7 @@ st.button('Open episode evidence',key='wb_evidence')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:34 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:39 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14620,7 +14574,7 @@ st.button('Open Readiness controls',key='wb_readiness')
 
 </details>
 
-#### C-600064f095b0 — Key moment
+#### C-9510a41f2056 — Key moment
 
 | Field | Implemented value |
 |---|---|
@@ -14652,8 +14606,8 @@ st.button('Open Readiness controls',key='wb_readiness')
 | user action | Set Key moment within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:158 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:173 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14668,7 +14622,7 @@ st.selectbox('Key moment',[None]+list(options),format_func=lambda k:'Manual sour
 
 </details>
 
-#### C-2f90e6ea106b — Perspective
+#### C-0e1e7999a6ac — Perspective
 
 | Field | Implemented value |
 |---|---|
@@ -14700,8 +14654,8 @@ st.selectbox('Key moment',[None]+list(options),format_func=lambda k:'Manual sour
 | user action | Choose one displayed navigation option. |
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:161 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:176 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14716,7 +14670,7 @@ st.segmented_control('Perspective',PERSPECTIVES,key=pkey,on_change=change_perspe
 
 </details>
 
-#### C-1bdeff1b0c36 — Source expression: state.perspective + ' at the requested original clock; no interpolated observations'
+#### C-851b4476bfd7 — Source expression: state.perspective + ' at the requested original clock; no interpolated observations'
 
 | Field | Implemented value |
 |---|---|
@@ -14749,7 +14703,7 @@ st.segmented_control('Perspective',PERSPECTIVES,key=pkey,on_change=change_perspe
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:197 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:216 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -14765,7 +14719,7 @@ st.plotly_chart(action_figure(runtime,state,snapshot,sequence),key='wb_action_'+
 
 </details>
 
-#### C-74d317ece75c — Start
+#### C-9992f28a980e — Start
 
 | Field | Implemented value |
 |---|---|
@@ -14798,7 +14752,7 @@ st.plotly_chart(action_figure(runtime,state,snapshot,sequence),key='wb_action_'+
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14813,7 +14767,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 
 </details>
 
-#### C-3176fdbdd16b — Previous frame
+#### C-adf13951b717 — Previous frame
 
 | Field | Implemented value |
 |---|---|
@@ -14846,7 +14800,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14861,7 +14815,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 
 </details>
 
-#### C-fa0c08a5d04f — Play
+#### C-3eeb405af64e — Play
 
 | Field | Implemented value |
 |---|---|
@@ -14894,7 +14848,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14909,7 +14863,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 
 </details>
 
-#### C-0b4cf4a2ec3e — Pause
+#### C-d39f03268220 — Pause
 
 | Field | Implemented value |
 |---|---|
@@ -14942,7 +14896,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -14957,7 +14911,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 
 </details>
 
-#### C-71b72371ed18 — Next frame
+#### C-cf001aafb986 — Next frame
 
 | Field | Implemented value |
 |---|---|
@@ -14990,7 +14944,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15005,7 +14959,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 
 </details>
 
-#### C-71f1a168b7b4 — End
+#### C-413654758698 — End
 
 | Field | Implemented value |
 |---|---|
@@ -15038,7 +14992,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15053,7 +15007,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 
 </details>
 
-#### C-a254c039684c — Playback speed
+#### C-f5ce3072f6ce — Playback speed
 
 | Field | Implemented value |
 |---|---|
@@ -15086,7 +15040,7 @@ st.button(label,key='wb_'+action,disabled=(action=='play' and state.playing),on_
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:205 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:224 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15101,7 +15055,7 @@ st.selectbox('Playback speed',[.25,.5,1.,2.,4.],index=[.25,.5,1.,2.,4.].index(st
 
 </details>
 
-#### C-238441561fd4 — Shared timeline (seconds)
+#### C-3fe6d0559655 — Shared timeline (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -15134,7 +15088,7 @@ st.selectbox('Playback speed',[.25,.5,1.,2.,4.],index=[.25,.5,1.,2.,4.].index(st
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:210 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:229 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15150,7 +15104,7 @@ st.slider('Shared timeline (seconds)',state.interval[0]/1e6,state.interval[1]/1e
 
 </details>
 
-#### C-d9baa5390dd9 — Previous key moment
+#### C-7daae720488f — Previous key moment
 
 | Field | Implemented value |
 |---|---|
@@ -15183,7 +15137,7 @@ st.slider('Shared timeline (seconds)',state.interval[0]/1e6,state.interval[1]/1e
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:214 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:233 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15198,7 +15152,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 
 </details>
 
-#### C-e95f24c62e51 — Next key moment
+#### C-21568ae0a738 — Next key moment
 
 | Field | Implemented value |
 |---|---|
@@ -15231,7 +15185,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:214 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:233 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15246,7 +15200,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 
 </details>
 
-#### C-27b5119cb2ba — Go to selected key moment
+#### C-e02c9184b097 — Go to selected key moment
 
 | Field | Implemented value |
 |---|---|
@@ -15278,8 +15232,8 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 | user action | Click Go to selected key moment after opening the compatible bounded selection. |
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:214 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:233 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15294,7 +15248,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 
 </details>
 
-#### C-6a04670c5c19 — Bookmark original frame
+#### C-7f07e118e1d1 — Bookmark original frame
 
 | Field | Implemented value |
 |---|---|
@@ -15327,7 +15281,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:214 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:233 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15342,7 +15296,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 
 </details>
 
-#### C-dd950d8e19d2 — Show contextual analytics
+#### C-071772f742bc — Show contextual analytics
 
 | Field | Implemented value |
 |---|---|
@@ -15375,7 +15329,7 @@ st.button(label,key=key,on_click=moment_action,args=(model,action))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:226 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:245 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15390,7 +15344,7 @@ st.toggle('Show contextual analytics',value=False,key='wb_analytics_'+mid,persis
 
 </details>
 
-#### C-e5b1b8844202 — Analytics view
+#### C-6042d1b4f0cb — Analytics view
 
 | Field | Implemented value |
 |---|---|
@@ -15423,7 +15377,7 @@ st.toggle('Show contextual analytics',value=False,key='wb_analytics_'+mid,persis
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:228 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:247 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -15438,7 +15392,7 @@ st.segmented_control('Analytics view',['Contextual metric','Anatomy','Recovery F
 
 </details>
 
-#### C-f1c73464fe68 — Existing contextual evidence with a shared original-clock cursor
+#### C-aa405d98f700 — Existing contextual evidence with a shared original-clock cursor
 
 | Field | Implemented value |
 |---|---|
@@ -15471,7 +15425,7 @@ st.segmented_control('Analytics view',['Contextual metric','Anatomy','Recovery F
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:235 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:254 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16134,7 +16088,7 @@ st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name
 
 ### F3.2.1 — F3.2.1 · Timeline and space
 
-#### C-c6fdf9aac9f3 — Timeline indicator
+#### C-449290a6b97a — Timeline indicator
 
 | Field | Implemented value |
 |---|---|
@@ -16167,7 +16121,7 @@ st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:292 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:295 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16182,7 +16136,7 @@ st.selectbox('Timeline indicator', [t['indicator'] for t in result['configuratio
 
 </details>
 
-#### C-60113a804439 — Candidate start
+#### C-db6965542873 — Candidate start
 
 | Field | Implemented value |
 |---|---|
@@ -16215,7 +16169,7 @@ st.selectbox('Timeline indicator', [t['indicator'] for t in result['configuratio
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:298 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:301 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16230,7 +16184,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 
 </details>
 
-#### C-b6898666d29c — Confirmation
+#### C-367467010776 — Confirmation
 
 | Field | Implemented value |
 |---|---|
@@ -16263,7 +16217,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:298 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:301 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16278,7 +16232,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 
 </details>
 
-#### C-60295f01d5e9 — Representative peak
+#### C-cbd21c78adcf — Representative peak
 
 | Field | Implemented value |
 |---|---|
@@ -16311,7 +16265,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:298 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:301 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16326,7 +16280,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 
 </details>
 
-#### C-19c1c9136fb8 — Evaluated end
+#### C-70951a510ec6 — Evaluated end
 
 | Field | Implemented value |
 |---|---|
@@ -16359,7 +16313,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:298 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:301 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16374,7 +16328,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 
 </details>
 
-#### C-a1f955a08478 — Breakdown frame position
+#### C-e860bd2298bc — Breakdown frame position
 
 | Field | Implemented value |
 |---|---|
@@ -16407,7 +16361,7 @@ st.button(label, disabled=candidate[field] is None, key=prefix+'_'+field)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:299 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:302 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16422,7 +16376,7 @@ st.number_input('Breakdown frame position', min_value=0, max_value=count-1, step
 
 </details>
 
-#### C-a8ade1e44a5b — Original indicator, retrospective reference, threshold, candidate boundaries and observation availability
+#### C-3e9661f22d0f — Original indicator, retrospective reference, threshold, candidate boundaries and observation availability
 
 | Field | Implemented value |
 |---|---|
@@ -16455,7 +16409,7 @@ st.number_input('Breakdown frame position', min_value=0, max_value=count-1, step
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:302 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:305 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16471,7 +16425,7 @@ st.plotly_chart(figure, key=chart_key, on_select=lambda: chart_select(chart_key,
 
 </details>
 
-#### C-59bba0fdd3dc — Breakdown spatial layers
+#### C-10537e683003 — Breakdown spatial layers
 
 | Field | Implemented value |
 |---|---|
@@ -16504,7 +16458,7 @@ st.plotly_chart(figure, key=chart_key, on_select=lambda: chart_select(chart_key,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:306 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:309 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16519,7 +16473,7 @@ st.multiselect('Breakdown spatial layers', LAYERS, default=list(DEFAULT_LAYERS),
 
 </details>
 
-#### C-de8e79fcecb3 — Source expression: f"{label}, XY frame {frame['frame']}, observed {pop} geometry"
+#### C-90fabb306193 — Source expression: f"{label}, XY frame {frame['frame']}, observed {pop} geometry"
 
 | Field | Implemented value |
 |---|---|
@@ -16552,7 +16506,7 @@ st.multiselect('Breakdown spatial layers', LAYERS, default=list(DEFAULT_LAYERS),
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:315 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:318 |
 | source function | spatial_temporal |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16569,7 +16523,7 @@ st.image('data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode(), w
 
 ### F3.2.2 — F3.2.2 · Evidence and quality
 
-#### C-7b6f8d92fd61 — Source expression: Unlabelled json in render_result
+#### C-6fe53d3ea006 — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -16602,7 +16556,7 @@ st.image('data:image/svg+xml;base64,'+base64.b64encode(svg.encode()).decode(), w
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:264 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:267 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16617,7 +16571,7 @@ st.json(result['summary'])
 
 </details>
 
-#### C-fe589c8da2f7 — Source expression: Unlabelled json in render_result
+#### C-6c846629e3a3 — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -16650,7 +16604,7 @@ st.json(result['summary'])
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:264 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:267 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16665,7 +16619,7 @@ st.json(candidate if candidate else {})
 
 </details>
 
-#### C-f5e83d6b5408 — Observation counts, expected coverage and composition changes
+#### C-5c88c934e320 — Observation counts, expected coverage and composition changes
 
 | Field | Implemented value |
 |---|---|
@@ -16698,7 +16652,7 @@ st.json(candidate if candidate else {})
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:265 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:268 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16715,7 +16669,7 @@ st.dataframe([dict(frame=q['frame'], included=q['included'], detected=q['detecte
 
 </details>
 
-#### C-4f329411151c — Evidence frame position
+#### C-44e4672e3000 — Evidence frame position
 
 | Field | Implemented value |
 |---|---|
@@ -16748,7 +16702,7 @@ st.dataframe([dict(frame=q['frame'], included=q['included'], detected=q['detecte
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:268 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:271 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16763,7 +16717,7 @@ st.number_input('Evidence frame position', min_value=0, max_value=max(0, len(res
 
 </details>
 
-#### C-c35676e68de9 — Source expression: Unlabelled json in render_result
+#### C-fe1d9072360e — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -16796,7 +16750,7 @@ st.number_input('Evidence frame position', min_value=0, max_value=max(0, len(res
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:270 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:273 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16811,7 +16765,7 @@ st.json(result['observation_quality'][index])
 
 </details>
 
-#### C-913171370004 — Source expression: Unlabelled json in render_result
+#### C-60d62ac8a112 — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -16844,7 +16798,7 @@ st.json(result['observation_quality'][index])
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:270 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:273 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16859,7 +16813,7 @@ st.json(result['references'][index])
 
 </details>
 
-#### C-b9ece45cf565 — Each population compared temporally against its own reference, not against ground truth
+#### C-3eb333322572 — Each population compared temporally against its own reference, not against ground truth
 
 | Field | Implemented value |
 |---|---|
@@ -16892,7 +16846,7 @@ st.json(result['references'][index])
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:271 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:274 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16910,7 +16864,7 @@ st.dataframe([r for r in result['population_comparison'] if r['frame_index'] == 
 
 ### F3.2.3 — F3.2.3 · Context
 
-#### C-0ef8897f237b — Source expression: Unlabelled json in render_result
+#### C-adb58b841378 — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -16943,7 +16897,7 @@ st.dataframe([r for r in result['population_comparison'] if r['frame_index'] == 
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:276 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:279 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -16960,7 +16914,7 @@ st.json([result['context'][i] for i in indexes])
 
 ### F3.2.4 — F3.2.4 · Exports
 
-#### C-c2c82a365ebd — Export breakdown analysis
+#### C-b2da2804bdc8 — Export breakdown analysis
 
 | Field | Implemented value |
 |---|---|
@@ -16993,7 +16947,7 @@ st.json([result['context'][i] for i in indexes])
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:279 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:282 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17008,7 +16962,7 @@ st.button('Export breakdown analysis')
 
 </details>
 
-#### C-8ccd0115838b — Export selected candidate
+#### C-9d0ecc718568 — Export selected candidate
 
 | Field | Implemented value |
 |---|---|
@@ -17041,7 +16995,7 @@ st.button('Export breakdown analysis')
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:280 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:283 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17056,7 +17010,7 @@ st.button('Export selected candidate', disabled=candidate is None)
 
 </details>
 
-#### C-10a4bdcc8f3b — Source expression: 'Download ' + path.name
+#### C-13c7677e280b — Source expression: 'Download ' + path.name
 
 | Field | Implemented value |
 |---|---|
@@ -17089,7 +17043,7 @@ st.button('Export selected candidate', disabled=candidate is None)
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:283 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:286 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17104,7 +17058,7 @@ st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name
 
 </details>
 
-#### C-78896f6d55e9 — Source expression: Unlabelled json in render_result
+#### C-a42619cae063 — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -17137,7 +17091,7 @@ st.download_button('Download '+path.name, path.read_bytes(), file_name=path.name
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:284 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:287 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17154,7 +17108,7 @@ st.json(envelope(result, candidate))
 
 ### F3.3.1 — F3.3.1 · Timeline and space
 
-#### C-b147f4b8c9c3 — Recovery timeline indicator
+#### C-9c9f2cdf17a3 — Recovery timeline indicator
 
 | Field | Implemented value |
 |---|---|
@@ -17187,7 +17141,7 @@ st.json(envelope(result, candidate))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:201 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:206 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17202,7 +17156,7 @@ st.selectbox('Recovery timeline indicator', candidate['indicators'], key=p+'_met
 
 </details>
 
-#### C-e0399aa693e2 — Reference representative
+#### C-8d481c74acd7 — Reference representative
 
 | Field | Implemented value |
 |---|---|
@@ -17235,7 +17189,7 @@ st.selectbox('Recovery timeline indicator', candidate['indicators'], key=p+'_met
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:209 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:214 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17250,7 +17204,7 @@ st.button(label, key=p+label, disabled=index is None)
 
 </details>
 
-#### C-0ec023d9f4cd — Candidate onset
+#### C-c1bb7445653c — Candidate onset
 
 | Field | Implemented value |
 |---|---|
@@ -17283,7 +17237,7 @@ st.button(label, key=p+label, disabled=index is None)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:209 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:214 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17298,7 +17252,7 @@ st.button(label, key=p+label, disabled=index is None)
 
 </details>
 
-#### C-91062630f3c6 — Indicator peak
+#### C-66b4a878eda5 — Indicator peak
 
 | Field | Implemented value |
 |---|---|
@@ -17331,7 +17285,7 @@ st.button(label, key=p+label, disabled=index is None)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:209 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:214 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17346,7 +17300,7 @@ st.button(label, key=p+label, disabled=index is None)
 
 </details>
 
-#### C-1507e78d0219 — First return
+#### C-68f5eca50227 — First return
 
 | Field | Implemented value |
 |---|---|
@@ -17379,7 +17333,7 @@ st.button(label, key=p+label, disabled=index is None)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:209 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:214 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17394,7 +17348,7 @@ st.button(label, key=p+label, disabled=index is None)
 
 </details>
 
-#### C-231d34776e2e — Recovery confirmation
+#### C-c3deaff89626 — Recovery confirmation
 
 | Field | Implemented value |
 |---|---|
@@ -17427,7 +17381,7 @@ st.button(label, key=p+label, disabled=index is None)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:209 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:214 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17442,7 +17396,7 @@ st.button(label, key=p+label, disabled=index is None)
 
 </details>
 
-#### C-9d5ddd1eca4e — Horizon last observation
+#### C-09e0b0d225d2 — Horizon last observation
 
 | Field | Implemented value |
 |---|---|
@@ -17475,7 +17429,7 @@ st.button(label, key=p+label, disabled=index is None)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:209 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:214 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17490,7 +17444,7 @@ st.button(label, key=p+label, disabled=index is None)
 
 </details>
 
-#### C-8b3b44e5be27 — Recovery frame position
+#### C-ea40f68e3671 — Recovery frame position
 
 | Field | Implemented value |
 |---|---|
@@ -17523,7 +17477,7 @@ st.button(label, key=p+label, disabled=index is None)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:210 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:215 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17538,7 +17492,7 @@ st.number_input('Recovery frame position', min_value=0, max_value=len(bundle['fr
 
 </details>
 
-#### C-846463cf2991 — Frozen-reference band, candidate, return, confirmation, stability, gaps and population changes
+#### C-59daddd3293a — Frozen-reference band, candidate, return, confirmation, stability, gaps and population changes
 
 | Field | Implemented value |
 |---|---|
@@ -17571,7 +17525,7 @@ st.number_input('Recovery frame position', min_value=0, max_value=len(bundle['fr
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:212 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:217 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17586,7 +17540,7 @@ st.plotly_chart(timeline_figure(candidate, metric, cursor), key=chart_key, on_se
 
 </details>
 
-#### C-5a96d4261684 — Recovery spatial layers
+#### C-79baf6d47894 — Recovery spatial layers
 
 | Field | Implemented value |
 |---|---|
@@ -17619,7 +17573,7 @@ st.plotly_chart(timeline_figure(candidate, metric, cursor), key=chart_key, on_se
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:213 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:218 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17634,7 +17588,7 @@ st.multiselect('Recovery spatial layers', LAYERS, default=list(DEFAULT_LAYERS), 
 
 </details>
 
-#### C-deb9e2cfb940 — Real reference representative with separate detected and extrapolated player symbols
+#### C-8c6f0515a559 — Real reference representative with separate detected and extrapolated player symbols
 
 | Field | Implemented value |
 |---|---|
@@ -17667,7 +17621,7 @@ st.multiselect('Recovery spatial layers', LAYERS, default=list(DEFAULT_LAYERS), 
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:220 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:225 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17682,7 +17636,7 @@ st.image('data:image/svg+xml;base64,'+base64.b64encode(shape_svg(bundle, index, 
 
 </details>
 
-#### C-9b701170b39f — Selected original frame with separate detected and extrapolated player symbols
+#### C-423308fd1631 — Selected original frame with separate detected and extrapolated player symbols
 
 | Field | Implemented value |
 |---|---|
@@ -17715,7 +17669,7 @@ st.image('data:image/svg+xml;base64,'+base64.b64encode(shape_svg(bundle, index, 
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:220 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:225 |
 | source function | spatial |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17732,7 +17686,7 @@ st.image('data:image/svg+xml;base64,'+base64.b64encode(shape_svg(bundle, index, 
 
 ### F3.3.2 — F3.3.2 · Metrics and quality
 
-#### C-fade7fc2da7d — Source expression: Unlabelled json in render_recovery
+#### C-42ed24153f61 — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -17765,7 +17719,7 @@ st.image('data:image/svg+xml;base64,'+base64.b64encode(shape_svg(bundle, index, 
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:165 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:170 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17780,7 +17734,7 @@ st.json(candidate['indicator_results'], expanded=False)
 
 </details>
 
-#### C-bec4b7c45f92 — Independent magnitude, proportion, rate and residual by metric and temporal anchor
+#### C-1c501f7eb933 — Independent magnitude, proportion, rate and residual by metric and temporal anchor
 
 | Field | Implemented value |
 |---|---|
@@ -17813,7 +17767,7 @@ st.json(candidate['indicator_results'], expanded=False)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:166 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:171 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17828,7 +17782,7 @@ st.dataframe(candidate['metrics'], alt='Independent magnitude, proportion, rate 
 
 </details>
 
-#### C-845d5ff93b89 — Source expression: Unlabelled json in render_recovery
+#### C-70af438cc78a — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -17861,7 +17815,7 @@ st.dataframe(candidate['metrics'], alt='Independent magnitude, proportion, rate 
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:167 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:172 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17876,7 +17830,7 @@ st.json(candidate['observation_quality'], expanded=False)
 
 </details>
 
-#### C-3a1ebc7ed935 — Separate-population temporal sensitivity to each onset-frozen reference
+#### C-00c804a5ed87 — Separate-population temporal sensitivity to each onset-frozen reference
 
 | Field | Implemented value |
 |---|---|
@@ -17909,7 +17863,7 @@ st.json(candidate['observation_quality'], expanded=False)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:168 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:173 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17924,7 +17878,7 @@ st.dataframe(candidate['population_comparison'], alt='Separate-population tempor
 
 </details>
 
-#### C-3db925ec1323 — Source expression: Unlabelled json in render_recovery
+#### C-817e2c959683 — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -17957,7 +17911,7 @@ st.dataframe(candidate['population_comparison'], alt='Separate-population tempor
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:169 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:174 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -17974,7 +17928,7 @@ st.json(candidate['warnings'])
 
 ### F3.3.3 — F3.3.3 · Frozen reference
 
-#### C-89583f5f0288 — Source expression: Unlabelled json in render_recovery
+#### C-a3fb89fe0e87 — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -18007,7 +17961,7 @@ st.json(candidate['warnings'])
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:170 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:175 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -18024,7 +17978,7 @@ st.json(candidate['reference'])
 
 ### F3.3.4 — F3.3.4 · Context
 
-#### C-9f5dce3eb2a4 — Source expression: Unlabelled json in render_recovery
+#### C-b54a50d8f34e — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -18057,7 +18011,7 @@ st.json(candidate['reference'])
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:173 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:178 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -18074,7 +18028,7 @@ st.json(candidate['context'], expanded=False)
 
 ### F3.3.5 — F3.3.5 · Exports
 
-#### C-7f81290d7ef6 — Export recovery analysis
+#### C-d3f76e2c1964 — Export recovery analysis
 
 | Field | Implemented value |
 |---|---|
@@ -18107,7 +18061,7 @@ st.json(candidate['context'], expanded=False)
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:175 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:180 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -18122,7 +18076,7 @@ st.button('Export recovery analysis', key='recovery_export_all')
 
 </details>
 
-#### C-8bd8fa2a7adc — Export selected recovery and spatial views
+#### C-52e5135c204d — Export selected recovery and spatial views
 
 | Field | Implemented value |
 |---|---|
@@ -18155,7 +18109,7 @@ st.button('Export recovery analysis', key='recovery_export_all')
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:176 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:181 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -18170,7 +18124,7 @@ st.button('Export selected recovery and spatial views', key='recovery_export_sel
 
 </details>
 
-#### C-287b5364993a — Source expression: 'Download ' + path.name
+#### C-dfa500afbe14 — Source expression: 'Download ' + path.name
 
 | Field | Implemented value |
 |---|---|
@@ -18203,7 +18157,7 @@ st.button('Export selected recovery and spatial views', key='recovery_export_sel
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:179 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:184 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -18958,7 +18912,7 @@ st.json(envelope(result), expanded=False)
 
 ### F3.5A.4 — F3.5A.4 · Recovery
 
-#### C-349026bc3be6 — Fingerprint candidate
+#### C-93aa62eed818 — Fingerprint candidate
 
 | Field | Implemented value |
 |---|---|
@@ -18979,7 +18933,7 @@ st.json(envelope(result), expanded=False)
 | options kind | Episode-dependent options |
 | available options | Source expression: list(dict.fromkeys((f['candidate_id'] for f in fp))) |
 | options source | list(dict.fromkeys((f['candidate_id'] for f in fp))) |
-| display rule | Original values displayed directly |
+| display rule | lambda k: labels.get(k, str(k)) — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta. |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
@@ -18991,7 +18945,7 @@ st.json(envelope(result), expanded=False)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:187 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:192 |
 | source function | render_fingerprint |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19001,12 +18955,13 @@ st.json(envelope(result), expanded=False)
 <details><summary>Exact source call</summary>
 
 ```python
-st.selectbox('Fingerprint candidate',list(dict.fromkeys(f['candidate_id'] for f in fp)),key='intelligence_fingerprint_candidate_'+mid,persist_state='session')
+st.selectbox('Fingerprint candidate',list(dict.fromkeys(f['candidate_id'] for f in fp)),key='intelligence_fingerprint_candidate_'+mid,persist_state='session',
+                           format_func=lambda k: labels.get(k,str(k)))
 ```
 
 </details>
 
-#### C-ae14c1b5819a — Fingerprint view
+#### C-ec214db001ac — Fingerprint view
 
 | Field | Implemented value |
 |---|---|
@@ -19039,7 +18994,7 @@ st.selectbox('Fingerprint candidate',list(dict.fromkeys(f['candidate_id'] for f 
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:189 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:196 |
 | source function | render_fingerprint |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19054,7 +19009,7 @@ st.segmented_control('Fingerprint view',['Recovery Magnitude','Recovery Timing',
 
 </details>
 
-#### C-4272de66775c — Magnitude measure
+#### C-35c50b6d1361 — Magnitude measure
 
 | Field | Implemented value |
 |---|---|
@@ -19087,7 +19042,7 @@ st.segmented_control('Fingerprint view',['Recovery Magnitude','Recovery Timing',
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:190 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:197 |
 | source function | render_fingerprint |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19102,7 +19057,7 @@ st.selectbox('Magnitude measure',['proportion','magnitude','residual','reference
 
 </details>
 
-#### C-b50ac02bf0b6 — Independent recovery indicator magnitudes, timing or stability without a composite score
+#### C-6bd96cdeb689 — Independent recovery indicator magnitudes, timing or stability without a composite score
 
 | Field | Implemented value |
 |---|---|
@@ -19135,7 +19090,7 @@ st.selectbox('Magnitude measure',['proportion','magnitude','residual','reference
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:191 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:198 |
 | source function | render_fingerprint |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19150,7 +19105,7 @@ st.plotly_chart(fingerprint_figure(fp,view,metric),alt='Independent recovery ind
 
 </details>
 
-#### C-a12a9a0ac073 — Independent indicator evidence and original reference anchors
+#### C-f3230c59c11b — Independent indicator evidence and original reference anchors
 
 | Field | Implemented value |
 |---|---|
@@ -19183,7 +19138,7 @@ st.plotly_chart(fingerprint_figure(fp,view,metric),alt='Independent recovery ind
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:192 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:199 |
 | source function | render_fingerprint |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19198,7 +19153,7 @@ st.dataframe(compact_table(fingerprint_rows(fp,view)),hide_index=True,alt='Indep
 
 </details>
 
-#### C-1761676d0475 — Source expression: Unlabelled json in render_fingerprint
+#### C-b900a985e676 — Source expression: Unlabelled json in render_fingerprint
 
 | Field | Implemented value |
 |---|---|
@@ -19231,7 +19186,7 @@ st.dataframe(compact_table(fingerprint_rows(fp,view)),hide_index=True,alt='Indep
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:194 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:201 |
 | source function | render_fingerprint |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19248,7 +19203,7 @@ st.json(dict(combined_criterion=combined),expanded=False)
 
 ### F3.5A.5 — F3.5A.5 · Readiness
 
-#### C-f3bebfb7470c — Prior orientation domain
+#### C-adc988d43a06 — Prior orientation domain
 
 | Field | Implemented value |
 |---|---|
@@ -19281,7 +19236,7 @@ st.json(dict(combined_criterion=combined),expanded=False)
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:201 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:208 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19296,7 +19251,7 @@ st.segmented_control('Prior orientation domain',['axial','directional'],default=
 
 </details>
 
-#### C-3cacb8a83882 — Geometric reference
+#### C-4561c1321e3f — Geometric reference
 
 | Field | Implemented value |
 |---|---|
@@ -19329,7 +19284,7 @@ st.segmented_control('Prior orientation domain',['axial','directional'],default=
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:202 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:209 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19344,7 +19299,7 @@ st.selectbox('Geometric reference',['post_displacement','ball','opponent','teamm
 
 </details>
 
-#### C-8a577c101815 — Subsequent movement metric
+#### C-ea95991cd707 — Subsequent movement metric
 
 | Field | Implemented value |
 |---|---|
@@ -19377,7 +19332,7 @@ st.selectbox('Geometric reference',['post_displacement','ball','opponent','teamm
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:203 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:210 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19392,7 +19347,7 @@ st.selectbox('Subsequent movement metric',['seconds_to_confirmation','seconds_to
 
 </details>
 
-#### C-0cfc223b6c64 — Matrix players
+#### C-5f33a2617a82 — Matrix players
 
 | Field | Implemented value |
 |---|---|
@@ -19425,7 +19380,7 @@ st.selectbox('Subsequent movement metric',['seconds_to_confirmation','seconds_to
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:204 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:211 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19440,7 +19395,7 @@ st.multiselect('Matrix players',[r['player_id'] for r in rows],default=[r['playe
 
 </details>
 
-#### C-1e3a19eeb19a — Identifiable player and anchor observations with separate unavailable and censored counts
+#### C-e32aaf16519a — Identifiable player and anchor observations with separate unavailable and censored counts
 
 | Field | Implemented value |
 |---|---|
@@ -19473,7 +19428,7 @@ st.multiselect('Matrix players',[r['player_id'] for r in rows],default=[r['playe
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:207 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:214 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19488,7 +19443,7 @@ st.plotly_chart(matrix_figure(points),key=key,on_select=lambda:select_cursor(mod
 
 </details>
 
-#### C-3496a0891d78 — All selected players including missing angles, missing times, preexisting movement and censoring
+#### C-5f66bb1a5eeb — All selected players including missing angles, missing times, preexisting movement and censoring
 
 | Field | Implemented value |
 |---|---|
@@ -19521,7 +19476,7 @@ st.plotly_chart(matrix_figure(points),key=key,on_select=lambda:select_cursor(mod
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:211 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:218 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19536,7 +19491,7 @@ st.dataframe(compact_table(points),hide_index=True,alt='All selected players inc
 
 </details>
 
-#### C-ee8ce071f1b2 — Evidence player
+#### C-c8a41cb4aa12 — Evidence player
 
 | Field | Implemented value |
 |---|---|
@@ -19569,7 +19524,7 @@ st.dataframe(compact_table(points),hide_index=True,alt='All selected players inc
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:212 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:219 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19584,7 +19539,7 @@ st.selectbox('Evidence player',[r['player_id'] for r in rows],key='intelligence_
 
 </details>
 
-#### C-872ad15a2bcb — Select player evidence
+#### C-436e2f7a5c88 — Select player evidence
 
 | Field | Implemented value |
 |---|---|
@@ -19617,7 +19572,7 @@ st.selectbox('Evidence player',[r['player_id'] for r in rows],key='intelligence_
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:213 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:220 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19632,7 +19587,7 @@ st.button('Select player evidence',key='intelligence_select_player')
 
 </details>
 
-#### C-9e6f102edac0 — Source expression: Unlabelled json in render_matrix
+#### C-4266d5f43987 — Source expression: Unlabelled json in render_matrix
 
 | Field | Implemented value |
 |---|---|
@@ -19665,7 +19620,7 @@ st.button('Select player evidence',key='intelligence_select_player')
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:215 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:222 |
 | source function | render_matrix |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19682,7 +19637,7 @@ st.json(dict(anchor=row['anchor'],window=row['window'],configuration=row['config
 
 ### F3.5B.5.1 — F3.5B.5.1 · Contextual metric
 
-#### C-5ca52e682a8e — Active contextual metric
+#### C-68277badcff9 — Active contextual metric
 
 | Field | Implemented value |
 |---|---|
@@ -19715,7 +19670,7 @@ st.json(dict(anchor=row['anchor'],window=row['window'],configuration=row['config
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:233 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:252 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19732,7 +19687,7 @@ st.selectbox('Active contextual metric',metrics,key='wb_metric_'+mid)
 
 ### F3.5B.5.5 — F3.5B.5.5 · Observation details
 
-#### C-491eede0b4c2 — Source expression: Unlabelled json in _workbench_panel
+#### C-76276e032fb3 — Source expression: Unlabelled json in _workbench_panel
 
 | Field | Implemented value |
 |---|---|
@@ -19765,7 +19720,7 @@ st.selectbox('Active contextual metric',metrics,key='wb_metric_'+mid)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:229 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:248 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -19912,7 +19867,7 @@ st.sidebar.expander(section_label('SB.3'))
 | user action | Set Resource profile within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/app_ui.py:72 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -19960,7 +19915,7 @@ st.selectbox('Resource profile',list(PROFILES),index=list(PROFILES).index(profil
 | user action | Set Episode catalog pin within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/app_ui.py:76 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -20029,7 +19984,7 @@ st.button('Release session memory',key='_release_session_memory')
 
 ### SB.4 — SB.4 · Sources and executed results
 
-#### C-0d8ecccd9cfb — SB.4 · Sources and executed results
+#### C-9307b670f64c — SB.4 · Sources and executed results
 
 | Field | Implemented value |
 |---|---|
@@ -20061,8 +20016,8 @@ st.button('Release session memory',key='_release_session_memory')
 | user action | Expand/collapse this section. |
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:36 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:41 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20077,7 +20032,7 @@ st.expander(section_label('SB.4'))
 
 </details>
 
-#### C-aa3bd4a7b9a7 — Workbench Body Pose source
+#### C-fa9ae1a24b80 — Workbench Body Pose source
 
 | Field | Implemented value |
 |---|---|
@@ -20110,7 +20065,7 @@ st.expander(section_label('SB.4'))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:37 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:42 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20125,7 +20080,7 @@ st.selectbox('Workbench Body Pose source',['full','sample'],key='wb_scope_'+mid,
 
 </details>
 
-#### C-43d237f27b6c — Open existing Pose window
+#### C-e7dee85365e4 — Open existing Pose window
 
 | Field | Implemented value |
 |---|---|
@@ -20158,7 +20113,7 @@ st.selectbox('Workbench Body Pose source',['full','sample'],key='wb_scope_'+mid,
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:38 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:43 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20173,7 +20128,7 @@ st.button('Open existing Pose window',key='wb_pose_open')
 
 </details>
 
-#### C-39cabd1b8216 — Metric population
+#### C-cc6887333985 — Metric population
 
 | Field | Implemented value |
 |---|---|
@@ -20206,7 +20161,7 @@ st.button('Open existing Pose window',key='wb_pose_open')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:43 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:48 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20221,7 +20176,7 @@ st.selectbox('Metric population',['outfield','full_team','detected_outfield','de
 
 </details>
 
-#### C-7da76d546910 — List existing Workbench results
+#### C-fff21caea2e2 — List existing Workbench results
 
 | Field | Implemented value |
 |---|---|
@@ -20254,7 +20209,7 @@ st.selectbox('Metric population',['outfield','full_team','detected_outfield','de
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:44 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:51 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20269,7 +20224,7 @@ st.button('List existing Workbench results',key='wb_inventory')
 
 </details>
 
-#### C-719830b5d171 — Shape Workbench result
+#### C-c46661dc6dab — Shape Workbench result
 
 | Field | Implemented value |
 |---|---|
@@ -20302,7 +20257,7 @@ st.button('List existing Workbench results',key='wb_inventory')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:51 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:63 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20317,7 +20272,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 
 </details>
 
-#### C-d59997004e5e — Source expression: Unlabelled json in render_workbench
+#### C-9609d27d7379 — Source expression: Unlabelled json in render_workbench
 
 | Field | Implemented value |
 |---|---|
@@ -20350,7 +20305,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:52 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:64 |
 | source function | render_workbench |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -20365,7 +20320,7 @@ st.json(options[chosen[e]]['identity'],expanded=False)
 
 </details>
 
-#### C-ff9327bce450 — Breakdown Workbench result
+#### C-1a97911513a2 — Breakdown Workbench result
 
 | Field | Implemented value |
 |---|---|
@@ -20398,7 +20353,7 @@ st.json(options[chosen[e]]['identity'],expanded=False)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:51 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:63 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20413,7 +20368,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 
 </details>
 
-#### C-895d228f4a03 — Recovery Workbench result
+#### C-afbb36156acf — Recovery Workbench result
 
 | Field | Implemented value |
 |---|---|
@@ -20446,7 +20401,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:51 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:63 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20461,7 +20416,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 
 </details>
 
-#### C-02285a838d1e — Readiness Workbench result
+#### C-6232360f9668 — Readiness Workbench result
 
 | Field | Implemented value |
 |---|---|
@@ -20494,7 +20449,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:51 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:63 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20509,7 +20464,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 
 </details>
 
-#### C-0728f3c50107 — Load chosen Workbench evidence
+#### C-cd9b7a083079 — Load chosen Workbench evidence
 
 | Field | Implemented value |
 |---|---|
@@ -20542,7 +20497,7 @@ st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lamb
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:53 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:66 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20557,55 +20512,7 @@ st.button('Load chosen Workbench evidence',key='wb_load')
 
 </details>
 
-#### C-4b11a1de9cda — Explicit result identity and compatibility
-
-| Field | Implemented value |
-|---|---|
-| navigation id | SB.4 |
-| parent navigation id | — |
-| main tab label | Shared; see applies_to |
-| sub tab label | — |
-| third level or section label | SB.4 · Sources and executed results |
-| sidebar section | SB.4 · Sources and executed results |
-| full navigation path | Sidebar > SB.4 · Sources and executed results |
-| applies to | ["F3.5B"] |
-| visible control label | Explicit result identity and compatibility |
-| applicable navigation paths | ["F3 · Defensive Intelligence > F3.5B · Tactical Workbench"] |
-| label kind | Exact |
-| control type | dataframe |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Tactical Workbench active with an open episode. |
-| conditional visibility | NOT (not model) AND runtime.evidence |
-| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
-| form | — |
-| user action | Inspect the table; use its built-in search/column/fullscreen/CSV toolbar where available. |
-| observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:59 |
-| source function | render_workbench |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.dataframe([dict(engine=e,status=r['status'],reasons='; '.join(r.get('reasons',[])),key=r.get('key')) for e,r in runtime.evidence.items()],hide_index=True,alt='Explicit result identity and compatibility')
-```
-
-</details>
-
-#### C-3130dc5b4c76 — Displayed candidate
+#### C-517c7a81a293 — Displayed candidate
 
 | Field | Implemented value |
 |---|---|
@@ -20626,7 +20533,7 @@ st.dataframe([dict(engine=e,status=r['status'],reasons='; '.join(r.get('reasons'
 | options kind | Episode-dependent options |
 | available options | Source expression: [None] + candidates |
 | options source | [None] + candidates |
-| display rule | Original values displayed directly |
+| display rule | labels.__getitem__ — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta. |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
@@ -20638,7 +20545,7 @@ st.dataframe([dict(engine=e,status=r['status'],reasons='; '.join(r.get('reasons'
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:65 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:79 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20648,12 +20555,12 @@ st.dataframe([dict(engine=e,status=r['status'],reasons='; '.join(r.get('reasons'
 <details><summary>Exact source call</summary>
 
 ```python
-st.selectbox('Displayed candidate',[None]+candidates,key=ckey,on_change=lambda:setattr(state,'candidate',st.session_state[ckey]))
+st.selectbox('Displayed candidate',[None]+candidates,key=ckey,format_func=labels.__getitem__,on_change=lambda:setattr(state,'candidate',st.session_state[ckey]))
 ```
 
 </details>
 
-#### C-31f03fb16969 — Open Shape controls
+#### C-e2d2b30db519 — Open Shape controls
 
 | Field | Implemented value |
 |---|---|
@@ -20686,7 +20593,7 @@ st.selectbox('Displayed candidate',[None]+candidates,key=ckey,on_change=lambda:s
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:68 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:83 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20701,7 +20608,7 @@ st.button('Open '+engine.title()+' controls',key='wb_engine_'+engine,on_click=op
 
 </details>
 
-#### C-0abcafb25b0d — Open Breakdown controls
+#### C-2c9f4f737f7e — Open Breakdown controls
 
 | Field | Implemented value |
 |---|---|
@@ -20734,7 +20641,7 @@ st.button('Open '+engine.title()+' controls',key='wb_engine_'+engine,on_click=op
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:68 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:83 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20749,7 +20656,7 @@ st.button('Open '+engine.title()+' controls',key='wb_engine_'+engine,on_click=op
 
 </details>
 
-#### C-10256b29f7d0 — Open Recovery controls
+#### C-5da0171de6b3 — Open Recovery controls
 
 | Field | Implemented value |
 |---|---|
@@ -20782,7 +20689,7 @@ st.button('Open '+engine.title()+' controls',key='wb_engine_'+engine,on_click=op
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:68 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:83 |
 | source function | render_workbench |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -22292,13 +22199,13 @@ st.json(q['sync']['counts'])
 | user action | Expand/collapse this section. |
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/pose_ui.py:132 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -22310,7 +22217,7 @@ st.expander(section_label('F1.4.3'))
 
 ### F1.4.4 — F1.4.4 · Anatomical consistency and issues
 
-#### C-0daf8d5a7d66 — F1.4.4 · Anatomical consistency and issues
+#### C-28212dacd8ac — F1.4.4 · Anatomical consistency and issues
 
 | Field | Implemented value |
 |---|---|
@@ -22343,7 +22250,7 @@ st.expander(section_label('F1.4.3'))
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:135 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:138 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -22358,7 +22265,7 @@ st.expander(section_label('F1.4.4'))
 
 </details>
 
-#### C-23b1d389cc44 — Source expression: Unlabelled json in render_pose
+#### C-0f235ff1c481 — Source expression: Unlabelled json in render_pose
 
 | Field | Implemented value |
 |---|---|
@@ -22391,7 +22298,7 @@ st.expander(section_label('F1.4.4'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:135 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:138 |
 | source function | render_pose |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -24538,7 +24445,7 @@ st.json({k:{a:b for a,b in v.items() if a!='report'} for k,v in engine.xy_engine
 
 ### F2.2.6 — F2.2.6 · Per-player availability and product differences
 
-#### C-a5957d2740f9 — F2.2.6 · Per-player availability and product differences
+#### C-72a72de570aa — F2.2.6 · Per-player availability and product differences
 
 | Field | Implemented value |
 |---|---|
@@ -24571,7 +24478,7 @@ st.json({k:{a:b for a,b in v.items() if a!='report'} for k,v in engine.xy_engine
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:236 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:239 |
 | source function | _player |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -24586,7 +24493,7 @@ st.expander(section_label('F2.2.6'))
 
 </details>
 
-#### C-8967225b8bcc — Observed joint availability and verified XY product differences
+#### C-e0f380329a12 — Observed joint availability and verified XY product differences
 
 | Field | Implemented value |
 |---|---|
@@ -24619,7 +24526,7 @@ st.expander(section_label('F2.2.6'))
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:237 |
+| implementation source reference | src/defensive_intelligence/pose_explorer_ui.py:240 |
 | source function | _player |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -24833,7 +24740,7 @@ st.button('Review derived analysis', on_click=activate, args=(mid, key))
 
 ### F2.3.2.1 — F2.3.2.1 · Advanced filters (optional)
 
-#### C-600d1cda03f5 — F2.3.2.1 · Advanced filters (optional)
+#### C-136d8b043a94 — F2.3.2.1 · Advanced filters (optional)
 
 | Field | Implemented value |
 |---|---|
@@ -24866,7 +24773,7 @@ st.button('Review derived analysis', on_click=activate, args=(mid, key))
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:104 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:105 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -24881,7 +24788,7 @@ st.expander(section_label('F2.3.2.1'), expanded=False)
 
 </details>
 
-#### C-8a9f41f870f8 — Defending team
+#### C-02a12bf977d3 — Defending team
 
 | Field | Implemented value |
 |---|---|
@@ -24914,7 +24821,7 @@ st.expander(section_label('F2.3.2.1'), expanded=False)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:112 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:113 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -24931,7 +24838,7 @@ st.multiselect(label, options,
 
 </details>
 
-#### C-146111b8c801 — Period
+#### C-35a37d6d549e — Period
 
 | Field | Implemented value |
 |---|---|
@@ -24964,7 +24871,7 @@ st.multiselect(label, options,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:112 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:113 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -24981,7 +24888,7 @@ st.multiselect(label, options,
 
 </details>
 
-#### C-87120bcbc6ff — Defensive category
+#### C-5bd51c7ffd8a — Defensive category
 
 | Field | Implemented value |
 |---|---|
@@ -25014,7 +24921,7 @@ st.multiselect(label, options,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:112 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:113 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25031,7 +24938,7 @@ st.multiselect(label, options,
 
 </details>
 
-#### C-93ed9b64fdf0 — Offensive category
+#### C-6f38b64b0f6e — Offensive category
 
 | Field | Implemented value |
 |---|---|
@@ -25064,7 +24971,7 @@ st.multiselect(label, options,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:112 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:113 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25081,7 +24988,7 @@ st.multiselect(label, options,
 
 </details>
 
-#### C-b46e46b155c8 — Quality status
+#### C-f0d3254c0328 — Quality status
 
 | Field | Implemented value |
 |---|---|
@@ -25114,7 +25021,7 @@ st.multiselect(label, options,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:112 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:113 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25131,7 +25038,7 @@ st.multiselect(label, options,
 
 </details>
 
-#### C-68f687e97736 — Filter Duration (seconds)
+#### C-722056090bb6 — Filter Duration (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -25164,7 +25071,7 @@ st.multiselect(label, options,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:118 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:119 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25179,7 +25086,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 
 </details>
 
-#### C-df3bcad626cb — Minimum Duration (seconds)
+#### C-5c118612563f — Minimum Duration (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -25212,7 +25119,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:122 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25227,7 +25134,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-2e3fc1e54e8f — Maximum Duration (seconds)
+#### C-e4c51ec2f31c — Maximum Duration (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -25260,7 +25167,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25275,7 +25182,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-13931130bbda — Include unknown Duration (seconds)
+#### C-95d79a403442 — Include unknown Duration (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -25308,7 +25215,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:125 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25323,7 +25230,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 
 </details>
 
-#### C-4647b54f4611 — Filter XY coverage
+#### C-24d036aba9a8 — Filter XY coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25356,7 +25263,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:118 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:119 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25371,7 +25278,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 
 </details>
 
-#### C-a9ff4a35b953 — Minimum XY coverage
+#### C-f6cf29b12ccb — Minimum XY coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25404,7 +25311,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:122 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25419,7 +25326,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-d5f203bd1f4c — Maximum XY coverage
+#### C-3e1594b5de40 — Maximum XY coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25452,7 +25359,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25467,7 +25374,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-41a7435eeb7a — Include unknown XY coverage
+#### C-61caa8a43aa4 — Include unknown XY coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25500,7 +25407,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:125 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25515,7 +25422,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 
 </details>
 
-#### C-75706f32fdae — Filter Detection coverage
+#### C-763ccb83b082 — Filter Detection coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25548,7 +25455,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:118 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:119 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25563,7 +25470,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 
 </details>
 
-#### C-99511f38e140 — Minimum Detection coverage
+#### C-7832fe4b1cfa — Minimum Detection coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25596,7 +25503,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:122 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25611,7 +25518,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-c5a693b87dc4 — Maximum Detection coverage
+#### C-54c7cfea1a17 — Maximum Detection coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25644,7 +25551,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25659,7 +25566,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-437731935525 — Include unknown Detection coverage
+#### C-e7e0a866aea0 — Include unknown Detection coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25692,7 +25599,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:125 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25707,7 +25614,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 
 </details>
 
-#### C-f17a271359a6 — Filter Pose coverage
+#### C-787406ec3845 — Filter Pose coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25740,7 +25647,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:118 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:119 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25755,7 +25662,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 
 </details>
 
-#### C-970a0c4c7224 — Minimum Pose coverage
+#### C-52dd6c30d202 — Minimum Pose coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25788,7 +25695,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:122 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25803,7 +25710,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-e021379f7536 — Maximum Pose coverage
+#### C-5a92c65cc240 — Maximum Pose coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25836,7 +25743,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25851,7 +25758,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-3d1ac0e4efac — Include unknown Pose coverage
+#### C-a364dbb20c7b — Include unknown Pose coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25884,7 +25791,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:125 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25899,7 +25806,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 
 </details>
 
-#### C-c6de6d216c90 — Filter Ball coverage
+#### C-2427d7174a44 — Filter Ball coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25932,7 +25839,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:118 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:119 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -25947,7 +25854,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 
 </details>
 
-#### C-07a32f2eb69b — Minimum Ball coverage
+#### C-18837c8468ed — Minimum Ball coverage
 
 | Field | Implemented value |
 |---|---|
@@ -25980,7 +25887,7 @@ st.checkbox('Filter '+label, value=saved.get('enabled', False), key=prefix+field
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:122 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -25995,7 +25902,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-600f2a23268e — Maximum Ball coverage
+#### C-04c6794980a9 — Maximum Ball coverage
 
 | Field | Implemented value |
 |---|---|
@@ -26028,7 +25935,7 @@ st.number_input('Minimum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:123 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -26043,7 +25950,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 
 </details>
 
-#### C-897f29cc059e — Include unknown Ball coverage
+#### C-9ff0eca53435 — Include unknown Ball coverage
 
 | Field | Implemented value |
 |---|---|
@@ -26076,7 +25983,7 @@ st.number_input('Maximum '+label, min_value=0.0, max_value=upper, value=float(sa
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:125 |
 | source function | filters_ui |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -26091,7 +25998,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 
 </details>
 
-#### C-44910e007447 — Ball availability
+#### C-8b0f35933bd8 — Ball availability
 
 | Field | Implemented value |
 |---|---|
@@ -26124,7 +26031,7 @@ st.checkbox('Include unknown '+label, value=saved.get('include_unknown', True), 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:132 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26140,7 +26047,7 @@ st.selectbox(label, choices,
 
 </details>
 
-#### C-0ca7b1afe43f — Pose availability
+#### C-162495d12a81 — Pose availability
 
 | Field | Implemented value |
 |---|---|
@@ -26173,7 +26080,7 @@ st.selectbox(label, choices,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:132 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26189,7 +26096,7 @@ st.selectbox(label, choices,
 
 </details>
 
-#### C-259822eb7eb9 — EPV availability
+#### C-c40f9dbc9404 — EPV availability
 
 | Field | Implemented value |
 |---|---|
@@ -26222,7 +26129,7 @@ st.selectbox(label, choices,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:132 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26238,7 +26145,7 @@ st.selectbox(label, choices,
 
 </details>
 
-#### C-0daa8fb410e2 — Pressure availability
+#### C-ba2a3e591745 — Pressure availability
 
 | Field | Implemented value |
 |---|---|
@@ -26271,7 +26178,7 @@ st.selectbox(label, choices,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:132 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26287,7 +26194,7 @@ st.selectbox(label, choices,
 
 </details>
 
-#### C-61d1e7dd9347 — Reset filters
+#### C-75d811d0e862 — Reset filters
 
 | Field | Implemented value |
 |---|---|
@@ -26320,7 +26227,7 @@ st.selectbox(label, choices,
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:133 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:134 |
 | source function | filters_ui |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26337,7 +26244,7 @@ st.button('Reset filters', on_click=reset, args=(mid,))
 
 ### F2.3.3 — F2.3.3 · Episode Summary
 
-#### C-8197322f14e6 — Selected phase coverage with explicit numerators and denominators
+#### C-de87824f3342 — Selected phase coverage with explicit numerators and denominators
 
 | Field | Implemented value |
 |---|---|
@@ -26370,7 +26277,7 @@ st.button('Reset filters', on_click=reset, args=(mid,))
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:273 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:276 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -26390,7 +26297,7 @@ st.dataframe([dict(product='XY, all teams', observed=row['xy_available'], expect
 
 </details>
 
-#### C-80c193e637ab — Seconds before
+#### C-49ea02efa5be — Seconds before
 
 | Field | Implemented value |
 |---|---|
@@ -26422,8 +26329,8 @@ st.dataframe([dict(product='XY, all teams', observed=row['xy_available'], expect
 | user action | Set Seconds before within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:286 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:289 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26439,7 +26346,7 @@ st.selectbox('Seconds '+field, [0, 2, 3, 5, 10, 'Custom'], index=3,
 
 </details>
 
-#### C-5cfb4ecba212 — Custom seconds before
+#### C-70f089c07fcc — Custom seconds before
 
 | Field | Implemented value |
 |---|---|
@@ -26472,7 +26379,7 @@ st.selectbox('Seconds '+field, [0, 2, 3, 5, 10, 'Custom'], index=3,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:288 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:291 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -26488,7 +26395,7 @@ st.number_input('Custom seconds '+field, min_value=0.0, max_value=600.0, value=f
 
 </details>
 
-#### C-b6954f3d7d90 — Seconds after
+#### C-9ae667cb5bc7 — Seconds after
 
 | Field | Implemented value |
 |---|---|
@@ -26520,8 +26427,8 @@ st.number_input('Custom seconds '+field, min_value=0.0, max_value=600.0, value=f
 | user action | Set Seconds after within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:286 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:289 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26537,7 +26444,7 @@ st.selectbox('Seconds '+field, [0, 2, 3, 5, 10, 'Custom'], index=3,
 
 </details>
 
-#### C-68cbe8224237 — Custom seconds after
+#### C-6b0b41a0c40e — Custom seconds after
 
 | Field | Implemented value |
 |---|---|
@@ -26570,7 +26477,7 @@ st.selectbox('Seconds '+field, [0, 2, 3, 5, 10, 'Custom'], index=3,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:288 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:291 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -26586,7 +26493,7 @@ st.number_input('Custom seconds '+field, min_value=0.0, max_value=600.0, value=f
 
 </details>
 
-#### C-f0934709c686 — Selected official phase, original aggregate availability bins and dynamic event starts
+#### C-33e1098d3b08 — Selected official phase, original aggregate availability bins and dynamic event starts
 
 | Field | Implemented value |
 |---|---|
@@ -26619,7 +26526,7 @@ st.number_input('Custom seconds '+field, min_value=0.0, max_value=600.0, value=f
 | observable expected result | View/cursor/region changes according to the existing callback; missing observations stay missing. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:296 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:306 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -26635,7 +26542,7 @@ st.plotly_chart(timeline_figure(row, timeline), width='stretch', key='episode_ti
 
 </details>
 
-#### C-995e8da13df2 — Episode pose source
+#### C-a4f8d6a4aa64 — Episode pose source
 
 | Field | Implemented value |
 |---|---|
@@ -26668,7 +26575,7 @@ st.plotly_chart(timeline_figure(row, timeline), width='stretch', key='episode_ti
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:304 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:314 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26683,7 +26590,7 @@ st.selectbox('Episode pose source', ['full', 'sample'], key=f'episode_pose_scope
 
 </details>
 
-#### C-eca3b14901a2 — Open Defensive Shape
+#### C-7f771f9222ca — Open Defensive Shape
 
 | Field | Implemented value |
 |---|---|
@@ -26716,7 +26623,7 @@ st.selectbox('Episode pose source', ['full', 'sample'], key=f'episode_pose_scope
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:306 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:316 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26731,7 +26638,7 @@ st.button('Open Defensive Shape', disabled=not row['selectable'] or 'xy' not in 
 
 </details>
 
-#### C-8ea58d002343 — Open Defensive Breakdown
+#### C-97afc3b6bb13 — Open Defensive Breakdown
 
 | Field | Implemented value |
 |---|---|
@@ -26764,7 +26671,7 @@ st.button('Open Defensive Shape', disabled=not row['selectable'] or 'xy' not in 
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:308 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:318 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26779,7 +26686,7 @@ st.button('Open Defensive Breakdown', disabled=not row['selectable'] or 'xy' not
 
 </details>
 
-#### C-0f39459bd9c2 — Open Defensive Readiness
+#### C-0d0547e725c4 — Open Defensive Readiness
 
 | Field | Implemented value |
 |---|---|
@@ -26812,7 +26719,7 @@ st.button('Open Defensive Breakdown', disabled=not row['selectable'] or 'xy' not
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:311 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:321 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26827,7 +26734,7 @@ st.button('Open Defensive Readiness', disabled=not row['selectable'], key='offic
 
 </details>
 
-#### C-bba10650c1a5 — Open Defensive Episode Intelligence
+#### C-34352bcae97a — Open Defensive Episode Intelligence
 
 | Field | Implemented value |
 |---|---|
@@ -26859,13 +26766,13 @@ st.button('Open Defensive Readiness', disabled=not row['selectable'], key='offic
 | user action | Click Open Defensive Episode Intelligence. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:314 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:324 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -26875,7 +26782,7 @@ st.button('Open Defensive Episode Intelligence', disabled=not row['selectable'],
 
 </details>
 
-#### C-44d29cb7ff95 — Open Tactical Workbench
+#### C-76618e2efdc6 — Open Tactical Workbench
 
 | Field | Implemented value |
 |---|---|
@@ -26908,7 +26815,7 @@ st.button('Open Defensive Episode Intelligence', disabled=not row['selectable'],
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:317 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:327 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26923,7 +26830,7 @@ st.button('Open Tactical Workbench', disabled=not row['selectable'], key='offici
 
 </details>
 
-#### C-5ce56bd3ab5a — Inspect indexed window
+#### C-03ffe3f6435d — Inspect indexed window
 
 | Field | Implemented value |
 |---|---|
@@ -26956,7 +26863,7 @@ st.button('Open Tactical Workbench', disabled=not row['selectable'], key='offici
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:320 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:330 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -26971,7 +26878,7 @@ st.button('Inspect indexed window', disabled=not row['selectable'])
 
 </details>
 
-#### C-ba38d4440cca — Open in Match Replay
+#### C-cd01b6f9daef — Open in Match Replay
 
 | Field | Implemented value |
 |---|---|
@@ -27003,13 +26910,13 @@ st.button('Inspect indexed window', disabled=not row['selectable'])
 | user action | Click Open in Match Replay after opening the compatible bounded selection. |
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:326 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:336 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -27019,7 +26926,7 @@ st.button(label, disabled=not row['selectable'] or domain not in runtime.databas
 
 </details>
 
-#### C-895f48033373 — Open in Body Pose Explorer
+#### C-a67f6810ee12 — Open in Body Pose Explorer
 
 | Field | Implemented value |
 |---|---|
@@ -27052,7 +26959,7 @@ st.button(label, disabled=not row['selectable'] or domain not in runtime.databas
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:326 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:336 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -27067,7 +26974,7 @@ st.button(label, disabled=not row['selectable'] or domain not in runtime.databas
 
 </details>
 
-#### C-1c6eeba45998 — Source expression: Unlabelled json in render_summary
+#### C-bd2ed81db2e8 — Source expression: Unlabelled json in render_summary
 
 | Field | Implemented value |
 |---|---|
@@ -27100,7 +27007,7 @@ st.button(label, disabled=not row['selectable'] or domain not in runtime.databas
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:332 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:342 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -27117,7 +27024,7 @@ st.json(state['windows'])
 
 ### F2.3.3.1 — F2.3.3.1 · Indicators, denominators and timeline details
 
-#### C-26c05bb145dc — F2.3.3.1 · Indicators, denominators and timeline details
+#### C-7a8c5ba7205b — F2.3.3.1 · Indicators, denominators and timeline details
 
 | Field | Implemented value |
 |---|---|
@@ -27150,7 +27057,7 @@ st.json(state['windows'])
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:299 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:309 |
 | source function | render_summary |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -27165,7 +27072,7 @@ st.expander(section_label('F2.3.3.1'))
 
 </details>
 
-#### C-98ed76908f52 — Source expression: Unlabelled json in render_summary
+#### C-89cbdeebdd67 — Source expression: Unlabelled json in render_summary
 
 | Field | Implemented value |
 |---|---|
@@ -27198,7 +27105,7 @@ st.expander(section_label('F2.3.3.1'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:300 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:310 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -27213,7 +27120,7 @@ st.json(episode_summary(runtime.data, row, state['before'], state['after']))
 
 </details>
 
-#### C-9e96c0add738 — Source expression: Unlabelled json in render_summary
+#### C-9af2d78284fd — Source expression: Unlabelled json in render_summary
 
 | Field | Implemented value |
 |---|---|
@@ -27246,7 +27153,7 @@ st.json(episode_summary(runtime.data, row, state['before'], state['after']))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:301 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:311 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -27261,7 +27168,7 @@ st.json(timeline)
 
 </details>
 
-#### C-1868702ca814 — Source expression: Unlabelled json in render_summary
+#### C-cc3b58176e5f — Source expression: Unlabelled json in render_summary
 
 | Field | Implemented value |
 |---|---|
@@ -27294,7 +27201,7 @@ st.json(timeline)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:302 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:312 |
 | source function | render_summary |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -27311,7 +27218,7 @@ st.json({k: r['tables'].get('issues', []) for k, r in runtime.reports.items()})
 
 ### F2.3.4 — F2.3.4 · Catalog provenance and performance
 
-#### C-06e1d143594e — F2.3.4 · Catalog provenance and performance
+#### C-cf52326a420e — F2.3.4 · Catalog provenance and performance
 
 | Field | Implemented value |
 |---|---|
@@ -27344,7 +27251,7 @@ st.json({k: r['tables'].get('issues', []) for k, r in runtime.reports.items()})
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:262 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:265 |
 | source function | render_tactical |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -27359,7 +27266,7 @@ st.expander(section_label('F2.3.4'))
 
 </details>
 
-#### C-36a220a3d77f — Source expression: Unlabelled json in render_tactical
+#### C-7767d003ec3a — Source expression: Unlabelled json in render_tactical
 
 | Field | Implemented value |
 |---|---|
@@ -27392,7 +27299,7 @@ st.expander(section_label('F2.3.4'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:263 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:266 |
 | source function | render_tactical |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -28956,7 +28863,7 @@ st.number_input(INDICATORS[metric]+f' threshold ({UNITS[metric]})', min_value=0.
 
 ### F3.2.8 — F3.2.8 · Executed configuration, provenance and performance
 
-#### C-286ceb180343 — F3.2.8 · Executed configuration, provenance and performance
+#### C-4712d0ca9d9c — F3.2.8 · Executed configuration, provenance and performance
 
 | Field | Implemented value |
 |---|---|
@@ -28989,7 +28896,7 @@ st.number_input(INDICATORS[metric]+f' threshold ({UNITS[metric]})', min_value=0.
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:285 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:288 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29004,7 +28911,7 @@ st.expander(section_label('F3.2.8'))
 
 </details>
 
-#### C-28e67205b6c5 — Source expression: Unlabelled json in render_result
+#### C-861f345e2b98 — Source expression: Unlabelled json in render_result
 
 | Field | Implemented value |
 |---|---|
@@ -29037,7 +28944,7 @@ st.expander(section_label('F3.2.8'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/breakdown_ui.py:286 |
+| implementation source reference | src/defensive_intelligence/breakdown_ui.py:289 |
 | source function | render_result |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29055,7 +28962,7 @@ st.json(dict(configuration=result['configuration'], identity=result['identity'],
 
 ### F3.3.6 — F3.3.6 · Recovery provenance and performance
 
-#### C-223aeca0af50 — F3.3.6 · Recovery provenance and performance
+#### C-91e90f4776a7 — F3.3.6 · Recovery provenance and performance
 
 | Field | Implemented value |
 |---|---|
@@ -29088,7 +28995,7 @@ st.json(dict(configuration=result['configuration'], identity=result['identity'],
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:180 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:185 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29103,7 +29010,7 @@ st.expander(section_label('F3.3.6'))
 
 </details>
 
-#### C-898812173529 — Source expression: Unlabelled json in render_recovery
+#### C-92f674f28d18 — Source expression: Unlabelled json in render_recovery
 
 | Field | Implemented value |
 |---|---|
@@ -29136,7 +29043,7 @@ st.expander(section_label('F3.3.6'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/recovery_ui.py:181 |
+| implementation source reference | src/defensive_intelligence/recovery_ui.py:186 |
 | source function | render_recovery |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29445,7 +29352,7 @@ st.json(original)
 
 ### F3.5A.7 — F3.5A.7 · Choose executed configurations
 
-#### C-c72ddbe9b8ff — F3.5A.7 · Choose executed configurations
+#### C-1375993226c0 — F3.5A.7 · Choose executed configurations
 
 | Field | Implemented value |
 |---|---|
@@ -29477,13 +29384,13 @@ st.json(original)
 | user action | Expand/collapse this section. |
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:80 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:85 |
 | source function | render_intelligence |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
+| verification status | SOURCE_AND_UI_VERIFIED |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| ui observed | True |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -29493,7 +29400,7 @@ st.expander(section_label('F3.5A.7'),expanded=not bool(model['evidence']))
 
 </details>
 
-#### C-2c3619f49e2a — Shape executed result
+#### C-41999f3d7778 — Shape executed result
 
 | Field | Implemented value |
 |---|---|
@@ -29511,12 +29418,12 @@ st.expander(section_label('F3.5A.7'),expanded=not bool(model['evidence']))
 | control type | selectbox |
 | widget key | Source expression: 'intelligence_pick_' + e + '_' + mid |
 | declared widget key | 'intelligence_pick_' + e + '_' + mid |
-| options kind | Static options |
-| available options | [null] |
+| options kind | Data-dependent options |
+| available options | Source expression: [None] + list(lookup) |
 | options source | [None] + list(lookup) |
 | display rule | label |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
+| default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
 | prerequisites | Shared episode required; Open existing episode evidence, List saved episode results, choose exact identities and Load selected episode results. |
 | conditional visibility | NOT (raw is None) AND NOT ('resolver' not in model) AND inventory |
@@ -29525,8 +29432,8 @@ st.expander(section_label('F3.5A.7'),expanded=not bool(model['evidence']))
 | user action | Set Shape executed result within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:92 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:94 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -29541,7 +29448,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 
 </details>
 
-#### C-514eb6423cf7 — Source expression: Unlabelled json in render_intelligence
+#### C-2caa90d730dd — Source expression: Unlabelled json in render_intelligence
 
 | Field | Implemented value |
 |---|---|
@@ -29574,7 +29481,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:93 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:95 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29589,55 +29496,7 @@ st.json(lookup[chosen[e]]['identity'],expanded=False)
 
 </details>
 
-#### C-30a2fc4a2855 — Incompatible historical results and explicit rejection reasons
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F3.5A.7 |
-| parent navigation id | F3.5A |
-| main tab label | F3 · Defensive Intelligence |
-| sub tab label | F3.5A · Defensive Episode Intelligence |
-| third level or section label | F3.5A.7 · Choose executed configurations |
-| sidebar section | — |
-| full navigation path | F3 · Defensive Intelligence > F3.5A · Defensive Episode Intelligence > F3.5A.7 · Choose executed configurations |
-| applies to | ["F3.5A"] |
-| visible control label | Incompatible historical results and explicit rejection reasons |
-| applicable navigation paths | ["F3 · Defensive Intelligence > F3.5A · Defensive Episode Intelligence"] |
-| label kind | Exact |
-| control type | dataframe |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Shared episode required; Open existing episode evidence, List saved episode results, choose exact identities and Load selected episode results. |
-| conditional visibility | NOT (raw is None) AND NOT ('resolver' not in model) AND inventory AND rejected |
-| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
-| form | — |
-| user action | Inspect the table; use its built-in search/column/fullscreen/CSV toolbar where available. |
-| observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:98 |
-| source function | render_intelligence |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.dataframe(compact_table(rejected),hide_index=True,alt='Incompatible historical results and explicit rejection reasons')
-```
-
-</details>
-
-#### C-61e1891a6e59 — Breakdown executed result
+#### C-b9906a3356f4 — Breakdown executed result
 
 | Field | Implemented value |
 |---|---|
@@ -29655,12 +29514,12 @@ st.dataframe(compact_table(rejected),hide_index=True,alt='Incompatible historica
 | control type | selectbox |
 | widget key | Source expression: 'intelligence_pick_' + e + '_' + mid |
 | declared widget key | 'intelligence_pick_' + e + '_' + mid |
-| options kind | Static options |
-| available options | [null] |
+| options kind | Data-dependent options |
+| available options | Source expression: [None] + list(lookup) |
 | options source | [None] + list(lookup) |
 | display rule | label |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
+| default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
 | prerequisites | Shared episode required; Open existing episode evidence, List saved episode results, choose exact identities and Load selected episode results. |
 | conditional visibility | NOT (raw is None) AND NOT ('resolver' not in model) AND inventory |
@@ -29669,8 +29528,8 @@ st.dataframe(compact_table(rejected),hide_index=True,alt='Incompatible historica
 | user action | Set Breakdown executed result within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:92 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:94 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -29685,7 +29544,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 
 </details>
 
-#### C-90316542d01a — Recovery executed result
+#### C-51a6f2dd5dfe — Recovery executed result
 
 | Field | Implemented value |
 |---|---|
@@ -29703,12 +29562,12 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | control type | selectbox |
 | widget key | Source expression: 'intelligence_pick_' + e + '_' + mid |
 | declared widget key | 'intelligence_pick_' + e + '_' + mid |
-| options kind | Static options |
-| available options | [null] |
+| options kind | Data-dependent options |
+| available options | Source expression: [None] + list(lookup) |
 | options source | [None] + list(lookup) |
 | display rule | label |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
+| default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
 | prerequisites | Shared episode required; Open existing episode evidence, List saved episode results, choose exact identities and Load selected episode results. |
 | conditional visibility | NOT (raw is None) AND NOT ('resolver' not in model) AND inventory |
@@ -29717,8 +29576,8 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | user action | Set Recovery executed result within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:92 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:94 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -29733,7 +29592,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 
 </details>
 
-#### C-058e5a63b6d6 — Readiness executed result
+#### C-9825d92a63c8 — Readiness executed result
 
 | Field | Implemented value |
 |---|---|
@@ -29751,12 +29610,12 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | control type | selectbox |
 | widget key | Source expression: 'intelligence_pick_' + e + '_' + mid |
 | declared widget key | 'intelligence_pick_' + e + '_' + mid |
-| options kind | Static options |
-| available options | [null] |
+| options kind | Data-dependent options |
+| available options | Source expression: [None] + list(lookup) |
 | options source | [None] + list(lookup) |
 | display rule | label |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
+| default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
 | prerequisites | Shared episode required; Open existing episode evidence, List saved episode results, choose exact identities and Load selected episode results. |
 | conditional visibility | NOT (raw is None) AND NOT ('resolver' not in model) AND inventory |
@@ -29765,8 +29624,8 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | user action | Set Readiness executed result within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:92 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:94 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -29781,7 +29640,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 
 </details>
 
-#### C-4cebda29b782 — Episode candidate context
+#### C-a45f4beb5a23 — Episode candidate context
 
 | Field | Implemented value |
 |---|---|
@@ -29802,7 +29661,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | options kind | Data-dependent options |
 | available options | Source expression: [None] + ids |
 | options source | [None] + ids |
-| display rule | Original values displayed directly |
+| display rule | lambda k: labels.get(k, str(k)) — Period · start–first evaluated end · candidate ID. Unknown bounds stay unavailable. See UX-004 validation delta. |
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | Source expression: index=0; see options |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
@@ -29814,7 +29673,7 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:100 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:99 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29824,12 +29683,13 @@ st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,
 <details><summary>Exact source call</summary>
 
 ```python
-st.selectbox('Episode candidate context',[None]+ids,key='intelligence_candidate_'+mid,persist_state='session')
+st.selectbox('Episode candidate context',[None]+ids,key='intelligence_candidate_'+mid,persist_state='session',
+                             format_func=lambda k: labels.get(k,str(k)))
 ```
 
 </details>
 
-#### C-44b84eac5fe6 — Load selected episode results
+#### C-2ac2953ca8a7 — Load selected episode results
 
 | Field | Implemented value |
 |---|---|
@@ -29861,8 +29721,8 @@ st.selectbox('Episode candidate context',[None]+ids,key='intelligence_candidate_
 | user action | Click Load selected episode results and inspect the returned identities/status. |
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:102 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:103 |
 | source function | render_intelligence |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -29879,7 +29739,7 @@ st.button('Load selected episode results',key='intelligence_load',type='primary'
 
 ### F3.5A.8 — F3.5A.8 · Key moments and original observations
 
-#### C-06a690ff5106 — F3.5A.8 · Key moments and original observations
+#### C-ad855cce198c — F3.5A.8 · Key moments and original observations
 
 | Field | Implemented value |
 |---|---|
@@ -29912,7 +29772,7 @@ st.button('Load selected episode results',key='intelligence_load',type='primary'
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:149 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:153 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29927,7 +29787,7 @@ st.expander(section_label('F3.5A.8'))
 
 </details>
 
-#### C-31d041a81234 — Moment types
+#### C-de8f0a0a058e — Moment types
 
 | Field | Implemented value |
 |---|---|
@@ -29960,7 +29820,7 @@ st.expander(section_label('F3.5A.8'))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:151 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:155 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -29975,7 +29835,7 @@ st.multiselect('Moment types',kinds,key='intelligence_moment_types_'+mid,persist
 
 </details>
 
-#### C-55ca93706b27 — Moment team filter
+#### C-7aa2185ee8b9 — Moment team filter
 
 | Field | Implemented value |
 |---|---|
@@ -30008,7 +29868,7 @@ st.multiselect('Moment types',kinds,key='intelligence_moment_types_'+mid,persist
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:152 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:156 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30023,7 +29883,7 @@ st.selectbox('Moment team filter',[None]+sorted({r['team_id'] for r in rows if r
 
 </details>
 
-#### C-ad70c3b53ac9 — Moment availability
+#### C-8750ace4b51e — Moment availability
 
 | Field | Implemented value |
 |---|---|
@@ -30056,7 +29916,7 @@ st.selectbox('Moment team filter',[None]+sorted({r['team_id'] for r in rows if r
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:153 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:157 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30071,7 +29931,7 @@ st.multiselect('Moment availability',sorted({r['availability'] for r in rows}),k
 
 </details>
 
-#### C-8b002d3844c5 — Moment episode filter
+#### C-a0c1d9c95909 — Moment episode filter
 
 | Field | Implemented value |
 |---|---|
@@ -30104,7 +29964,7 @@ st.multiselect('Moment availability',sorted({r['availability'] for r in rows}),k
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:154 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:158 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30119,7 +29979,7 @@ st.selectbox('Moment episode filter',[None]+sorted({r['episode_id'] for r in row
 
 </details>
 
-#### C-252698e75aca — Key moment
+#### C-f24d65fe0d33 — Key moment
 
 | Field | Implemented value |
 |---|---|
@@ -30152,7 +30012,7 @@ st.selectbox('Moment episode filter',[None]+sorted({r['episode_id'] for r in row
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:157 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:161 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30167,7 +30027,7 @@ st.selectbox('Key moment',[None]+list(lookup),format_func=lambda k:'Choose a mom
 
 </details>
 
-#### C-277f367f3707 — Use selected moment
+#### C-03907e38473a — Use selected moment
 
 | Field | Implemented value |
 |---|---|
@@ -30200,7 +30060,7 @@ st.selectbox('Key moment',[None]+list(lookup),format_func=lambda k:'Choose a mom
 | observable expected result | The original-frame cursor/play state changes according to the named action; bounds and XY/Pose domains stay explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:158 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:162 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30215,7 +30075,7 @@ st.button('Use selected moment',disabled=key is None,key='intelligence_use_momen
 
 </details>
 
-#### C-cc45c2158381 — Original phases and derived key moments, uncertainty and frame domains
+#### C-4512797a33c2 — Original phases and derived key moments, uncertainty and frame domains
 
 | Field | Implemented value |
 |---|---|
@@ -30248,7 +30108,7 @@ st.button('Use selected moment',disabled=key is None,key='intelligence_use_momen
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:160 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:164 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30263,7 +30123,7 @@ st.dataframe(compact_table(filtered),hide_index=True,alt='Original phases and de
 
 </details>
 
-#### C-b23ff0c5b017 — Observed original frame
+#### C-9dd52f501317 — Observed original frame
 
 | Field | Implemented value |
 |---|---|
@@ -30296,7 +30156,7 @@ st.dataframe(compact_table(filtered),hide_index=True,alt='Original phases and de
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:163 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:167 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30311,7 +30171,7 @@ st.selectbox('Observed original frame',[None]+options,format_func=lambda v:'No m
 
 </details>
 
-#### C-5f871e6e0f2a — Use original observation
+#### C-6c3aa8b3039c — Use original observation
 
 | Field | Implemented value |
 |---|---|
@@ -30344,7 +30204,7 @@ st.selectbox('Observed original frame',[None]+options,format_func=lambda v:'No m
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:164 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:168 |
 | source function | moment_controls |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30361,7 +30221,7 @@ st.button('Use original observation',disabled=value is None,key='intelligence_us
 
 ### F3.5A.9 — Integrated exports and session measurements
 
-#### C-9a6608602336 — Integrated exports and session measurements
+#### C-7afa5fe19b37 — Integrated exports and session measurements
 
 | Field | Implemented value |
 |---|---|
@@ -30394,7 +30254,7 @@ st.button('Use original observation',disabled=value is None,key='intelligence_us
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:132 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:136 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30409,7 +30269,7 @@ st.expander('Integrated exports and session measurements',on_change='rerun')
 
 </details>
 
-#### C-7070cf9c9d65 — Prepare integrated episode exports
+#### C-d65d6b25cb44 — Prepare integrated episode exports
 
 | Field | Implemented value |
 |---|---|
@@ -30442,7 +30302,7 @@ st.expander('Integrated exports and session measurements',on_change='rerun')
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:133 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:137 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30457,7 +30317,7 @@ st.button('Prepare integrated episode exports',key='intelligence_export')
 
 </details>
 
-#### C-37941634f8f9 — Source expression: 'Download ' + path.name
+#### C-089eb73727ea — Source expression: 'Download ' + path.name
 
 | Field | Implemented value |
 |---|---|
@@ -30490,7 +30350,7 @@ st.button('Prepare integrated episode exports',key='intelligence_export')
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:144 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30505,7 +30365,7 @@ st.download_button('Download '+path.name,path.read_bytes(),file_name=path.name,k
 
 </details>
 
-#### C-d73882e4762b — Process memory and timed stages; peaks are process lifetime values
+#### C-b0958e547a2b — Process memory and timed stages; peaks are process lifetime values
 
 | Field | Implemented value |
 |---|---|
@@ -30538,7 +30398,7 @@ st.download_button('Download '+path.name,path.read_bytes(),file_name=path.name,k
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:141 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:145 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30553,7 +30413,7 @@ st.dataframe(model['measurements'],alt='Process memory and timed stages; peaks a
 
 </details>
 
-#### C-21796cc2ee4f — Release integrated session references
+#### C-42dce270782f — Release integrated session references
 
 | Field | Implemented value |
 |---|---|
@@ -30586,7 +30446,7 @@ st.dataframe(model['measurements'],alt='Process memory and timed stages; peaks a
 | observable expected result | The named reference/selection is cleared; original files and historical analyses remain on disk. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:142 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:146 |
 | source function | render_intelligence |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30603,7 +30463,7 @@ st.button('Release integrated session references',key='intelligence_release')
 
 ### F3.5A.6.1 — Shape evidence
 
-#### C-c726a5d69937 — Shape evidence
+#### C-ca10dc6525e5 — Shape evidence
 
 | Field | Implemented value |
 |---|---|
@@ -30636,7 +30496,7 @@ st.button('Release integrated session references',key='intelligence_release')
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:222 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:229 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30651,7 +30511,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 
 </details>
 
-#### C-b4b00d8e0b46 — Source expression: Unlabelled json in render_quality
+#### C-26efcd021ab5 — Source expression: Unlabelled json in render_quality
 
 | Field | Implemented value |
 |---|---|
@@ -30684,7 +30544,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:224 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:231 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30699,7 +30559,7 @@ st.json({k:v for k,v in ref.items() if k!='projection'},expanded=False)
 
 </details>
 
-#### C-567054904b98 — Source expression: Unlabelled json in render_quality
+#### C-9cc6d0ef7449 — Source expression: Unlabelled json in render_quality
 
 | Field | Implemented value |
 |---|---|
@@ -30732,7 +30592,7 @@ st.json({k:v for k,v in ref.items() if k!='projection'},expanded=False)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:226 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:233 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30747,7 +30607,7 @@ st.json(dict(window=p.get('effective_window'),semantics=p.get('semantics'),histo
 
 </details>
 
-#### C-7aa21265209b — Shape observation-level coverage, population and quality evidence
+#### C-933c9b570b89 — Shape observation-level coverage, population and quality evidence
 
 | Field | Implemented value |
 |---|---|
@@ -30780,7 +30640,7 @@ st.json(dict(window=p.get('effective_window'),semantics=p.get('semantics'),histo
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:227 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:234 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30797,7 +30657,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 
 ### F3.5A.6.2 — Breakdown evidence
 
-#### C-0abff7426cd3 — Breakdown evidence
+#### C-a1cbeb02c8e7 — Breakdown evidence
 
 | Field | Implemented value |
 |---|---|
@@ -30830,7 +30690,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:222 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:229 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30845,7 +30705,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 
 </details>
 
-#### C-cf5e439a03c6 — Breakdown observation-level coverage, population and quality evidence
+#### C-c121efbb1072 — Breakdown observation-level coverage, population and quality evidence
 
 | Field | Implemented value |
 |---|---|
@@ -30878,7 +30738,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:227 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:234 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30895,7 +30755,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 
 ### F3.5A.6.3 — Recovery evidence
 
-#### C-84ae5c884795 — Recovery evidence
+#### C-80ca7b463721 — Recovery evidence
 
 | Field | Implemented value |
 |---|---|
@@ -30928,7 +30788,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:222 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:229 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30943,7 +30803,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 
 </details>
 
-#### C-63a59ad61951 — Recovery observation-level coverage, population and quality evidence
+#### C-c0ca9606cd57 — Recovery observation-level coverage, population and quality evidence
 
 | Field | Implemented value |
 |---|---|
@@ -30976,7 +30836,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:227 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:234 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -30993,7 +30853,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 
 ### F3.5A.6.4 — Readiness evidence
 
-#### C-4e77b5dfe4e0 — Readiness evidence
+#### C-911bedc91312 — Readiness evidence
 
 | Field | Implemented value |
 |---|---|
@@ -31026,7 +30886,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:222 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:229 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31041,7 +30901,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 
 </details>
 
-#### C-6541928784b1 — Readiness observation-level coverage, population and quality evidence
+#### C-2f87af12190f — Readiness observation-level coverage, population and quality evidence
 
 | Field | Implemented value |
 |---|---|
@@ -31074,7 +30934,7 @@ st.expander(engine.title()+' evidence',on_change='rerun')
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/intelligence_ui.py:227 |
+| implementation source reference | src/defensive_intelligence/intelligence_ui.py:234 |
 | source function | render_quality |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31091,7 +30951,7 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 
 ### F3.5B.6 — F3.5B.6 · Player, region and visual layers
 
-#### C-d1b23a8a4054 — F3.5B.6 · Player, region and visual layers
+#### C-3b42fd4e5535 — F3.5B.6 · Player, region and visual layers
 
 | Field | Implemented value |
 |---|---|
@@ -31123,13 +30983,13 @@ st.dataframe(compact_table(p.get('quality',[])),alt=engine.title()+' observation
 | user action | Expand/collapse this section. |
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:163 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:178 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -31139,7 +30999,7 @@ st.expander(section_label('F3.5B.6'))
 
 </details>
 
-#### C-298589f42fd4 — Pitch selection mode
+#### C-a7019c0cb80c — Pitch selection mode
 
 | Field | Implemented value |
 |---|---|
@@ -31172,7 +31032,7 @@ st.expander(section_label('F3.5B.6'))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:164 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:179 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31187,7 +31047,7 @@ st.selectbox('Pitch selection mode',['Select region','Select player'],index=['Se
 
 </details>
 
-#### C-f26a09edddef — Workbench player
+#### C-c93be816a377 — Workbench player
 
 | Field | Implemented value |
 |---|---|
@@ -31219,13 +31079,13 @@ st.selectbox('Pitch selection mode',['Select region','Select player'],index=['Se
 | user action | Set Workbench player within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:167 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:182 |
 | source function | _workbench_panel |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
+| verification status | SOURCE_AND_UI_VERIFIED |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| ui observed | True |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -31235,7 +31095,7 @@ st.selectbox('Workbench player',[None]+list(labels),format_func=lambda v:'No pla
 
 </details>
 
-#### C-ff2e11b4e34b — Visual layers
+#### C-2cec71114337 — Visual layers
 
 | Field | Implemented value |
 |---|---|
@@ -31268,7 +31128,7 @@ st.selectbox('Workbench player',[None]+list(labels),format_func=lambda v:'No pla
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:170 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:185 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31283,7 +31143,7 @@ st.multiselect('Visual layers',layers,default=state.layers,key='wb_layers_'+mid,
 
 </details>
 
-#### C-95f77887f521 — Region preset
+#### C-05efa9d44562 — Region preset
 
 | Field | Implemented value |
 |---|---|
@@ -31316,7 +31176,7 @@ st.multiselect('Visual layers',layers,default=state.layers,key='wb_layers_'+mid,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:171 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:186 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31331,7 +31191,7 @@ st.selectbox('Region preset',['Custom','Full pitch','Central third','Left half',
 
 </details>
 
-#### C-a83cf8e7a76e — Apply region preset
+#### C-9c2f439ef95b — Apply region preset
 
 | Field | Implemented value |
 |---|---|
@@ -31364,7 +31224,7 @@ st.selectbox('Region preset',['Custom','Full pitch','Central third','Left half',
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:172 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:187 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31379,7 +31239,7 @@ st.button('Apply region preset',key='wb_region_apply')
 
 </details>
 
-#### C-0ea15a2f4ab7 — Minimum X
+#### C-039979629ebd — Minimum X
 
 | Field | Implemented value |
 |---|---|
@@ -31412,7 +31272,7 @@ st.button('Apply region preset',key='wb_region_apply')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:182 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:197 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31427,7 +31287,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 
 </details>
 
-#### C-8fa99a496ef5 — Minimum Y
+#### C-02c90afd7da7 — Minimum Y
 
 | Field | Implemented value |
 |---|---|
@@ -31460,7 +31320,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:182 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:197 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31475,7 +31335,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 
 </details>
 
-#### C-a3e0e1370622 — Maximum X
+#### C-ab664aa00382 — Maximum X
 
 | Field | Implemented value |
 |---|---|
@@ -31508,7 +31368,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:182 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:197 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31523,7 +31383,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 
 </details>
 
-#### C-1d099462c2bb — Maximum Y
+#### C-e927a5ea06ad — Maximum Y
 
 | Field | Implemented value |
 |---|---|
@@ -31556,7 +31416,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:182 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:197 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31571,7 +31431,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 
 </details>
 
-#### C-ae58ca6e5321 — Apply numeric region
+#### C-e164f554284b — Apply numeric region
 
 | Field | Implemented value |
 |---|---|
@@ -31604,7 +31464,7 @@ c.number_input(label,key='wb_region_'+label+'_'+mid)
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:183 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:198 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31619,7 +31479,7 @@ st.form_submit_button('Apply numeric region')
 
 </details>
 
-#### C-e3b6251fc2a7 — Zoom to selected region
+#### C-4b9df706dd03 — Zoom to selected region
 
 | Field | Implemented value |
 |---|---|
@@ -31652,7 +31512,7 @@ st.form_submit_button('Apply numeric region')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:186 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:201 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31667,7 +31527,7 @@ st.checkbox('Zoom to selected region',value=state.zoom_region,key='wb_zoom_'+mid
 
 </details>
 
-#### C-3863b9aedb75 — Reset zoom
+#### C-bb3f88f398c1 — Reset zoom
 
 | Field | Implemented value |
 |---|---|
@@ -31700,7 +31560,7 @@ st.checkbox('Zoom to selected region',value=state.zoom_region,key='wb_zoom_'+mid
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:188 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:203 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31715,7 +31575,7 @@ st.button('Reset zoom',key='wb_reset_zoom')
 
 </details>
 
-#### C-3e25d3b6550f — Return to full pitch
+#### C-027b6d2bb75f — Return to full pitch
 
 | Field | Implemented value |
 |---|---|
@@ -31748,7 +31608,7 @@ st.button('Reset zoom',key='wb_reset_zoom')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:189 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:204 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31763,7 +31623,7 @@ st.button('Return to full pitch',key='wb_full_pitch')
 
 </details>
 
-#### C-4ec93ed046b0 — Individual camera
+#### C-8856fab46528 — Individual camera
 
 | Field | Implemented value |
 |---|---|
@@ -31796,7 +31656,7 @@ st.button('Return to full pitch',key='wb_full_pitch')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:190 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:205 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31811,7 +31671,7 @@ st.selectbox('Individual camera',['Oblique','Front (XZ)','Side (YZ)','Top (XY)']
 
 </details>
 
-#### C-7fd75a5cb615 — Show motion sequence (previous second)
+#### C-9f8c9718c07a — Show motion sequence (previous second)
 
 | Field | Implemented value |
 |---|---|
@@ -31844,7 +31704,7 @@ st.selectbox('Individual camera',['Oblique','Front (XZ)','Side (YZ)','Top (XY)']
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:191 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:206 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31861,7 +31721,7 @@ st.checkbox('Show motion sequence (previous second)',key='wb_sequence_'+mid,pers
 
 ### F3.5B.7 — F3.5B.7 · Observation quality
 
-#### C-26f34d82691e — F3.5B.7 · Observation quality
+#### C-b3a535829757 — F3.5B.7 · Observation quality
 
 | Field | Implemented value |
 |---|---|
@@ -31894,7 +31754,7 @@ st.checkbox('Show motion sequence (previous second)',key='wb_sequence_'+mid,pers
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:216 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:235 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -31909,7 +31769,7 @@ st.expander(section_label('F3.5B.7'),expanded=False)
 
 </details>
 
-#### C-3a5f250138f7 — Source expression: Unlabelled json in _workbench_panel
+#### C-48b5d4ec1c7b — Source expression: Unlabelled json in _workbench_panel
 
 | Field | Implemented value |
 |---|---|
@@ -31942,7 +31802,7 @@ st.expander(section_label('F3.5B.7'),expanded=False)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:223 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:242 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -31957,7 +31817,7 @@ st.json(quality,expanded=False)
 
 </details>
 
-#### C-0a669d3c73f7 — Source expression: Unlabelled json in _workbench_panel
+#### C-9c6366a9bf3b — Source expression: Unlabelled json in _workbench_panel
 
 | Field | Implemented value |
 |---|---|
@@ -31990,7 +31850,7 @@ st.json(quality,expanded=False)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:224 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:243 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32007,7 +31867,7 @@ st.json(contextual_metrics(runtime,state,snapshot),expanded=False)
 
 ### F3.5B.8 — Workbench exports and measurements
 
-#### C-1bc99a02757f — Workbench exports and measurements
+#### C-9f3282bd88b5 — Workbench exports and measurements
 
 | Field | Implemented value |
 |---|---|
@@ -32040,7 +31900,7 @@ st.json(contextual_metrics(runtime,state,snapshot),expanded=False)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:238 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:257 |
 | source function | _workbench_panel |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32055,7 +31915,7 @@ st.expander('Workbench exports and measurements',on_change='rerun')
 
 </details>
 
-#### C-85248a967cc3 — Export Workbench snapshot
+#### C-7fc9429c8084 — Export Workbench snapshot
 
 | Field | Implemented value |
 |---|---|
@@ -32088,7 +31948,7 @@ st.expander('Workbench exports and measurements',on_change='rerun')
 | observable expected result | A prepared export receipt and download controls appear, or an explicit unavailable/error message. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:239 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:258 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32103,7 +31963,7 @@ st.button('Export Workbench snapshot',key='wb_export')
 
 </details>
 
-#### C-c1d8babda3cd — Source expression: Unlabelled json in _workbench_panel
+#### C-994b1086fded — Source expression: Unlabelled json in _workbench_panel
 
 | Field | Implemented value |
 |---|---|
@@ -32136,7 +31996,7 @@ st.button('Export Workbench snapshot',key='wb_export')
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:244 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:263 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32151,7 +32011,7 @@ st.json(model['last_graph_selection'],expanded=False)
 
 </details>
 
-#### C-71117ef1cf65 — Separate latency and process-memory observations
+#### C-3a2a0905af50 — Separate latency and process-memory observations
 
 | Field | Implemented value |
 |---|---|
@@ -32184,7 +32044,7 @@ st.json(model['last_graph_selection'],expanded=False)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:245 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:264 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32199,7 +32059,7 @@ st.dataframe(model['measurements'][-50:]+runtime.measurements,alt='Separate late
 
 </details>
 
-#### C-898d44a335ee — Source expression: 'Download ' + path.name
+#### C-b65cd10db91a — Source expression: 'Download ' + path.name
 
 | Field | Implemented value |
 |---|---|
@@ -32232,7 +32092,7 @@ st.dataframe(model['measurements'][-50:]+runtime.measurements,alt='Separate late
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:247 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:266 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32247,7 +32107,7 @@ st.download_button('Download '+path.name,path.read_bytes(),file_name=path.name,k
 
 </details>
 
-#### C-3d385fe68497 — Release Workbench references
+#### C-5d498068e017 — Release Workbench references
 
 | Field | Implemented value |
 |---|---|
@@ -32280,7 +32140,7 @@ st.download_button('Download '+path.name,path.read_bytes(),file_name=path.name,k
 | observable expected result | The named reference/selection is cleared; original files and historical analyses remain on disk. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/workbench_ui.py:248 |
+| implementation source reference | src/defensive_intelligence/workbench_ui.py:267 |
 | source function | _workbench_panel |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32297,7 +32157,7 @@ st.button('Release Workbench references',key='wb_release',on_click=release_refer
 
 ### SH.NAV — Workspace / shared navigation
 
-#### C-3a68f0bc0273 — Back to Defensive Readiness
+#### C-3dbd2865f80f — Back to Defensive Readiness
 
 | Field | Implemented value |
 |---|---|
@@ -32330,7 +32190,7 @@ st.button('Release Workbench references',key='wb_release',on_click=release_refer
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:59 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:60 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32345,7 +32205,7 @@ st.button('Back to Defensive Readiness', on_click=request_readiness, args=(mid,)
 
 </details>
 
-#### C-c2774f8131e2 — Back to Defensive Recovery
+#### C-a81b858d1009 — Back to Defensive Recovery
 
 | Field | Implemented value |
 |---|---|
@@ -32378,7 +32238,7 @@ st.button('Back to Defensive Readiness', on_click=request_readiness, args=(mid,)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:67 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:68 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32393,7 +32253,7 @@ st.button('Back to Defensive Recovery', on_click=request_recovery, args=(mid,), 
 
 </details>
 
-#### C-fa21feb2aac8 — Back to Defensive Breakdown
+#### C-02df1e9e75b0 — Back to Defensive Breakdown
 
 | Field | Implemented value |
 |---|---|
@@ -32426,7 +32286,7 @@ st.button('Back to Defensive Recovery', on_click=request_recovery, args=(mid,), 
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:77 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:78 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32441,7 +32301,7 @@ st.button('Back to Defensive Breakdown', on_click=request_breakdown, args=(mid,)
 
 </details>
 
-#### C-ee7a4bda482a — Open candidate in Defensive Shape
+#### C-4c6c1339de4e — Open candidate in Defensive Shape
 
 | Field | Implemented value |
 |---|---|
@@ -32474,7 +32334,7 @@ st.button('Back to Defensive Breakdown', on_click=request_breakdown, args=(mid,)
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:79 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:80 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32489,7 +32349,7 @@ st.button('Open candidate in Defensive Shape', key='replay_candidate_shape')
 
 </details>
 
-#### C-e8b06af7988c — Open tactical episode catalog
+#### C-28144c76eac4 — Open tactical episode catalog
 
 | Field | Implemented value |
 |---|---|
@@ -32522,7 +32382,7 @@ st.button('Open candidate in Defensive Shape', key='replay_candidate_shape')
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:83 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:84 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32537,7 +32397,7 @@ st.button('Open tactical episode catalog', on_click=request_view, args=(VIEW,), 
 
 </details>
 
-#### C-e10d7a4a5e5c — Back to episode catalog
+#### C-878597835b1f — Back to episode catalog
 
 | Field | Implemented value |
 |---|---|
@@ -32569,13 +32429,13 @@ st.button('Open tactical episode catalog', on_click=request_view, args=(VIEW,), 
 | user action | Click Back to episode catalog. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:86 |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:87 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -32585,7 +32445,7 @@ st.button('Back to episode catalog', on_click=request_view, args=(VIEW,), key='b
 
 </details>
 
-#### C-60661fb32ca9 — Previous episode
+#### C-8a8720d5c2bb — Previous episode
 
 | Field | Implemented value |
 |---|---|
@@ -32618,7 +32478,7 @@ st.button('Back to episode catalog', on_click=request_view, args=(VIEW,), key='b
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:89 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:90 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32634,7 +32494,7 @@ st.button(label, disabled=neighbor(rows, state['selected'], delta) is None,
 
 </details>
 
-#### C-68d6b30f5931 — Next episode
+#### C-5a0cbb1dd63d — Next episode
 
 | Field | Implemented value |
 |---|---|
@@ -32667,7 +32527,7 @@ st.button(label, disabled=neighbor(rows, state['selected'], delta) is None,
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:89 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:90 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32683,7 +32543,7 @@ st.button(label, disabled=neighbor(rows, state['selected'], delta) is None,
 
 </details>
 
-#### C-0ac7c68b2747 — Clear episode selection
+#### C-c2b3c373d923 — Clear episode selection
 
 | Field | Implemented value |
 |---|---|
@@ -32716,7 +32576,7 @@ st.button(label, disabled=neighbor(rows, state['selected'], delta) is None,
 | observable expected result | The named reference/selection is cleared; original files and historical analyses remain on disk. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tactical_ui.py:91 |
+| implementation source reference | src/defensive_intelligence/tactical_ui.py:92 |
 | source function | explorer_toolbar |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32763,7 +32623,7 @@ st.button('Clear episode selection', on_click=clear, args=(mid,), key='explorer_
 | user action | Choose one displayed navigation option. |
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json"] |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/app_ui.py:37 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -32811,7 +32671,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | user action | Choose one displayed navigation option. |
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/app_ui.py:37 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
@@ -32859,13 +32719,13 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | user action | Choose one displayed navigation option. |
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/app_ui.py:37 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -32923,7 +32783,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 
 </details>
 
-#### C-7f1c3bc8f7eb — Open Tactical Workbench
+#### C-298d88f8d9d0 — Open Tactical Workbench
 
 | Field | Implemented value |
 |---|---|
@@ -32955,13 +32815,13 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | user action | Click Open Tactical Workbench. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:136 |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/app_ui.py:139 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -32971,7 +32831,7 @@ st.button('Open Tactical Workbench',on_click=request_workbench,args=(mid,),key='
 
 </details>
 
-#### C-00a2e23b2a2e — Back to Tactical Workbench
+#### C-01dfad092744 — Back to Tactical Workbench
 
 | Field | Implemented value |
 |---|---|
@@ -33004,7 +32864,7 @@ st.button('Open Tactical Workbench',on_click=request_workbench,args=(mid,),key='
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:138 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:141 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -33019,7 +32879,7 @@ st.button('Back to Tactical Workbench',on_click=lambda:st.session_state.__setite
 
 </details>
 
-#### C-ce648265bc94 — Back to Defensive Episode Intelligence
+#### C-54833590ac6e — Back to Defensive Episode Intelligence
 
 | Field | Implemented value |
 |---|---|
@@ -33051,8 +32911,8 @@ st.button('Back to Tactical Workbench',on_click=lambda:st.session_state.__setite
 | user action | Click Back to Defensive Episode Intelligence. |
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:141 |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
+| implementation source reference | src/defensive_intelligence/app_ui.py:144 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -33102,13 +32962,13 @@ st.button('Back to Defensive Episode Intelligence', on_click=restore,
 | user action | Set Select match within its documented options/range. Submit its form if applicable. |
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
+| validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
 | implementation source reference | src/defensive_intelligence/match_ui.py:24 |
 | source function | render_match_selector |
 | verification status | SOURCE_AND_UI_VERIFIED |
-| verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
+| verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
 | ui observed | True |
-| ui exercised | — |
+| ui exercised | True |
 
 <details><summary>Exact source call</summary>
 
@@ -33220,3 +33080,102 @@ st.button('Release shared episode',key='release_episode_'+saved['metadata']['tar
 
 </details>
 
+### SH.EVIDENCE — Historical result decisions
+
+#### C-2bff48545c92 — Historical results and explicit rejection reasons
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.EVIDENCE |
+| parent navigation id | F3 |
+| main tab label | F3 · Defensive Intelligence |
+| sub tab label | Historical result decisions |
+| third level or section label | Historical result decisions |
+| sidebar section | — |
+| full navigation path | F3 · Defensive Intelligence > Historical result decisions |
+| applies to | ["F3.5A", "F3.5B"] |
+| visible control label | Historical results and explicit rejection reasons |
+| applicable navigation paths | ["F3 · Defensive Intelligence > F3.5A · Defensive Episode Intelligence", "F3 · Defensive Intelligence > F3.5B · Tactical Workbench"] |
+| label kind | Exact |
+| control type | dataframe |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | None |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | F3.5A.7 or Workbench sidebar SB.4. List for preliminary decisions. Load for verification of selected identities. |
+| conditional visibility | NOT (not rows and (not issues)) AND rejected |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Inspect the table; use its built-in search/column/fullscreen/CSV toolbar where available. |
+| observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/evidence_ui.py:70 |
+| source function | show_listing |
+| verification status | SOURCE_VERIFIED |
+| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.dataframe([decision_row(r) for r in rejected],
+                     hide_index=True, alt='Historical results and explicit rejection reasons')
+```
+
+</details>
+
+#### C-a10c7663816b — Loaded result identities, compatibility and reasons
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.EVIDENCE |
+| parent navigation id | F3 |
+| main tab label | F3 · Defensive Intelligence |
+| sub tab label | Historical result decisions |
+| third level or section label | Historical result decisions |
+| sidebar section | — |
+| full navigation path | F3 · Defensive Intelligence > Historical result decisions |
+| applies to | ["F3.5A", "F3.5B"] |
+| visible control label | Loaded result identities, compatibility and reasons |
+| applicable navigation paths | ["F3 · Defensive Intelligence > F3.5A · Defensive Episode Intelligence", "F3 · Defensive Intelligence > F3.5B · Tactical Workbench"] |
+| label kind | Exact |
+| control type | dataframe |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | None |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | F3.5A.7 or Workbench sidebar SB.4. List for preliminary decisions. Load for verification of selected identities. |
+| conditional visibility | Visible when the parent function/section prerequisites hold |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Inspect the table; use its built-in search/column/fullscreen/CSV toolbar where available. |
+| observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/evidence_ui.py:79 |
+| source function | show_loaded |
+| verification status | SOURCE_VERIFIED |
+| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.dataframe([{'Dimension': engine.title(), **decision_row(row)} for engine, row in evidence.items()],
+                 hide_index=True, alt='Loaded result identities, compatibility and reasons')
+```
+
+</details>

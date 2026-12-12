@@ -1,0 +1,742 @@
+{
+  "date": "2026-12-11",
+  "scope": "Streamlit agent API on localhost. Separate from browser and human V02 evidence.",
+  "match": "1925299",
+  "candidate_options": {
+    "Select breakdown candidate": [
+      "1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746"
+    ],
+    "Breakdown candidates": [
+      "1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746"
+    ],
+    "Displayed recovery candidate": [
+      "1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746"
+    ],
+    "Episode candidate context": [
+      "None",
+      "1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746"
+    ],
+    "Fingerprint candidate": [
+      "1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746"
+    ],
+    "Displayed candidate": [
+      "None",
+      "1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "action": "Select match = 2024-12-21 · Brisbane FC vs Perth Glory [1925299]",
+      "status": "ready"
+    },
+    {
+      "step": 2,
+      "action": "Quality view = F1.4 · Body Pose Quality",
+      "status": "ready"
+    },
+    {
+      "step": 3,
+      "action": "Body Pose source = sample",
+      "status": "ready"
+    },
+    {
+      "step": 4,
+      "action": "Load saved Body Pose report",
+      "status": "ready",
+      "verified_message": "SCI-008 · Sample phase_index · declared 406 · observed 397. See F1.4.1 · Body Pose provenance and validation → stage_a and F1.4.4 · Anatomical consistency and issues → sample_phase_reference_difference."
+    },
+    {
+      "step": 5,
+      "action": "Episode catalog pin = Catalog 06 · Official phases · #84b3ca20f03d/b6f0bd038468",
+      "status": "ready"
+    },
+    {
+      "step": 6,
+      "action": "Workspace = F2 · Match Replay, Body Pose & Tactical Explorer",
+      "status": "ready"
+    },
+    {
+      "step": 7,
+      "action": "Explorer view = F2.3 · Tactical Episode Explorer — F2.3",
+      "status": "ready"
+    },
+    {
+      "step": 8,
+      "action": "Open catalog for Defensive Shape",
+      "status": "ready"
+    },
+    {
+      "step": 9,
+      "action": "Quick filter = Defensive transitions (2)",
+      "status": "ready"
+    },
+    {
+      "step": 10,
+      "action": "Select episode = Phase 4 · P1 · 00:27.1 · defending_transition",
+      "status": "ready"
+    },
+    {
+      "step": 11,
+      "action": "Seconds before = 2",
+      "status": "ready"
+    },
+    {
+      "step": 12,
+      "action": "Seconds after = 3",
+      "status": "ready",
+      "verified_message": "Selected locally · 1925299:p1:phase4:row5 · before/after 2/3s. No shared episode available."
+    },
+    {
+      "step": 13,
+      "action": "Workspace = F3 · Defensive Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 14,
+      "action": "Defensive view = F3.5A · Defensive Episode Intelligence",
+      "status": "ready",
+      "verified_message": "No shared episode available. Go to F2 → F2.3 · Tactical Episode Explorer, select an episode and margins, then choose Open in Match Replay, Open Defensive Episode Intelligence or Open Tactical Workbench to share it."
+    },
+    {
+      "step": 15,
+      "action": "Defensive view = F3.5B · Tactical Workbench",
+      "status": "ready",
+      "verified_message": "No shared episode available. Go to F2 → F2.3 · Tactical Episode Explorer, select an episode and margins, then choose Open in Match Replay, Open Defensive Episode Intelligence or Open Tactical Workbench to share it."
+    },
+    {
+      "step": 16,
+      "action": "Workspace = F2 · Match Replay, Body Pose & Tactical Explorer",
+      "status": "ready"
+    },
+    {
+      "step": 17,
+      "action": "Explorer view = F2.3 · Tactical Episode Explorer — F2.3",
+      "status": "ready"
+    },
+    {
+      "step": 18,
+      "action": "Open in Match Replay",
+      "status": "ready",
+      "verified_message": "This explorer uses XY original frames; 204 observations in the selected interval. Converted boundaries do not imply exact XY/pose synchronization."
+    },
+    {
+      "step": 19,
+      "action": "Explorer view = F2.2 · Body Pose Explorer — F2.2",
+      "status": "ready"
+    },
+    {
+      "step": 20,
+      "action": "Body Pose source = full",
+      "status": "ready"
+    },
+    {
+      "step": 21,
+      "action": "Open prepared Body Pose",
+      "status": "ready",
+      "verified_message": "This explorer uses POSE original frames; 510 observations in the selected interval. Converted boundaries do not imply exact XY/pose synchronization."
+    },
+    {
+      "step": 22,
+      "action": "Go to pose frame",
+      "status": "ready"
+    },
+    {
+      "step": 23,
+      "action": "Individual player = Walid Shour · #8 · 287934",
+      "status": "ready",
+      "verified_message": "Selected player · Walid Shour · 287934 · Pose frame 740 · match clock 28.600s · 29/29 joints · detected",
+      "frame_warning": "Frame-wide quality · Some players have no available joints"
+    },
+    {
+      "step": 24,
+      "action": "Individual player = M. Freke · #1 · 50999",
+      "status": "ready",
+      "verified_message": "Selected player · M. Freke · 50999 · Pose frame 740 · match clock 28.600s · 0/29 joints · extrapolated. No original joints for this player at this frame.",
+      "frame_warning": "Frame-wide quality · Some players have no available joints"
+    },
+    {
+      "step": 25,
+      "action": "Back to episode catalog",
+      "status": "ready",
+      "verified_message": "Selected locally · 1925299:p1:phase4:row5 · before/after 2/3s. Published to shared analytical context. Episode and margins match."
+    },
+    {
+      "step": 26,
+      "action": "Open Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 27,
+      "action": "Open existing episode evidence",
+      "status": "ready",
+      "verified_message": "Compatibility not evaluated or unknown. List local results to inspect saved identities."
+    },
+    {
+      "step": 28,
+      "action": "List saved episode results",
+      "status": "ready",
+      "verified_message": "Preliminary listing · Find results by the first 12 ID characters. Load your choices to verify payloads, team and dependencies.",
+      "context": "Match 1925299 · catalog 84b3ca20f03d/b6f0bd038468 · episode 1925299:p1:phase4:row5 · P1  \nOriginal XY [281, 435) · 00:27.1–00:42.5 · before/after 2/3s  \nTeam Brisbane Roar FC (1802) · XY population outfield  \nSource revisions · match, tracking, events, phases, pose_sample 4340d2745728 · pose a62e1ec1e3b8"
+    },
+    {
+      "step": 29,
+      "action": "Shape executed result = 2cb038be6be5 · Compatible result available · {\"team_mode\":\"Phase defending team\",\"team_id\":null}",
+      "status": "ready"
+    },
+    {
+      "step": 30,
+      "action": "Breakdown executed result = e98a877b01ae · Compatible result available · {\"population\":\"outfield\",\"reference\":{\"mode\":\"fixed\",\"window_seconds\":1.0,\"start_offset\":-1.0,\"end_offset\":0.0,\"min_frames\":2,\"min_coverage\":0.8},\"thresholds\":[",
+      "status": "ready"
+    },
+    {
+      "step": 31,
+      "action": "Recovery executed result = f44726194d69 · Compatible result available · {\"indicators\":[],\"horizon_seconds\":5.0,\"tolerance\":0.1,\"tolerance_mode\":\"relative\",\"band\":\"symmetric\",\"persistence_seconds\":0.5,\"combination\":\"ALL\",\"anchor\":\"pe",
+      "status": "ready"
+    },
+    {
+      "step": 32,
+      "action": "Readiness executed result = aaf8d81d94c1 · Compatible result available · official_phase_start xy 281 · 2.0/3.0s · full",
+      "status": "ready"
+    },
+    {
+      "step": 33,
+      "action": "Load selected episode results",
+      "status": "ready",
+      "verified_message": "Load verification · phase 4 · P1 · before/after 2/3s · team 1802 · outfield"
+    },
+    {
+      "step": 34,
+      "action": "Open Defensive Breakdown",
+      "status": "ready"
+    },
+    {
+      "step": 35,
+      "action": "Select breakdown candidate = 1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746",
+      "status": "ready"
+    },
+    {
+      "step": 36,
+      "action": "Select breakdown candidate = 1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "status": "ready",
+      "verified_message": "End marks the first evaluated end. The last true observation may be earlier. Onset uncertain for this candidate."
+    },
+    {
+      "step": 37,
+      "action": "Back to Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 38,
+      "action": "Open Defensive Recovery",
+      "status": "ready"
+    },
+    {
+      "step": 39,
+      "action": "Displayed recovery candidate = 1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746",
+      "status": "ready"
+    },
+    {
+      "step": 40,
+      "action": "Displayed recovery candidate = 1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "status": "ready",
+      "verified_message": "End marks the first evaluated end. The last true observation may be earlier. Onset uncertain for this candidate."
+    },
+    {
+      "step": 41,
+      "action": "Back to Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 42,
+      "action": "Episode intelligence view = F3.5A.4 · Recovery",
+      "status": "ready"
+    },
+    {
+      "step": 43,
+      "action": "Fingerprint candidate = 1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746",
+      "status": "ready"
+    },
+    {
+      "step": 44,
+      "action": "Fingerprint candidate = 1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "status": "ready",
+      "verified_message": "End marks the first evaluated end. The last true observation may be earlier."
+    },
+    {
+      "step": 45,
+      "action": "Open Tactical Episode Explorer",
+      "status": "ready"
+    },
+    {
+      "step": 46,
+      "action": "Seconds before = 0",
+      "status": "ready",
+      "verified_message": "Selected locally · 1925299:p1:phase4:row5 · before/after 0/3s. Shared context differs · P1 · phase 4 · XY [281, 435) · before/after 2/3s."
+    },
+    {
+      "step": 47,
+      "action": "Open Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 48,
+      "action": "List saved episode results",
+      "status": "ready"
+    },
+    {
+      "step": 49,
+      "action": "Shape executed result = 2cb038be6be5 · Partially compatible result · {\"team_mode\":\"Phase defending team\",\"team_id\":null}",
+      "status": "ready",
+      "verified_message": "2cb038be6be5 · Partially compatible result · Different interval; evidence retains its own context"
+    },
+    {
+      "step": 50,
+      "action": "Open Tactical Episode Explorer",
+      "status": "ready"
+    },
+    {
+      "step": 51,
+      "action": "Seconds before = 2",
+      "status": "ready"
+    },
+    {
+      "step": 52,
+      "action": "Select episode = Phase 50 · P1 · 09:02.8 · defending_transition",
+      "status": "ready"
+    },
+    {
+      "step": 53,
+      "action": "Open Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 54,
+      "action": "List saved episode results",
+      "status": "ready",
+      "verified_message": "Previously loaded ID · 2cb038be6be5 · Incompatible result · No authorized temporal intersection · Official episode identity differs",
+      "context": "Match 1925299 · catalog 84b3ca20f03d/b6f0bd038468 · episode 1925299:p1:phase50:row51 · P1  \nOriginal XY [5438, 5549) · 09:02.8–09:13.9 · before/after 2/3s  \nTeam Brisbane Roar FC (1802) · XY population outfield  \nSource revisions · match, tracking, events, phases, pose_sample 4340d2745728 · pose a62e1ec1e3b8"
+    },
+    {
+      "step": 55,
+      "action": "Open Tactical Episode Explorer",
+      "status": "ready"
+    },
+    {
+      "step": 56,
+      "action": "Select episode = Phase 4 · P1 · 00:27.1 · defending_transition",
+      "status": "ready"
+    },
+    {
+      "step": 57,
+      "action": "Open Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 58,
+      "action": "List saved episode results",
+      "status": "ready"
+    },
+    {
+      "step": 59,
+      "action": "Shape executed result = 2cb038be6be5 · Compatible result available · {\"team_mode\":\"Phase defending team\",\"team_id\":null}",
+      "status": "ready"
+    },
+    {
+      "step": 60,
+      "action": "Breakdown executed result = e98a877b01ae · Compatible result available · {\"population\":\"outfield\",\"reference\":{\"mode\":\"fixed\",\"window_seconds\":1.0,\"start_offset\":-1.0,\"end_offset\":0.0,\"min_frames\":2,\"min_coverage\":0.8},\"thresholds\":[",
+      "status": "ready"
+    },
+    {
+      "step": 61,
+      "action": "Recovery executed result = f44726194d69 · Compatible result available · {\"indicators\":[],\"horizon_seconds\":5.0,\"tolerance\":0.1,\"tolerance_mode\":\"relative\",\"band\":\"symmetric\",\"persistence_seconds\":0.5,\"combination\":\"ALL\",\"anchor\":\"pe",
+      "status": "ready"
+    },
+    {
+      "step": 62,
+      "action": "Readiness executed result = aaf8d81d94c1 · Compatible result available · official_phase_start xy 281 · 2.0/3.0s · full",
+      "status": "ready"
+    },
+    {
+      "step": 63,
+      "action": "Load selected episode results",
+      "status": "ready",
+      "verified_message": "Load verification · phase 4 · P1 · before/after 2/3s · team 1802 · outfield"
+    },
+    {
+      "step": 64,
+      "action": "Open Tactical Workbench",
+      "status": "ready"
+    },
+    {
+      "step": 65,
+      "action": "Workbench Body Pose source = full",
+      "status": "ready"
+    },
+    {
+      "step": 66,
+      "action": "Open existing Pose window",
+      "status": "ready"
+    },
+    {
+      "step": 67,
+      "action": "List existing Workbench results",
+      "status": "ready",
+      "verified_message": "Preliminary listing · Find results by the first 12 ID characters. Load your choices to verify payloads, team and dependencies.",
+      "context": "Match 1925299 · catalog 84b3ca20f03d/b6f0bd038468 · episode 1925299:p1:phase4:row5 · P1  \nOriginal XY [281, 435) · 00:27.1–00:42.5 · before/after 2/3s  \nTeam Brisbane Roar FC (1802) · XY population outfield  \nSource revisions · pose a62e1ec1e3b8 · match, phases, events, tracking 4340d2745728"
+    },
+    {
+      "step": 68,
+      "action": "Shape Workbench result = 2cb038be6be5 · Compatible result available",
+      "status": "ready"
+    },
+    {
+      "step": 69,
+      "action": "Breakdown Workbench result = e98a877b01ae · Compatible result available",
+      "status": "ready"
+    },
+    {
+      "step": 70,
+      "action": "Recovery Workbench result = f44726194d69 · Compatible result available",
+      "status": "ready"
+    },
+    {
+      "step": 71,
+      "action": "Readiness Workbench result = aaf8d81d94c1 · Compatible result available",
+      "status": "ready"
+    },
+    {
+      "step": 72,
+      "action": "Load chosen Workbench evidence",
+      "status": "ready",
+      "verified_message": "Load verification · phase 4 · P1 · before/after 2/3s · team 1802 · outfield"
+    },
+    {
+      "step": 73,
+      "action": "Displayed candidate = 1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746",
+      "status": "ready"
+    },
+    {
+      "step": 74,
+      "action": "Displayed candidate = 1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "status": "ready"
+    },
+    {
+      "step": 75,
+      "action": "Key moment = [Derived] Representative peak · 28.6s · xy 296",
+      "status": "ready"
+    },
+    {
+      "step": 76,
+      "action": "Go to selected key moment",
+      "status": "ready",
+      "verified_message": "Requested 28.600s · XY: Verified exact association / frame 296 / effective 28.6 · POSE: Verified exact association / frame 740 / effective 28.6"
+    },
+    {
+      "step": 77,
+      "action": "Perspective = F3.5B.4 · Individual Analysis",
+      "status": "ready"
+    },
+    {
+      "step": 78,
+      "action": "Workbench player = Walid Shour · 287934",
+      "status": "ready",
+      "verified_message": "Selected player · Walid Shour · 287934 · Pose frame 740 · match clock 28.600s · 29/29 joints · detected",
+      "frame_warning": "Frame-wide quality · Some players have no available joints"
+    },
+    {
+      "step": 79,
+      "action": "Workbench player = M. Freke · 50999",
+      "status": "ready",
+      "verified_message": "Selected player · M. Freke · 50999 · Pose frame 740 · match clock 28.600s · 0/29 joints · extrapolated. No original joints for this player at this frame.",
+      "frame_warning": "Frame-wide quality · Some players have no available joints"
+    },
+    {
+      "step": 80,
+      "action": "Next frame",
+      "status": "ready",
+      "verified_message": "Requested 28.640s · XY: Unavailable observation / frame None / effective unavailable · POSE: Source-exclusive frame / frame 741 / effective 28.64"
+    },
+    {
+      "step": 81,
+      "action": "Go to selected key moment",
+      "status": "ready"
+    },
+    {
+      "step": 82,
+      "action": "Workbench player = Walid Shour · 287934",
+      "status": "ready"
+    },
+    {
+      "step": 83,
+      "action": "Return to origin",
+      "status": "ready"
+    },
+    {
+      "step": 84,
+      "action": "Back to Tactical Workbench",
+      "status": "ready"
+    },
+    {
+      "step": 85,
+      "action": "Open Shape controls",
+      "status": "ready"
+    },
+    {
+      "step": 86,
+      "action": "Back to Tactical Workbench",
+      "status": "ready"
+    },
+    {
+      "step": 87,
+      "action": "Open Breakdown controls",
+      "status": "ready"
+    },
+    {
+      "step": 88,
+      "action": "Back to Tactical Workbench",
+      "status": "ready"
+    },
+    {
+      "step": 89,
+      "action": "Open Recovery controls",
+      "status": "ready"
+    },
+    {
+      "step": 90,
+      "action": "Back to Tactical Workbench",
+      "status": "ready"
+    },
+    {
+      "step": 91,
+      "action": "Open Readiness controls",
+      "status": "ready"
+    },
+    {
+      "step": 92,
+      "action": "Back to Tactical Workbench",
+      "status": "ready",
+      "verified_message": "Selected player · Walid Shour · 287934 · Pose frame 740 · match clock 28.600s · 29/29 joints · detected"
+    },
+    {
+      "step": 93,
+      "action": "Return to origin",
+      "status": "ready"
+    },
+    {
+      "step": 94,
+      "action": "Open Defensive Shape",
+      "status": "ready",
+      "verified_message": "Selection or analyzed-team configuration changed. Calculate to show compatible results."
+    },
+    {
+      "step": 95,
+      "action": "Analyzed team mode = Phase defending team",
+      "status": "ready",
+      "verified_message": "Phase defending team: Brisbane Roar FC"
+    },
+    {
+      "step": 96,
+      "action": "Shape panel = F3.1.3 · Observation sensitivity",
+      "status": "ready"
+    },
+    {
+      "step": 97,
+      "action": "Back to Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 98,
+      "action": "Open Defensive Breakdown",
+      "status": "ready"
+    },
+    {
+      "step": 99,
+      "action": "Select breakdown candidate = 1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "status": "ready"
+    },
+    {
+      "step": 100,
+      "action": "Candidate start",
+      "status": "ready",
+      "verified_message": "XY 281 · 00:00:27.10 · 10 players · Defensive width: 49.29 m"
+    },
+    {
+      "step": 101,
+      "action": "Confirmation",
+      "status": "ready",
+      "verified_message": "XY 286 · 00:00:27.60 · 10 players · Defensive width: 47.01 m"
+    },
+    {
+      "step": 102,
+      "action": "Representative peak",
+      "status": "ready",
+      "verified_message": "XY 296 · 00:00:28.60 · 10 players · Defensive width: 43.14 m"
+    },
+    {
+      "step": 103,
+      "action": "Evaluated end",
+      "status": "ready",
+      "verified_message": "XY 300 · 00:00:29.00 · 10 players · Defensive width: 42.45 m"
+    },
+    {
+      "step": 104,
+      "action": "Select breakdown candidate = 1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746",
+      "status": "ready"
+    },
+    {
+      "step": 105,
+      "action": "Candidate start",
+      "status": "ready",
+      "verified_message": "XY 395 · 00:00:38.50 · 10 players · Defensive width: 20.89 m"
+    },
+    {
+      "step": 106,
+      "action": "Confirmation",
+      "status": "ready",
+      "verified_message": "XY 400 · 00:00:39.00 · 10 players · Defensive width: 20.14 m"
+    },
+    {
+      "step": 107,
+      "action": "Representative peak",
+      "status": "ready",
+      "verified_message": "XY 417 · 00:00:40.70 · 10 players · Defensive width: 24.18 m"
+    },
+    {
+      "step": 108,
+      "action": "Evaluated end",
+      "status": "ready",
+      "verified_message": "XY 421 · 00:00:41.10 · 10 players · Defensive width: 24.88 m"
+    },
+    {
+      "step": 109,
+      "action": "Back to Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 110,
+      "action": "Open Defensive Recovery",
+      "status": "ready"
+    },
+    {
+      "step": 111,
+      "action": "Displayed recovery candidate = 1H · 00:27.1–00:29.0 · dbc-4aa6770cf81071d0",
+      "status": "ready"
+    },
+    {
+      "step": 112,
+      "action": "First return",
+      "status": "ready",
+      "verified_message": "XY 323 · 00:00:31.30 · 10 players"
+    },
+    {
+      "step": 113,
+      "action": "Recovery panel = F3.3.2 · Metrics and quality",
+      "status": "ready"
+    },
+    {
+      "step": 114,
+      "action": "Displayed recovery candidate = 1H · 00:38.5–00:41.1 · dbc-a27234ef0646f746",
+      "status": "ready",
+      "verified_message": "**CENSORED_BY_SELECTION_LIMIT**"
+    },
+    {
+      "step": 115,
+      "action": "Back to Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 116,
+      "action": "Open Defensive Readiness",
+      "status": "ready",
+      "verified_message": "Showing the verified executed result selected in Defensive Episode Intelligence."
+    },
+    {
+      "step": 117,
+      "action": "Readiness player = Walid Shour · 287934",
+      "status": "ready"
+    },
+    {
+      "step": 118,
+      "action": "Readiness view = F3.4.2 · Individual Body Pose",
+      "status": "ready",
+      "verified_message": "Pose 653 · 00:00:25.12 · detected · 29/29 available joints · sync pose_only"
+    },
+    {
+      "step": 119,
+      "action": "Back to Defensive Episode Intelligence",
+      "status": "ready"
+    },
+    {
+      "step": 120,
+      "action": "Open Tactical Episode Explorer",
+      "status": "ready"
+    },
+    {
+      "step": 121,
+      "action": "Quick filter = All tactical phases (483)",
+      "status": "ready"
+    },
+    {
+      "step": 122,
+      "action": "Quick filter = Defensive transitions (2)",
+      "status": "ready"
+    },
+    {
+      "step": 123,
+      "action": "Select episode = Phase 4 · P1 · 00:27.1 · defending_transition",
+      "status": "ready"
+    },
+    {
+      "step": 124,
+      "action": "Open in Match Replay",
+      "status": "ready"
+    },
+    {
+      "step": 125,
+      "action": "Explorer view = F2.2 · Body Pose Explorer — F2.2",
+      "status": "ready"
+    },
+    {
+      "step": 126,
+      "action": "Individual player = M. Freke · #1 · 50999",
+      "status": "ready"
+    },
+    {
+      "step": 127,
+      "action": "Go to pose frame",
+      "status": "ready",
+      "verified_message": "Selected player · M. Freke · 50999 · Pose frame 740 · match clock 28.600s · 0/29 joints · extrapolated. No original joints for this player at this frame."
+    },
+    {
+      "step": 128,
+      "action": "Pose +1",
+      "status": "ready",
+      "verified_message": "Selected player · M. Freke · 50999 · Pose frame 741 · match clock 28.640s · 0/29 joints · extrapolated. No original joints for this player at this frame."
+    },
+    {
+      "step": 129,
+      "action": "Pose −1",
+      "status": "ready",
+      "verified_message": "Selected player · M. Freke · 50999 · Pose frame 740 · match clock 28.600s · 0/29 joints · extrapolated. No original joints for this player at this frame."
+    },
+    {
+      "step": 130,
+      "action": "Individual player = Walid Shour · #8 · 287934",
+      "status": "ready",
+      "verified_message": "Selected player · Walid Shour · 287934 · Pose frame 740 · match clock 28.600s · 29/29 joints · detected"
+    },
+    {
+      "step": 131,
+      "action": "Back to episode catalog",
+      "status": "ready",
+      "verified_message": "Selected locally · 1925299:p1:phase4:row5 · before/after 2/3s. Published to shared analytical context. Episode and margins match."
+    }
+  ]
+}

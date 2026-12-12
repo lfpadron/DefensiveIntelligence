@@ -12,6 +12,8 @@ from .intelligence_graphics import anatomy_figure,fingerprint_figure,fingerprint
 from .intelligence_projections import matrix_points
 from .intelligence_navigation import VIEW,navigate
 from .intelligence_memory import memory_snapshot
+from .guided_ui import candidate_labels, candidate_note
+from .evidence_ui import show_context, show_listing, show_loaded
 
 
 def model_for(mid):return st.session_state.setdefault('_intelligence',{}).setdefault(mid,dict(evidence={},measurements=[]))
@@ -73,31 +75,30 @@ def render_intelligence(mid,manifest,tree,root):
     team=st.selectbox('Episode analyzed team',list(teams),index=list(teams).index(team_default),format_func=teams.__getitem__,key='intelligence_team_'+mid,persist_state='session')
     population=st.selectbox('XY population context',['outfield','full_team','detected_outfield','detected_full_team'],key='intelligence_population_'+mid,persist_state='session')
     draft=EpisodeRequest(asdict(selection),team,population)
+    context=st.container()
     if st.button('List saved episode results',key='intelligence_inventory'):
         model['inventory']={e:model['resolver'].inventory(e,draft) for e in ENGINES}
     inventory=model.get('inventory')
+    with context:
+        show_context(model['shape'],draft,model['resolver'].sources,bool(inventory))
     if inventory:
         with st.expander(section_label('F3.5A.7'),expanded=not bool(model['evidence'])):
             chosen={}
             for e in ENGINES:
-                candidates=[]
-                for row in inventory[e]:
-                    verdict=compatibility(e,row['identity'],draft,model['resolver'].sources)
-                    if verdict['status'] in (COMPATIBLE,PARTIAL):candidates.append(dict(row,**verdict))
-                lookup={r['key']:r for r in candidates}
+                rows=[dict(r,**compatibility(e,r['identity'],draft,model['resolver'].sources)) for r in inventory[e]]
+                lookup={r['key']:r for r in rows if r['status'] in (COMPATIBLE,PARTIAL)}
                 def label(k,lookup=lookup):
                     if k is None:return 'Not selected'
                     i=lookup[k]['identity'];c=i['configuration'];a=i.get('anchor',{})
                     return f"{k[:12]} · {lookup[k]['status']} · "+(f"{a.get('kind')} {a.get('frame_domain')} {a.get('frame')} · {c.get('pre_seconds')}/{c.get('post_seconds')}s · {i.get('scope')}" if a else json.dumps(c,separators=(',',':'))[:160])
                 chosen[e]=st.selectbox(e.title()+' executed result',[None]+list(lookup),format_func=label,key='intelligence_pick_'+e+'_'+mid,persist_state='session')
                 if chosen[e]:st.json(lookup[chosen[e]]['identity'],expanded=False)
-                rejected=[dict(key=r['key'],**compatibility(e,r['identity'],draft,model['resolver'].sources)) for r in inventory[e] if r['key'] not in lookup]
-                rejected+=model['resolver'].inventory_issues.get(e,[])
-                if rejected:
-                    st.caption(f'{e.title()}: {len(rejected)} historical results are incompatible with the current request or implementation.')
-                    st.dataframe(compact_table(rejected),hide_index=True,alt='Incompatible historical results and explicit rejection reasons')
+                show_listing(rows,model['resolver'].inventory_issues.get(e,[]),chosen[e],model['evidence'].get(e,{}).get('key'))
             ids=model.get('candidate_ids',[])
-            cid=st.selectbox('Episode candidate context',[None]+ids,key='intelligence_candidate_'+mid,persist_state='session')
+            labels,uncertain=model.get('candidate_display',({None:'None'},set()))
+            cid=st.selectbox('Episode candidate context',[None]+ids,key='intelligence_candidate_'+mid,persist_state='session',
+                             format_func=lambda k: labels.get(k,str(k)))
+            if ids:st.caption(candidate_note(cid,uncertain))
             st.caption('Choose result identities explicitly. Readiness retains its own selected-player cohort, source scope, anchor and windows; XY population is a separate dimension.')
             if st.button('Load selected episode results',key='intelligence_load',type='primary'):
                 request=EpisodeRequest(asdict(selection),team,population,cid,parents={e:k for e,k in chosen.items() if k})
@@ -105,7 +106,10 @@ def render_intelligence(mid,manifest,tree,root):
                 b=evidence['breakdown'].get('projection',{})
                 if evidence['breakdown'].get('status') in (COMPATIBLE,PARTIAL) and not b.get('candidates'):
                     evidence['recovery']=dict(engine='recovery',status=NOT_APPLICABLE,reasons=['Executed Breakdown has no candidates'])
-                if b.get('candidates'):model['candidate_ids']=list(dict.fromkeys(model.get('candidate_ids',[])+[c['candidate_id'] for c in b['candidates']]))
+                if b.get('candidates'):
+                    model['candidate_ids']=list(dict.fromkeys(model.get('candidate_ids',[])+[c['candidate_id'] for c in b['candidates']]))
+                    added,unknown=candidate_labels(b['candidates'])
+                    model['candidate_display']=({**labels,**added},uncertain | unknown)
                 from .episode_runtime import digest
                 token=(digest(request.plain()),tuple((e,id(r)) for e,r in evidence.items()))
                 if model.get('_timeline_token')!=token:
@@ -117,7 +121,7 @@ def render_intelligence(mid,manifest,tree,root):
     request=model['request']
     if request.selection!=asdict(selection) or request.team_id!=team or request.population!=population:
         st.warning('Controls differ from the loaded episode. Load selected results to apply them; the displayed evidence keeps its executed context.')
-    st.dataframe([dict(dimension=e.title(),availability=r['status'],identity=r.get('key'),context='; '.join(r.get('reasons',[]))) for e,r in evidence.items()],hide_index=True,alt='Independent availability and compatibility of four dimensions')
+    show_loaded(request,evidence)
     moment_controls(model,mid)
     with st.container(horizontal=True):
         for target,button_label in [('catalog','Tactical Episode Explorer'),('shape','Defensive Shape'),('breakdown','Defensive Breakdown'),('recovery','Defensive Recovery'),('readiness','Defensive Readiness'),('pose','Body Pose Explorer'),('replay','Match Replay')]:
@@ -184,7 +188,10 @@ def render_anatomy(model,mid,view):
 def render_fingerprint(model,mid):
     fp=model['evidence'].get('recovery',{}).get('projection',{}).get('fingerprint',[])
     if not fp:st.info('Recovery Fingerprint: no compatible recovery evidence loaded.');return
-    candidate=st.selectbox('Fingerprint candidate',list(dict.fromkeys(f['candidate_id'] for f in fp)),key='intelligence_fingerprint_candidate_'+mid,persist_state='session')
+    labels,uncertain=candidate_labels(model['evidence']['recovery']['projection'].get('candidates',[]))
+    candidate=st.selectbox('Fingerprint candidate',list(dict.fromkeys(f['candidate_id'] for f in fp)),key='intelligence_fingerprint_candidate_'+mid,persist_state='session',
+                           format_func=lambda k: labels.get(k,str(k)))
+    st.caption(candidate_note(candidate,uncertain))
     fp=[f for f in fp if f['candidate_id']==candidate]
     view=st.segmented_control('Fingerprint view',['Recovery Magnitude','Recovery Timing','Stability','Observation Quality'],default='Recovery Magnitude',key='intelligence_fingerprint_'+mid,persist_state='session', format_func=lambda v: format_navigation('Fingerprint view', v))
     metric=st.selectbox('Magnitude measure',['proportion','magnitude','residual','reference'],key='intelligence_magnitude_'+mid,persist_state='session') if view=='Recovery Magnitude' else 'proportion'

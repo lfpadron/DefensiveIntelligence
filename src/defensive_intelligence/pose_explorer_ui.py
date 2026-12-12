@@ -211,6 +211,8 @@ def _player(model,rows,config,view_name,player_id,speed,step,postures,root):
         else:
             candidates=[p for p in visible if p['player_id']==player_id]
             chosen=candidates[0] if len(candidates)==1 else None
+            from .guided_ui import player_note
+            st.info(player_note(state, player_id, (engine.players.get(player_id) or {}).get('short_name')))
             if view_name=='Motion sequence':
                 # The selected interval is explicit; postures are individual observations, never connected across time.
                 poses=engine.motion(rows,player_id,postures)
@@ -230,7 +232,8 @@ def _player(model,rows,config,view_name,player_id,speed,step,postures,root):
         st.caption('Error colours: green ≤ threshold, pink > threshold, grey unavailable. 3D cross: above threshold; diamond: error unavailable. Provider p90 is an estimate, not measured ground truth. No high-error joints are removed.')
         st.caption('Joint XY is already in pitch coordinates. Z is relative to the player centroid, not height above grass. Camera presets use pitch axes; they do not estimate body orientation.')
         st.caption(f"Nominal data: 25 Hz · measured server updates: {playback.fps:.2f}/s · skipped records: {playback.skipped} · {'Playing' if playback.playing else 'Paused'} · render submission {model['render_seconds']*1000:.1f} ms. Browser paint rate is separate.")
-        for warning in state['warnings']: st.warning(warning)
+        for warning in state['warnings']:
+            st.warning('Frame-wide quality · '+warning if warning == 'Some players have no available joints' else warning)
         if state['context']['phases']:
             st.dataframe([{k:p.get(k) for k in ('index','period','defensive_phase','frame_start','frame_end')} for p in state['context']['phases']],hide_index=True,alt='Official phases mapped using the exact 25 to 10 Hz frame relationship')
         with st.expander(section_label('F2.2.6')):

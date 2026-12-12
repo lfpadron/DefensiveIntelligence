@@ -58,18 +58,31 @@ function Assert-NoPrivateKeys {
     }
 }
 
+function Get-DocumentationCsv {
+    param([string[]]$Paths, [string]$Revision)
+    # Read from the same index or commit being checked. Never expand wildcard exceptions.
+    foreach ($file in @('.gitignore', 'docs/.gitignore')) {
+        if ($Paths -cnotcontains $file) { continue }
+        $prefix = if ($file -eq '.gitignore') { 'docs/' } else { '' }
+        foreach ($line in (Invoke-Git @('cat-file', 'blob', "${Revision}:$file"))) {
+            if ($line -cmatch "^!/?${prefix}([A-Za-z0-9][A-Za-z0-9._-]*\.csv)$") {
+                'docs/' + $Matches[1]
+            }
+        }
+    }
+}
+
 function Assert-Paths {
-    param([string[]]$Paths)
-    # Match the documentation exception in .gitignore; other data/export CSVs stay blocked.
-    $documentationCsv = @('docs/ui-navigation-inventory.csv')
-    $badCsv = @($Paths | Where-Object {
-        $_ -match '\.csv$' -and
-        $_ -notmatch '^tests/fixtures/[^/]+\.csv$' -and
-        $documentationCsv -notcontains $_
+    param([string[]]$Paths, [string]$Revision = '')
+    $csv = @($Paths | Where-Object {
+        $_ -match '\.csv$' -and $_ -notmatch '^tests/fixtures/[^/]+\.csv$'
     })
+    if (-not $csv.Count) { return }
+    $documentationCsv = @(Get-DocumentationCsv -Paths $Paths -Revision $Revision)
+    $badCsv = @($csv | Where-Object { $documentationCsv -cnotcontains $_ })
     if ($badCsv.Count) {
-        $badCsv | ForEach-Object { Write-Host "  CSV no permitido (datos o exportaciones): $_" }
-        throw 'Mueve los datos y exportaciones fuera del repositorio.'
+        $badCsv | ForEach-Object { Write-Host "  CSV no autorizado: $_" }
+        throw 'Guarda los datos y exportaciones fuera del repositorio. Para documentacion en docs/, declara el nombre exacto en docs/.gitignore (ejemplo: !/informe.csv).'
     }
 }
 
@@ -108,7 +121,7 @@ function Assert-History {
             $blocked | ForEach-Object { Write-Host "  Bloqueado en ${commit}: $_" }
             throw 'La historia pendiente contiene archivos bloqueados. Limpia la historia antes de publicar.'
         }
-        Assert-Paths $paths
+        Assert-Paths -Paths $paths -Revision $commit
         Assert-NoPrivateKeys @($commit)
     }
     $objects = @(Invoke-Git @('rev-list', '--objects', 'HEAD', '--not', '--remotes=origin'))
@@ -228,7 +241,9 @@ try {
 } catch {
     Write-Host "`nERROR en el paso: $step" -ForegroundColor Red
     Write-Host $_.Exception.Message
-    Write-Host 'Si Git indico un problema de identidad o acceso, revisa user.name/user.email y tu autenticacion en GitHub.'
+    if ($_.Exception.Message -like 'Git fallo*') {
+        Write-Host 'Si Git indico un problema de identidad o acceso, revisa user.name/user.email y tu autenticacion en GitHub.'
+    }
     exit 1
 } finally {
     foreach ($temporaryFile in $temporaryFiles) {

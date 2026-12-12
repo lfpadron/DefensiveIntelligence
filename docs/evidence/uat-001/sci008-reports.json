@@ -1,0 +1,312 @@
+{
+  "current": {
+    "path": "derived\\body-pose-quality\\60a85742d88b0f003da3d9aed0f6392c83b045244857651ce406db27af1774ac\\4b12a861bcfe44b5b2cd36d90a025f1d\\body-pose-analysis.json",
+    "sha256": "57128958fec3647e66befc40311180851df0997ae83e37bef27a7f57c1c78a64",
+    "at": "2026-12-11T19:02:00.877216Z",
+    "stage_a": {
+      "expected_frames": 309,
+      "observed_frames": 309,
+      "expected_joint_observations": 143637,
+      "observed_joint_observations": 143637,
+      "declared_phase_index": 406,
+      "observed_phase_indices": [
+        397
+      ],
+      "approved": true
+    },
+    "by_phase": [
+      {
+        "phase_key": 398,
+        "index": 397,
+        "period": 2,
+        "offensive_phase": "quick_break",
+        "defensive_phase": "defending_quick_break",
+        "team_in_possession_id": 1802,
+        "team_out_of_possession_id": 871,
+        "expected_whole_phase_pose_slots": 315,
+        "expected_slots_within_file_extent": 309,
+        "frames": 309,
+        "empty_players": 0,
+        "phase_unique_frames": 309,
+        "player_observations": 9888,
+        "extrapolated": 4915,
+        "without_joints": 4935,
+        "extrapolated_without_joints": 4915,
+        "shoulders_available_observations": 4953,
+        "hips_available_observations": 4953,
+        "head_available_observations": 4953,
+        "detected": 4973,
+        "with_joints": 4953,
+        "detected_with_joints": 4953,
+        "joint_observations": 143637,
+        "valid_joint_xyz": 143637,
+        "frames_without_joints": 0,
+        "detected_without_joints": 20,
+        "observed_pose_frame_fraction": 1.0,
+        "detected_joint_container_fraction": 0.9959782827267243,
+        "error_cm": {
+          "count": 143637,
+          "mean": 12.177386815374884,
+          "min": 3.97,
+          "max": 43.01,
+          "overflow_count": 0,
+          "quantile_method": "bounded logarithmic histogram; nearest-rank bucket midpoint",
+          "quantile_scale": 0.1,
+          "quantile_relative_step": 0.05,
+          "median": 11.543562405136466,
+          "median_lower": 11.259573078181923,
+          "median_upper": 11.82755173209101,
+          "p90": 18.866136238274617,
+          "p90_lower": 18.40354754953621,
+          "p90_upper": 19.328724927013024,
+          "p95": 24.106129992773,
+          "p95_lower": 23.515736578315117,
+          "p95_upper": 24.696523407230877,
+          "thresholds": [
+            {
+              "threshold": 10.0,
+              "within": 62424,
+              "denominator": 143637,
+              "fraction": 0.4345955429311389
+            },
+            {
+              "threshold": 20.0,
+              "within": 131743,
+              "denominator": 143637,
+              "fraction": 0.9171940377479341
+            },
+            {
+              "threshold": 40.0,
+              "within": 143293,
+              "denominator": 143637,
+              "fraction": 0.9976050739015713
+            }
+          ]
+        }
+      },
+      {
+        "phase_key": 407,
+        "index": 406,
+        "period": 2,
+        "offensive_phase": "finish",
+        "defensive_phase": "low_block",
+        "team_in_possession_id": 871,
+        "team_out_of_possession_id": 1802,
+        "expected_whole_phase_pose_slots": 23,
+        "expected_slots_within_file_extent": 0,
+        "observed_pose_frame_fraction": null,
+        "detected_joint_container_fraction": null,
+        "error_cm": null
+      }
+    ],
+    "issues": [
+      {
+        "rule": "segment_length_change_candidate",
+        "status": "WARNING",
+        "impact": "CONTEXTUAL",
+        "count": 38,
+        "examples": [
+          {
+            "frame": 124657,
+            "player": 11897,
+            "segment": "left_shin",
+            "change_m": 0.20570124129560885
+          },
+          {
+            "frame": 124688,
+            "player": 795533,
+            "segment": "left_shin",
+            "change_m": 0.26114595007195307
+          },
+          {
+            "frame": 124688,
+            "player": 795533,
+            "segment": "right_shin",
+            "change_m": 0.3552707343468684
+          },
+          {
+            "frame": 124689,
+            "player": 795533,
+            "segment": "left_shin",
+            "change_m": 0.2435423614393692
+          },
+          {
+            "frame": 124689,
+            "player": 795533,
+            "segment": "right_shin",
+            "change_m": 0.29274021043187837
+          }
+        ]
+      },
+      {
+        "rule": "sample_phase_reference_difference",
+        "status": "WARNING",
+        "impact": "CONTEXTUAL",
+        "count": 1,
+        "examples": [
+          {
+            "declared": 406,
+            "observed": [
+              397
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "historical": {
+    "path": "derived\\body-pose-quality\\60a85742d88b0f003da3d9aed0f6392c83b045244857651ce406db27af1774ac\\1ac15ce33abf405bb27e17ec56de316e\\body-pose-analysis.json",
+    "sha256": "4e78a515f981a1f341e3f4da024ae674625f456eeeb2ef338cab668ea5f74c59",
+    "at": "2026-11-29T19:14:44.120090Z",
+    "stage_a": {
+      "expected_frames": 309,
+      "observed_frames": 309,
+      "expected_joint_observations": 143637,
+      "observed_joint_observations": 143637,
+      "declared_phase_index": 406,
+      "observed_phase_indices": [
+        397
+      ],
+      "approved": true
+    },
+    "by_phase": [
+      {
+        "phase_key": 398,
+        "index": 397,
+        "period": 2,
+        "offensive_phase": "quick_break",
+        "defensive_phase": "defending_quick_break",
+        "team_in_possession_id": 1802,
+        "team_out_of_possession_id": 871,
+        "expected_whole_phase_pose_slots": 315,
+        "expected_slots_within_file_extent": 309,
+        "frames": 309,
+        "empty_players": 0,
+        "phase_unique_frames": 309,
+        "player_observations": 9888,
+        "extrapolated": 4915,
+        "without_joints": 4935,
+        "extrapolated_without_joints": 4915,
+        "shoulders_available_observations": 4953,
+        "hips_available_observations": 4953,
+        "head_available_observations": 4953,
+        "detected": 4973,
+        "with_joints": 4953,
+        "detected_with_joints": 4953,
+        "joint_observations": 143637,
+        "valid_joint_xyz": 143637,
+        "frames_without_joints": 0,
+        "detected_without_joints": 20,
+        "observed_pose_frame_fraction": 1.0,
+        "detected_joint_container_fraction": 0.9959782827267243,
+        "error_cm": {
+          "count": 143637,
+          "mean": 12.177386815374884,
+          "min": 3.97,
+          "max": 43.01,
+          "overflow_count": 0,
+          "quantile_method": "bounded logarithmic histogram; nearest-rank bucket midpoint",
+          "quantile_scale": 0.1,
+          "quantile_relative_step": 0.05,
+          "median": 11.543562405136466,
+          "median_lower": 11.259573078181923,
+          "median_upper": 11.82755173209101,
+          "p90": 18.866136238274617,
+          "p90_lower": 18.40354754953621,
+          "p90_upper": 19.328724927013024,
+          "p95": 24.106129992773,
+          "p95_lower": 23.515736578315117,
+          "p95_upper": 24.696523407230877,
+          "thresholds": [
+            {
+              "threshold": 10.0,
+              "within": 62424,
+              "denominator": 143637,
+              "fraction": 0.4345955429311389
+            },
+            {
+              "threshold": 20.0,
+              "within": 131743,
+              "denominator": 143637,
+              "fraction": 0.9171940377479341
+            },
+            {
+              "threshold": 40.0,
+              "within": 143293,
+              "denominator": 143637,
+              "fraction": 0.9976050739015713
+            }
+          ]
+        }
+      },
+      {
+        "phase_key": 407,
+        "index": 406,
+        "period": 2,
+        "offensive_phase": "finish",
+        "defensive_phase": "low_block",
+        "team_in_possession_id": 871,
+        "team_out_of_possession_id": 1802,
+        "expected_whole_phase_pose_slots": 23,
+        "expected_slots_within_file_extent": 0,
+        "observed_pose_frame_fraction": null,
+        "detected_joint_container_fraction": null,
+        "error_cm": null
+      }
+    ],
+    "issues": [
+      {
+        "rule": "segment_length_change_candidate",
+        "status": "WARNING",
+        "impact": "CONTEXTUAL",
+        "count": 38,
+        "examples": [
+          {
+            "frame": 124657,
+            "player": 11897,
+            "segment": "left_shin",
+            "change_m": 0.20570124129560885
+          },
+          {
+            "frame": 124688,
+            "player": 795533,
+            "segment": "left_shin",
+            "change_m": 0.26114595007195307
+          },
+          {
+            "frame": 124688,
+            "player": 795533,
+            "segment": "right_shin",
+            "change_m": 0.3552707343468684
+          },
+          {
+            "frame": 124689,
+            "player": 795533,
+            "segment": "left_shin",
+            "change_m": 0.2435423614393692
+          },
+          {
+            "frame": 124689,
+            "player": 795533,
+            "segment": "right_shin",
+            "change_m": 0.29274021043187837
+          }
+        ]
+      },
+      {
+        "rule": "sample_phase_reference_difference",
+        "status": "WARNING",
+        "impact": "CONTEXTUAL",
+        "count": 1,
+        "examples": [
+          {
+            "declared": 406,
+            "observed": [
+              397
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

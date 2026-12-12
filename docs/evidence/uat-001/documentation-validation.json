@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "source_cases": 37,
+  "non_pass_cases": 18,
+  "required_fields_present": true,
+  "human_observations_preserved": true,
+  "csv_rows": 18,
+  "local_links_verified": 38,
+  "latest_regression": {
+    "path": "DATA/derived/fix-001-validation/2026-12-10/closing-regression",
+    "tests": 853,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_regression_run": false,
+  "new_unit_tests_run": false,
+  "production_test_research_diff": [],
+  "modified_existing": [
+    ".gitignore",
+    "CODEX_TASK.md"
+  ],
+  "git_status": " M .gitignore\n M CODEX_TASK.md\n?? docs/evidence/uat-001/\n?? docs/uat-001-findings.csv\n?? docs/uat-001-findings.md\n?? docs/uat-001-manual-validation-reference.md\n?? results-UAT-001.md\n",
+  "evidence_files": 15
+}

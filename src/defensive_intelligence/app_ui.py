@@ -131,6 +131,9 @@ def main(project_root):
         else:
             view = main_view
     st.session_state['_active_view'] = view
+    if mid and view in DEFENSIVE_VIEWS and not st.session_state.get('_episode_selections', {}).get(mid):
+        st.info('No shared episode available. Go to F2 → F2.3 · Tactical Episode Explorer, select an episode and margins, '
+                'then choose Open in Match Replay, Open Defensive Episode Intelligence or Open Tactical Workbench to share it.')
     if mid and view in DEFENSIVE_VIEWS[1:5] and st.session_state.get('_episode_selections',{}).get(mid):
         from .workbench_navigation import request_workbench
         st.button('Open Tactical Workbench',on_click=request_workbench,args=(mid,),key='open_workbench')

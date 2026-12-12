@@ -234,8 +234,11 @@ def render_result(mid, model, root):
     st.dataframe([by_id[c['candidate_id']] for c in candidates], hide_index=True, alt='Filtered geometric candidate catalog with per-indicator peak units and observation warnings')
     candidate = None; prefix = 'breakdown_'+mid+'_'+result['cache_key'][:12]
     if candidates:
-        chosen = st.selectbox('Select breakdown candidate', list(lookup), key=prefix+'_candidate', persist_state='session',
+        from .guided_ui import candidate_labels, candidate_note
+        labels, uncertain = candidate_labels(candidates)
+        chosen = st.selectbox('Select breakdown candidate', list(lookup), key=prefix+'_candidate', persist_state='session', format_func=labels.__getitem__,
             on_change=choose_candidate, args=(mid, prefix))
+        st.caption(candidate_note(chosen, uncertain))
         candidate = lookup[chosen]; model['selected_candidate'] = chosen
         cols = st.columns(2)
         with cols[0]: model['before'] = st.number_input('Candidate seconds before', min_value=0.0, value=0.0, step=1.0, key=prefix+'_before', persist_state='session')

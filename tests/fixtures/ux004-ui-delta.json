@@ -1,0 +1,42 @@
+{
+  "app_ui": {
+    "before": "5f376784a350ecf954d106e48783b2b70d0e6bd5b077a5d1d4f8ced4ca661ff7",
+    "after": "25f5b6ceed6174f72fd62d4041615c93e4806a39ad78f09a7f2780d695131a1e",
+    "selectors": "23dfd5882c1d555f0c24743cd682f10d550b176705d46010c3c2a66363bb8713"
+  },
+  "breakdown_ui": {
+    "before": "e69906feaa4be2b66b92886e354b758f942dc47f853b2fec540939ef2ddac74d",
+    "after": "4726182a18f5ad63129327c889ff876592b7da9c626522d311166036cc146c76",
+    "selectors": "dbf3111911cc60fdcdede2944ba99d6a1cbace753575e04ce4ecfb5c71122be3"
+  },
+  "intelligence_ui": {
+    "before": "7c5a0687c363487b4d6283274fd0eafd857f181a893fdcddc66f45b6798355c7",
+    "after": "d374e7e800fb71971a064d9fbaf1bdc39da2ae5e573df18d2dc6a5ebe57d74a8",
+    "selectors": "55dbc0e1e25daa648d2efba6f42d5808772bf35b4803f67a55972a60c1b9e704"
+  },
+  "pose_explorer_ui": {
+    "before": "6172e7fb440c8ebaef7a4c751b17fad59672d1f72bbea2daf589526fe1ef265a",
+    "after": "99bb2a94e5b538b47691f510e159af30cdc743af6fa34a6939c7c59c3f789022",
+    "selectors": "d6b0b44aead563ca62e19dea0f7c92a312af51a1b7cdc013072d69f72a23f0fd"
+  },
+  "pose_ui": {
+    "before": "9e062e4012c8d4ea0aace766b005538cb6780be7ddb84e557ae1f8293a594164",
+    "after": "965ac9dc108cb31db4b800c591a6c47cef00b8a8afb1c3ffec2e3ae0e326e7fa",
+    "selectors": "a0092cc3056fd1863a5d5aaf560aa0e1ed319ce699467badb4725b5907e982b3"
+  },
+  "recovery_ui": {
+    "before": "58fddeeec8a9d218f07460117ef3afb720ff488907abd09268fbc203e089c531",
+    "after": "d9836f472d2dbc9f38c17bf30e4b9d6af931eb2dc403087883e1acb4eb88436d",
+    "selectors": "d30d51117154371ff5ff2dc7e57bb26bccf33acdbd497be8bc555a85eeb59f9d"
+  },
+  "tactical_ui": {
+    "before": "42444df8acd318cfa33ea99df5621e0dc0b1b958be5410f0223c43121fe290fe",
+    "after": "87152c145e1a4e887ed68f96bf73ac43b2aad0c1d734e70a239cf535238d5f49",
+    "selectors": "c5a81e66109419ef4ba06c616fc5855d9a7eeb510e4c708a0894e207f397e3fd"
+  },
+  "workbench_ui": {
+    "before": "21f333b6a88f52b1fda67f99653d9988c55238a304d4a4527ba3061d8177d57e",
+    "after": "a0550adb439bd5a4afe9edc055cf03914ae5e9a87a323553423fcbb1041dce04",
+    "selectors": "c01e53ce96eb6b7363cdb7700865cfcd0def79c965fb2c7febe4b5614ca49560"
+  }
+}

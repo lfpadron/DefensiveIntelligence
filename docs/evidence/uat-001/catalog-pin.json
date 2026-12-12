@@ -1,0 +1,1046 @@
+{
+  "selected": {
+    "pin": "84b3ca20f03d1c2247512ad0d26c31e104a9a2699408bde245c184be3b13d2c0:b6f0bd038468a1716e52a641ff1d7cdd35c43be33e7fb883d044a456856a0f18",
+    "identity": {
+      "version": "1.0.0",
+      "match_id": "1925299",
+      "sources": {
+        "match": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "manifest_revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "git_blob_sha1": "62b69aba5be11f795ccdbcf65c6d07f662832b66",
+          "size_bytes": 28396,
+          "sha256": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2"
+        },
+        "phases": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "manifest_revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "git_blob_sha1": "20c06b378f9a7181ab0e02de7c4a37779316386a",
+          "size_bytes": 131104,
+          "sha256": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274"
+        },
+        "events": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "manifest_revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "git_blob_sha1": "09f226d38a3d9955d38ec32529a24c30c7958d22",
+          "size_bytes": 5043601,
+          "sha256": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3"
+        },
+        "tracking": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "manifest_revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "git_blob_sha1": "6889be6095e51fc9f8754dee3d567d362a15dd7e",
+          "size_bytes": 97091519,
+          "sha256": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9"
+        },
+        "pose_sample": {
+          "revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "revision_type": "commit",
+          "manifest_revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "git_blob_sha1": "d778ddc2c0f1621c18f23fd2816351824f0ec647",
+          "size_bytes": 1926895,
+          "sha256": "eb10f537c5c3b3c80018d5670f16cb788b14a3529d0be0b36a077bd1b41aeb4a"
+        },
+        "pose": {
+          "revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+          "revision_type": "commit",
+          "manifest_revision": "4340d274572876239c154c90bc507a9b3250a656",
+          "git_blob_sha1": "b20a30fc85e1897af82c3dda04636c77d8f625a1",
+          "zip_member": "1925299.jsonl",
+          "size_bytes": 623408231,
+          "sha256": "0415665098d594fb5681815000f7a6312037788a3237910a9f41bb8de5c336a0"
+        }
+      },
+      "availability": {
+        "match": {
+          "declared": true,
+          "local": true,
+          "source_verified": true,
+          "cache_prepared": false,
+          "evaluated": false
+        },
+        "phases": {
+          "declared": true,
+          "local": true,
+          "source_verified": true,
+          "cache_prepared": false,
+          "evaluated": false
+        },
+        "events": {
+          "declared": true,
+          "local": true,
+          "source_verified": true,
+          "cache_prepared": false,
+          "evaluated": false
+        },
+        "tracking": {
+          "declared": true,
+          "local": true,
+          "source_verified": true,
+          "cache_prepared": true,
+          "evaluated": true,
+          "cache_verification": "Compatible completion manifest; database verified on explicit indexed access"
+        },
+        "pose_sample": {
+          "declared": true,
+          "local": true,
+          "source_verified": true,
+          "cache_prepared": true,
+          "evaluated": true,
+          "declared_sample": {
+            "phase_index": 406,
+            "tracking_frame_start": 49795,
+            "tracking_frame_end": 49918,
+            "pose_frames": 309,
+            "joint_observations": 143637
+          },
+          "declaration_note": "Provider declaration only; SCI-008 observed mapping can differ. Never rewrite original phase ID.",
+          "cache_verification": "Compatible completion manifest; database verified on explicit indexed access"
+        },
+        "pose": {
+          "declared": true,
+          "local": true,
+          "source_verified": true,
+          "cache_prepared": true,
+          "evaluated": true,
+          "cache_verification": "Compatible completion manifest; database verified on explicit indexed access"
+        }
+      },
+      "tracking_quality_reference": {
+        "sha256": "a51c7b5485f6462548b45d5ec59f23a7599578de65906c61184af1a10e303af9",
+        "integrity": "Legacy F1.2 manifest: report hash recorded now, not historically certified",
+        "analyzer_version": "1.0.0",
+        "scope": "source-wide, not per-phase",
+        "counts": {
+          "total_frames": 61301,
+          "valid_frames": 61301,
+          "malformed_frames": 0,
+          "duplicate_frames": 0,
+          "discontinuities": 0,
+          "out_of_order_pairs": 0,
+          "frames_with_valid_id": 61301,
+          "unassigned_period_frames": 19,
+          "ball_data_frames": 61301,
+          "ball_observations": 61301,
+          "ball_detection_missing": 13359,
+          "ball_xy_missing": 13359,
+          "ball_z_missing": 13359,
+          "possession_group_missing": 25712,
+          "possession_player_missing": 49198,
+          "player_observations": 1054724,
+          "player_extrapolated": 444267,
+          "player_xy_valid": 1054724,
+          "ball_extrapolated": 9324,
+          "ball_xy_valid": 47942,
+          "ball_z_valid": 47942,
+          "adjacent_temporal_pairs": 61280,
+          "player_compatible_pairs": 1053558,
+          "ball_compatible_pairs": 47889,
+          "player_acceleration_pairs": 1031948,
+          "ball_acceleration_pairs": 46992,
+          "player_detected": 610457,
+          "player_acceleration_class_change_not_evaluated": 20444,
+          "ball_detected": 38618,
+          "ball_acceleration_class_change_not_evaluated": 844,
+          "possession_group_present": 35589,
+          "possession_player_present": 12103,
+          "possession_team_comparable": 12103,
+          "player_outside_pitch": 6187,
+          "ball_outside_pitch": 5732,
+          "player_detection_missing": 0,
+          "player_detection_invalid": 0,
+          "player_xy_missing": 0,
+          "player_xy_invalid": 0,
+          "ball_detection_invalid": 0,
+          "ball_xy_invalid": 0
+        },
+        "issues": [
+          {
+            "rule": "original_unchanged",
+            "status": "PASS",
+            "impact": "INTEGRITY"
+          },
+          {
+            "rule": "expected_content",
+            "status": "PASS",
+            "impact": "INTEGRITY"
+          },
+          {
+            "rule": "pitch_dimensions",
+            "status": "PASS",
+            "impact": "CONTEXTUAL"
+          },
+          {
+            "rule": "participation_intervals",
+            "status": "PASS",
+            "impact": "CONTEXTUAL"
+          },
+          {
+            "rule": "unassigned_period",
+            "status": "WARNING",
+            "impact": "CONTEXTUAL",
+            "count": 19,
+            "denominator_definition": "valid frame records",
+            "examples": [
+              {
+                "line": 1,
+                "period": "unassigned",
+                "frame": 0
+              },
+              {
+                "line": 2,
+                "period": "unassigned",
+                "frame": 1
+              },
+              {
+                "line": 3,
+                "period": "unassigned",
+                "frame": 2
+              },
+              {
+                "line": 4,
+                "period": "unassigned",
+                "frame": 3
+              },
+              {
+                "line": 5,
+                "period": "unassigned",
+                "frame": 4
+              }
+            ],
+            "denominator": 61301
+          },
+          {
+            "rule": "detection_missing",
+            "status": "WARNING",
+            "impact": "CONTEXTUAL",
+            "count": 13359,
+            "denominator_definition": "player/ball observations, separately in counters",
+            "examples": [
+              {
+                "line": 1,
+                "period": "unassigned",
+                "frame": 0,
+                "entity": "ball"
+              },
+              {
+                "line": 2,
+                "period": "unassigned",
+                "frame": 1,
+                "entity": "ball"
+              },
+              {
+                "line": 3,
+                "period": "unassigned",
+                "frame": 2,
+                "entity": "ball"
+              },
+              {
+                "line": 4,
+                "period": "unassigned",
+                "frame": 3,
+                "entity": "ball"
+              },
+              {
+                "line": 5,
+                "period": "unassigned",
+                "frame": 4,
+                "entity": "ball"
+              }
+            ],
+            "denominator": 1116025
+          },
+          {
+            "rule": "xy_missing",
+            "status": "WARNING",
+            "impact": "CONTEXTUAL",
+            "count": 13359,
+            "denominator_definition": "player/ball observations, separately in counters",
+            "examples": [
+              {
+                "line": 1,
+                "period": "unassigned",
+                "frame": 0,
+                "entity": "ball"
+              },
+              {
+                "line": 2,
+                "period": "unassigned",
+                "frame": 1,
+                "entity": "ball"
+              },
+              {
+                "line": 3,
+                "period": "unassigned",
+                "frame": 2,
+                "entity": "ball"
+              },
+              {
+                "line": 4,
+                "period": "unassigned",
+                "frame": 3,
+                "entity": "ball"
+              },
+              {
+                "line": 5,
+                "period": "unassigned",
+                "frame": 4,
+                "entity": "ball"
+              }
+            ],
+            "denominator": 1116025
+          },
+          {
+            "rule": "possession_group_missing",
+            "status": "WARNING",
+            "impact": "CONTEXTUAL",
+            "count": 25712,
+            "denominator_definition": "valid frame records",
+            "examples": [
+              {
+                "line": 1,
+                "period": "unassigned",
+                "frame": 0
+              },
+              {
+                "line": 2,
+                "period": "unassigned",
+                "frame": 1
+              },
+              {
+                "line": 3,
+                "period": "unassigned",
+                "frame": 2
+              },
+              {
+                "line": 4,
+                "period": "unassigned",
+                "frame": 3
+              },
+              {
+                "line": 5,
+                "period": "unassigned",
+                "frame": 4
+              }
+            ],
+            "denominator": 61301
+          },
+          {
+            "rule": "possession_player_missing",
+            "status": "WARNING",
+            "impact": "INFORMATIONAL",
+            "count": 49198,
+            "denominator_definition": "valid frame records",
+            "examples": [
+              {
+                "line": 1,
+                "period": "unassigned",
+                "frame": 0
+              },
+              {
+                "line": 2,
+                "period": "unassigned",
+                "frame": 1
+              },
+              {
+                "line": 3,
+                "period": "unassigned",
+                "frame": 2
+              },
+              {
+                "line": 4,
+                "period": "unassigned",
+                "frame": 3
+              },
+              {
+                "line": 5,
+                "period": "unassigned",
+                "frame": 4
+              }
+            ],
+            "denominator": 61301
+          },
+          {
+            "rule": "acceleration_review",
+            "status": "WARNING",
+            "impact": "ANALYTICAL",
+            "count": 417,
+            "denominator_definition": "compatible velocity pairs",
+            "examples": [
+              {
+                "line": 19,
+                "period": "1",
+                "frame": 18,
+                "entity": "player",
+                "player_id": "795537",
+                "acceleration_m_s2": 13.341664064126375,
+                "detection_class": "extrapolated"
+              },
+              {
+                "line": 59,
+                "period": "1",
+                "frame": 58,
+                "entity": "ball",
+                "acceleration_m_s2": 81.21576201698804,
+                "detection_class": "detected"
+              },
+              {
+                "line": 60,
+                "period": "1",
+                "frame": 59,
+                "entity": "ball",
+                "acceleration_m_s2": 86.97700845625697,
+                "detection_class": "detected"
+              },
+              {
+                "line": 61,
+                "period": "1",
+                "frame": 60,
+                "entity": "ball",
+                "acceleration_m_s2": 97.25224933131523,
+                "detection_class": "detected"
+              },
+              {
+                "line": 268,
+                "period": "1",
+                "frame": 267,
+                "entity": "ball",
+                "acceleration_m_s2": 88.2383136738265,
+                "detection_class": "detected"
+              }
+            ],
+            "denominator": 1078940
+          },
+          {
+            "rule": "outside_pitch",
+            "status": "WARNING",
+            "impact": "CONTEXTUAL",
+            "count": 11919,
+            "denominator_definition": "finite XY observations with known pitch dimensions",
+            "examples": [
+              {
+                "line": 203,
+                "period": "1",
+                "frame": 202,
+                "entity": "player",
+                "player_id": "51043",
+                "x": -8.64,
+                "y": 34.04
+              },
+              {
+                "line": 204,
+                "period": "1",
+                "frame": 203,
+                "entity": "player",
+                "player_id": "51043",
+                "x": -8.43,
+                "y": 34.17
+              },
+              {
+                "line": 205,
+                "period": "1",
+                "frame": 204,
+                "entity": "player",
+                "player_id": "51043",
+                "x": -8.22,
+                "y": 34.27
+              },
+              {
+                "line": 206,
+                "period": "1",
+                "frame": 205,
+                "entity": "player",
+                "player_id": "51043",
+                "x": -8.01,
+                "y": 34.36
+              },
+              {
+                "line": 207,
+                "period": "1",
+                "frame": 206,
+                "entity": "player",
+                "player_id": "51043",
+                "x": -7.8,
+                "y": 34.42
+              }
+            ],
+            "denominator": 1102666
+          },
+          {
+            "rule": "speed_review",
+            "status": "WARNING",
+            "impact": "ANALYTICAL",
+            "count": 12,
+            "denominator_definition": "compatible displacement pairs",
+            "examples": [
+              {
+                "line": 11618,
+                "period": "1",
+                "frame": 11617,
+                "entity": "ball",
+                "speed_m_s": 41.60252396183766,
+                "detection_class": "mixed"
+              },
+              {
+                "line": 11619,
+                "period": "1",
+                "frame": 11618,
+                "entity": "ball",
+                "speed_m_s": 53.50934497828589,
+                "detection_class": "detected"
+              },
+              {
+                "line": 16750,
+                "period": "1",
+                "frame": 16749,
+                "entity": "ball",
+                "speed_m_s": 41.990951406168314,
+                "detection_class": "detected"
+              },
+              {
+                "line": 33806,
+                "period": "2",
+                "frame": 33805,
+                "entity": "ball",
+                "speed_m_s": 41.40108694229075,
+                "detection_class": "detected"
+              },
+              {
+                "line": 33892,
+                "period": "2",
+                "frame": 33891,
+                "entity": "ball",
+                "speed_m_s": 44.40011261251018,
+                "detection_class": "detected"
+              }
+            ],
+            "denominator": 1101447
+          },
+          {
+            "rule": "malformed_frame",
+            "status": "PASS",
+            "impact": "CRITICAL",
+            "count": 0,
+            "denominator_definition": "frame records",
+            "examples": [],
+            "denominator": 61301
+          },
+          {
+            "rule": "invalid_time",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "assigned-period frame records",
+            "examples": [],
+            "denominator": 61282
+          },
+          {
+            "rule": "duplicate_frame",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "frames with valid IDs",
+            "examples": [],
+            "denominator": 61301
+          },
+          {
+            "rule": "out_of_order",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "adjacent within-period temporal pairs",
+            "examples": [],
+            "denominator": 61280
+          },
+          {
+            "rule": "discontinuity",
+            "status": "PASS",
+            "impact": "CONTEXTUAL",
+            "count": 0,
+            "denominator_definition": "adjacent within-period temporal pairs",
+            "examples": [],
+            "denominator": 61280
+          },
+          {
+            "rule": "cadence_mismatch",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "adjacent within-period temporal pairs",
+            "examples": [],
+            "denominator": 61280
+          },
+          {
+            "rule": "unknown_player",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "player observations",
+            "examples": [],
+            "denominator": 1054724
+          },
+          {
+            "rule": "invalid_player_id",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "player observations",
+            "examples": [],
+            "denominator": 1054724
+          },
+          {
+            "rule": "duplicate_player",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "player observations",
+            "examples": [],
+            "denominator": 1054724
+          },
+          {
+            "rule": "detection_invalid",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "player/ball observations, separately in counters",
+            "examples": [],
+            "denominator": 1116025
+          },
+          {
+            "rule": "xy_invalid",
+            "status": "PASS",
+            "impact": "CRITICAL",
+            "count": 0,
+            "denominator_definition": "player/ball observations, separately in counters",
+            "examples": [],
+            "denominator": 1116025
+          },
+          {
+            "rule": "ball_z_invalid",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "ball observations",
+            "examples": [],
+            "denominator": 61301
+          },
+          {
+            "rule": "kinematics_nonfinite",
+            "status": "PASS",
+            "impact": "CRITICAL",
+            "count": 0,
+            "denominator_definition": "candidate displacement pairs",
+            "examples": [],
+            "denominator": null
+          },
+          {
+            "rule": "ball_missing",
+            "status": "PASS",
+            "impact": "CONTEXTUAL",
+            "count": 0,
+            "denominator_definition": "valid frame records",
+            "examples": [],
+            "denominator": 61301
+          },
+          {
+            "rule": "possession_group_unknown",
+            "status": "PASS",
+            "impact": "CONTEXTUAL",
+            "count": 0,
+            "denominator_definition": "valid frame records",
+            "examples": [],
+            "denominator": 61301
+          },
+          {
+            "rule": "possession_player_unknown",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "non-null possession player IDs",
+            "examples": [],
+            "denominator": 12103
+          },
+          {
+            "rule": "possession_team_mismatch",
+            "status": "PASS",
+            "impact": "ANALYTICAL",
+            "count": 0,
+            "denominator_definition": "possession records with mapped player and team",
+            "examples": [],
+            "denominator": 12103
+          },
+          {
+            "rule": "resource_limit",
+            "status": "PASS",
+            "impact": "CRITICAL",
+            "count": 0,
+            "denominator_definition": "input stream",
+            "examples": [],
+            "denominator": null
+          }
+        ],
+        "semantics": {
+          "coordinate_units": "metres, pitch-centred; XY only for movement; original coordinates unchanged",
+          "time_units": "seconds; period-local comparisons of match timestamps",
+          "fractions": "0..1; numerators and denominators retained in each table",
+          "presence_denominator": "valid frame records in the period, including duplicates and empty frames; within-frame IDs counted once",
+          "detection_denominator": "all player observations including duplicate IDs, missing and invalid flags",
+          "interval_denominator": "valid temporal frame records within inclusive metadata start_frame/end_frame windows; no fixed team size",
+          "missing_grid_frames": "inferred holes between min/max IDs only when timestamps fit nominal cadence; not confirmed data loss",
+          "kinematics": "adjacent file records, same period, frame step 1, positive nominal dt; absent/duplicate entity breaks chain",
+          "review_thresholds": "configurable screening values, not physiological limits or confirmed errors",
+          "limits": "hard bounds stop analysis; incomplete counts never certified; reports contain aggregates and capped examples"
+        },
+        "configuration": {
+          "bin_seconds": 5,
+          "expected_fps": 10.0,
+          "timestamp_tolerance_seconds": 0.02,
+          "player_speed_review_m_s": 12.0,
+          "player_acceleration_review_m_s2": 10.0,
+          "ball_speed_review_m_s": 40.0,
+          "ball_acceleration_review_m_s2": 80.0,
+          "max_line_bytes": 1048576,
+          "max_unique_frames": 1000000,
+          "max_players": 256,
+          "max_periods": 16,
+          "max_timeline_bins": 30000,
+          "max_examples_per_rule": 5
+        }
+      },
+      "reports": {
+        "xy": {
+          "manifest_sha256": "9459fec38e96d62ba933ae29bb0f4792df92e55bfff1b5d73266e5e14d6db621",
+          "files": {
+            "contextual-sync-by-phase.csv": "9a63b4da94c673cedd6a9f28f86f242a4aa6f74eef46dd623a1aaf93885b996e",
+            "contextual-timeline.csv": "951bb905faf635b9df9c3e366aa0d4154c64c13ab6381a092faa9fbac69b09ac",
+            "contextual-event-associations.csv": "bb1b1ee4f4a0104a730d80f5512a2171b9793a752956bb9e608c1a6ab71f8130",
+            "contextual-sync-issues.csv": "c27176dc66ac2e72c7a29cdb4a186a08f672c95d00f512b954e16bc0d3a19b49"
+          },
+          "identity": {
+            "version": "1.0.0",
+            "configuration": {
+              "bin_seconds": 5,
+              "tolerance_seconds": 0.0,
+              "event_anchor": "start",
+              "nominal_fps": 10.0,
+              "coverage_thresholds": [
+                0.5,
+                0.75,
+                0.9,
+                0.95,
+                1.0
+              ],
+              "max_csv_rows": 100000,
+              "max_csv_columns": 1024,
+              "max_csv_bytes": 20971520,
+              "max_tracking_frames": 1000000,
+              "max_line_bytes": 1048576,
+              "max_bins": 30000,
+              "max_active_phases": 32,
+              "max_examples": 5
+            },
+            "revision": "4340d274572876239c154c90bc507a9b3250a656",
+            "hashes": {
+              "match": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2",
+              "tracking": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9",
+              "events": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+              "phases": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274",
+              "pose_sample": "eb10f537c5c3b3c80018d5670f16cb788b14a3529d0be0b36a077bd1b41aeb4a"
+            }
+          },
+          "units_and_denominators": {
+            "phases": {
+              "cohorts": "EPV: any finite one of 12 PP fields; pressure: valid overall_pressure_start/end label+ID; pressure_or_difficulty: any of 8 measures",
+              "coverage_denominator": "integer frame slots in half-open phase interval; unique compatible frame IDs as numerator",
+              "detection_denominator": "all player observations, including unknown flags; fractions 0..1",
+              "empty_equivalence": "no player objects versus no finite ball XY, on the same unique tracking frame population",
+              "event_tracking_usable": "unique selected endpoint match with finite actor XY and finite ball XY; not whole-event coverage",
+              "phase_intervals": "[start,end); paired offensive/defensive roles count once per frame",
+              "spatial_interpretation": "documented possession-direction transform, not a validated error metric; frame/clock conflicts excluded; OBE orientation ambiguity remains unresolved",
+              "spatial_units": "actual pitch metres, centred; original and transformed coordinates retained",
+              "sufficiency": "scenario thresholds only, no scientific sufficiency or causal claim",
+              "temporal_identity": "match_id + period + frame; timestamp never alone",
+              "time_units": "match-clock seconds; comparison rounded to microseconds, source precision unchanged",
+              "timeline_denominator": "observed_tracking_fraction uses nominal bin_seconds * fps; partial edge bins are not loss; other availability fractions use observed frames; bins with tracking observations only",
+              "unclassified_fields": "null availability described by event type, semantic applicability NOT_EVALUATED"
+            },
+            "timeline": {
+              "cohorts": "EPV: any finite one of 12 PP fields; pressure: valid overall_pressure_start/end label+ID; pressure_or_difficulty: any of 8 measures",
+              "coverage_denominator": "integer frame slots in half-open phase interval; unique compatible frame IDs as numerator",
+              "detection_denominator": "all player observations, including unknown flags; fractions 0..1",
+              "empty_equivalence": "no player objects versus no finite ball XY, on the same unique tracking frame population",
+              "event_tracking_usable": "unique selected endpoint match with finite actor XY and finite ball XY; not whole-event coverage",
+              "phase_intervals": "[start,end); paired offensive/defensive roles count once per frame",
+              "spatial_interpretation": "documented possession-direction transform, not a validated error metric; frame/clock conflicts excluded; OBE orientation ambiguity remains unresolved",
+              "spatial_units": "actual pitch metres, centred; original and transformed coordinates retained",
+              "sufficiency": "scenario thresholds only, no scientific sufficiency or causal claim",
+              "temporal_identity": "match_id + period + frame; timestamp never alone",
+              "time_units": "match-clock seconds; comparison rounded to microseconds, source precision unchanged",
+              "timeline_denominator": "observed_tracking_fraction uses nominal bin_seconds * fps; partial edge bins are not loss; other availability fractions use observed frames; bins with tracking observations only",
+              "unclassified_fields": "null availability described by event type, semantic applicability NOT_EVALUATED"
+            },
+            "events": {
+              "cohorts": "EPV: any finite one of 12 PP fields; pressure: valid overall_pressure_start/end label+ID; pressure_or_difficulty: any of 8 measures",
+              "coverage_denominator": "integer frame slots in half-open phase interval; unique compatible frame IDs as numerator",
+              "detection_denominator": "all player observations, including unknown flags; fractions 0..1",
+              "empty_equivalence": "no player objects versus no finite ball XY, on the same unique tracking frame population",
+              "event_tracking_usable": "unique selected endpoint match with finite actor XY and finite ball XY; not whole-event coverage",
+              "phase_intervals": "[start,end); paired offensive/defensive roles count once per frame",
+              "spatial_interpretation": "documented possession-direction transform, not a validated error metric; frame/clock conflicts excluded; OBE orientation ambiguity remains unresolved",
+              "spatial_units": "actual pitch metres, centred; original and transformed coordinates retained",
+              "sufficiency": "scenario thresholds only, no scientific sufficiency or causal claim",
+              "temporal_identity": "match_id + period + frame; timestamp never alone",
+              "time_units": "match-clock seconds; comparison rounded to microseconds, source precision unchanged",
+              "timeline_denominator": "observed_tracking_fraction uses nominal bin_seconds * fps; partial edge bins are not loss; other availability fractions use observed frames; bins with tracking observations only",
+              "unclassified_fields": "null availability described by event type, semantic applicability NOT_EVALUATED"
+            },
+            "issues": {
+              "cohorts": "EPV: any finite one of 12 PP fields; pressure: valid overall_pressure_start/end label+ID; pressure_or_difficulty: any of 8 measures",
+              "coverage_denominator": "integer frame slots in half-open phase interval; unique compatible frame IDs as numerator",
+              "detection_denominator": "all player observations, including unknown flags; fractions 0..1",
+              "empty_equivalence": "no player objects versus no finite ball XY, on the same unique tracking frame population",
+              "event_tracking_usable": "unique selected endpoint match with finite actor XY and finite ball XY; not whole-event coverage",
+              "phase_intervals": "[start,end); paired offensive/defensive roles count once per frame",
+              "spatial_interpretation": "documented possession-direction transform, not a validated error metric; frame/clock conflicts excluded; OBE orientation ambiguity remains unresolved",
+              "spatial_units": "actual pitch metres, centred; original and transformed coordinates retained",
+              "sufficiency": "scenario thresholds only, no scientific sufficiency or causal claim",
+              "temporal_identity": "match_id + period + frame; timestamp never alone",
+              "time_units": "match-clock seconds; comparison rounded to microseconds, source precision unchanged",
+              "timeline_denominator": "observed_tracking_fraction uses nominal bin_seconds * fps; partial edge bins are not loss; other availability fractions use observed frames; bins with tracking observations only",
+              "unclassified_fields": "null availability described by event type, semantic applicability NOT_EVALUATED"
+            }
+          }
+        },
+        "pose_full": {
+          "manifest_sha256": "b63590a4835f316f018c851e9a4ec1b902bb10136e37c8ad5606cb4c548d71b6",
+          "files": {
+            "body-pose-quality-by-phase.csv": "831c75f008d253ba5daf3effdea17dcf67b4ec99ed53a2252c4ac5812f119828",
+            "body-pose-quality-by-team-phase.csv": "b20ef4c41827185b9d004ea86091d741fbe3a16f04d007f546e1194f7b9694c0",
+            "body-pose-quality-timeline.csv": "e1265cfba29b9eb01dea45191ed8fdc5cd881420c6bbe79a8827522fd5df5c6f",
+            "body-pose-quality-issues.csv": "3993949443a65be0fd7d951b4c1d9ddb4efa4b6fb4a6c65969431c1e2530055e"
+          },
+          "identity": {
+            "analyzer_version": "1.0.0",
+            "scope": "full",
+            "github_revision": "4340d274572876239c154c90bc507a9b3250a656",
+            "pose_source_revision": "a62e1ec1e3b82952042a7f7fa9dafd77c0e0822a",
+            "configuration": {
+              "bin_seconds": 5,
+              "error_thresholds_cm": [
+                10.0,
+                20.0,
+                40.0
+              ],
+              "segment_change_review_m": 0.2,
+              "max_uncompressed_bytes": 8589934592,
+              "max_line_bytes": 4194304,
+              "max_frames": 1000000,
+              "max_players": 256,
+              "max_players_per_frame": 64,
+              "max_bins": 30000,
+              "max_examples": 5,
+              "histogram_bins": 512,
+              "histogram_relative_step": 0.05
+            },
+            "hashes": {
+              "match": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2",
+              "tracking": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9",
+              "events": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+              "phases": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274",
+              "pose_sample": "eb10f537c5c3b3c80018d5670f16cb788b14a3529d0be0b36a077bd1b41aeb4a",
+              "pose": "0415665098d594fb5681815000f7a6312037788a3237910a9f41bb8de5c336a0"
+            }
+          },
+          "units_and_denominators": {
+            "phases": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            },
+            "teams": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            },
+            "timeline": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            },
+            "issues": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            }
+          }
+        },
+        "pose_sample": {
+          "manifest_sha256": "1abbe7b8db7fcd99351c1b41ae75fae0c10d626a4170847dcb7e57f76cd90d36",
+          "files": {
+            "body-pose-quality-by-phase.csv": "9bffa4db61c3ccac07d6197c97f0152737a553d01aea243a1b43edf9a5c71b32",
+            "body-pose-quality-by-team-phase.csv": "069ba185ee4c32e6308f962f63331e58bb61a14a36be8fc67f9f38ee39206641",
+            "body-pose-quality-timeline.csv": "bab7c4230aef4faeb7aae036ca12785332c792d0210a7c531076eb0d7aa3f60c",
+            "body-pose-quality-issues.csv": "a19c2a50555a6828711e3553818ec00d7715d019991e49cfcdba84f64d0b4326"
+          },
+          "identity": {
+            "analyzer_version": "1.0.0",
+            "scope": "sample",
+            "github_revision": "4340d274572876239c154c90bc507a9b3250a656",
+            "pose_source_revision": "4340d274572876239c154c90bc507a9b3250a656",
+            "configuration": {
+              "bin_seconds": 5,
+              "error_thresholds_cm": [
+                10.0,
+                20.0,
+                40.0
+              ],
+              "segment_change_review_m": 0.2,
+              "max_uncompressed_bytes": 8589934592,
+              "max_line_bytes": 4194304,
+              "max_frames": 1000000,
+              "max_players": 256,
+              "max_players_per_frame": 64,
+              "max_bins": 30000,
+              "max_examples": 5,
+              "histogram_bins": 512,
+              "histogram_relative_step": 0.05
+            },
+            "hashes": {
+              "match": "f4345b32c0fdd7c9990df70050b3a74f57b1992cf762e20f2a4d309bd2fba7d2",
+              "tracking": "48528be40ad82fa3e2b232e1af8d311705f7d6d119925ef199d2b59ea36fd3c9",
+              "events": "2557acbdcba6547d764b9f7c277c3d7e81a4d58692d6c20c2bfa28625ae0cce3",
+              "phases": "a1682a736a9cf1c311cb799f0a949f7e023dca4ebaa9dd294b138e8929271274",
+              "pose_sample": "eb10f537c5c3b3c80018d5670f16cb788b14a3529d0be0b36a077bd1b41aeb4a"
+            }
+          },
+          "units_and_denominators": {
+            "phases": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            },
+            "teams": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            },
+            "timeline": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            },
+            "issues": {
+              "anatomy": "3D internal segment lengths in m; adjacent player/period frames 0.04 s apart only; configurable candidates, no correction or anthropometric truth",
+              "eligibility": "Unverified; no scientific sufficiency or causal interpretation",
+              "errors": "p90_mae_cm in cm is a provider estimate, not measured ground-truth error; high values are not invalid by threshold",
+              "events": "denominator is events whose endpoint lies within observed pose file extent; all-source denominator also retained; no OBE coordinates used",
+              "frames": "JSONL frame records; unique aggregation uses first occurrence of period/frame; duplicates invalidate uniqueness certification",
+              "joint_expected": "one opportunity per named joint per is_detected=true player observation; whole missing containers separated from missing keys",
+              "joints": "joint_entries_raw counts dictionary entries as official joints_to_frame; analytical counters distinguish known joints and valid xyz",
+              "phase": "5*start <= 2*pose_frame < 5*end; paired roles counted once; denominators preserve source grid",
+              "phase_extent": "expected_slots_within_file_extent clips whole-phase grid to observed pose frame extent; sample edges need not coincide with phase edges",
+              "players": "Player observations are unique identifiable player objects in each retained frame; metadata roster is not an exposure denominator",
+              "quantiles": "approximate bounded log-histogram nearest-rank midpoint; lower/upper bounds exported; means/counts/threshold counts exact",
+              "scope": "Counts certify this input file, not other matches or a full match when scope is sample",
+              "sync": "2*pose_frame == 5*tracking_frame, same match/period plus equal microsecond clocks; no new interpolation",
+              "z": "relative to player centroid, not height above pitch"
+            }
+          }
+        }
+      },
+      "implementation": {
+        "episode_catalog.py": "eed9b48d5da370547b750d26247197650c284ed245f7e90598d4b3b37abcdf1e",
+        "episode_quality.py": "f45c0a1976fc9f33ca56745b97897bf29fe8df912a119ef0f487f61880bf8bd2"
+      },
+      "configuration": {
+        "unit": "official phase source row",
+        "frame_domain": "xy",
+        "event_anchor": "start"
+      }
+    },
+    "sha256": "b6f0bd038468a1716e52a641ff1d7cdd35c43be33e7fb883d044a456856a0f18",
+    "logical_path": "derived/episode-catalog/84b3ca20f03d1c2247512ad0d26c31e104a9a2699408bde245c184be3b13d2c0/catalog.json"
+  },
+  "discovery_issues": []
+}

@@ -148,7 +148,11 @@ def project(engine, result, request):
     elif engine == 'recovery':
         for c in result['candidates']:
             if request.candidate_id and c['candidate_id'] != request.candidate_id: continue
-            candidates.append(dict(candidate_id=c['candidate_id'], summary=c['summary'], window=c['window'], reference=c['reference']))
+            # Preserve the original Breakdown clock for a Recovery-only display.
+            # Recovery window bounds describe a different interval.
+            original = c.get('original_candidate') or {}
+            candidates.append(dict(candidate_id=c['candidate_id'], summary=c['summary'], window=c['window'], reference=c['reference'],
+                original_candidate={k:original.get(k) for k in ('period','start_us','end_us','end_known','start_unknown')}))
             by_index = {r['frame_index']:r for r in c['timeline']}
             for field, label in [('first_return_index', 'Recovery first return'), ('confirmation_index', 'Recovery confirmation')]:
                 row = by_index.get(c['summary'].get(field))

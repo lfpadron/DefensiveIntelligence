@@ -130,6 +130,9 @@ def render_pose(manifest,tree,root):
     with st.expander(section_label('F1.4.2')):
         st.json(q['sync']['counts']);_table(q['sync']['by_period']);_table(q['sync']['by_player']);_table(q['sync']['xy_differences'])
     with st.expander(section_label('F1.4.3')):
+        from .guided_ui import sample_phase_note
+        note = sample_phase_note(bundle)
+        if note: st.info(note)
         st.caption('Paired roles count once. Event denominators use endpoints within this file extent. No OBE coordinates are used.')
         _table(q['by_phase']);_table(q['by_team_phase']);_table(q['contextual_coverage'])
     with st.expander(section_label('F1.4.4')):_table(q['anatomy']);_table(q['issues']);st.json(bundle['performance'],expanded=False)

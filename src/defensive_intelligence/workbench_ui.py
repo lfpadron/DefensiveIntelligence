@@ -9,6 +9,8 @@ from .workbench_navigation import VIEW,open_pending,return_origin,open_engine
 from .workbench_graphics import action_figure,contextual_metrics,integrated_figure,metric_options
 from .intelligence_memory import memory_snapshot
 from .intelligence_contracts import ENGINES,COMPATIBLE,PARTIAL
+from .guided_ui import candidate_labels, candidate_note, player_note
+from .evidence_ui import show_context, show_listing, show_loaded
 
 
 def render_workbench(mid,manifest,tree,root):
@@ -23,7 +25,10 @@ def render_workbench(mid,manifest,tree,root):
             model=open_pending(mid,manifest,tree,root)
             model['measurements'].append(dict(stage='Open Workbench',seconds=time.perf_counter()-t,**memory_snapshot()))
         except (OSError,ValueError,KeyError) as exc:st.error(str(exc));return
-    if not model:st.info('Select an episode in Tactical Episode Explorer, then open Workbench.');return
+    if not model:
+        if st.session_state.get('_episode_selections',{}).get(mid):
+            st.info('Shared episode available. Choose Open selected Workbench episode in the sidebar.')
+        return
     state=model['state'];runtime=model['runtime']
     with st.sidebar:
         with st.container(horizontal=True):
@@ -41,28 +46,38 @@ def render_workbench(mid,manifest,tree,root):
                     model['measurements'].append(dict(stage='Open existing Pose window',seconds=time.perf_counter()-t,**memory_snapshot()))
                 except (OSError,ValueError,KeyError) as exc:st.error(str(exc))
             population=st.selectbox('Metric population',['outfield','full_team','detected_outfield','detected_full_team'],key='wb_population_'+mid,persist_state='session')
+            request=replace(runtime.request,population=population,candidate_id=None)
+            context=st.container()
             if st.button('List existing Workbench results',key='wb_inventory'):
-                request=replace(runtime.request,population=population,candidate_id=None)
                 model['inventory']={e:runtime.resolver.inventory(e,request) for e in ENGINES}
+                model['listed_context']=(request,dict(runtime.resolver.sources))
+                model['listed_issues']=dict(runtime.resolver.inventory_issues)
+            with context:
+                show_context(runtime.shape,request,runtime.resolver.sources,bool(model.get('inventory')))
             if model.get('inventory'):
+                if model.get('listed_context')!=(request,runtime.resolver.sources):
+                    st.warning('Earlier listing shown. Context changed. Use List existing Workbench results to refresh preliminary decisions.')
                 chosen={}
                 for e in ENGINES:
                     options={r['key']:r for r in model['inventory'][e] if r['status'] in (COMPATIBLE,PARTIAL)}
                     chosen[e]=st.selectbox(e.title()+' Workbench result',[None]+list(options),format_func=lambda k,options=options:'Not selected' if k is None else k[:12]+' · '+options[k]['status'],key='wb_result_'+e+'_'+mid,persist_state='session')
                     if chosen[e]:st.json(options[chosen[e]]['identity'],expanded=False)
+                    show_listing(model['inventory'][e],model.get('listed_issues',{}).get(e,[]),chosen[e],runtime.evidence.get(e,{}).get('key'))
                 if st.button('Load chosen Workbench evidence',key='wb_load'):
                     t=time.perf_counter()
                     runtime.load_results(chosen,population=population,candidate=None)
                     state.result_identities={e:r['key'] for e,r in runtime.evidence.items() if r.get('key')}
                     state.quality_references={e:dict(status=r['status'],sha256=r.get('sha256')) for e,r in runtime.evidence.items()}
                     model['measurements'].append(dict(stage='Load chosen results',seconds=time.perf_counter()-t,**memory_snapshot()))
-            if runtime.evidence:st.dataframe([dict(engine=e,status=r['status'],reasons='; '.join(r.get('reasons',[])),key=r.get('key')) for e,r in runtime.evidence.items()],hide_index=True,alt='Explicit result identity and compatibility')
+            if runtime.evidence:show_loaded(runtime.request,runtime.evidence)
             st.caption('Existing results retain their own population, player cohort, anchor, scope and configuration. Missing results never trigger calculations.')
             candidates=[c['candidate_id'] for c in runtime.evidence.get('breakdown',{}).get('projection',{}).get('candidates',[])]
             if candidates:
                 ckey='wb_candidate_'+mid
                 if state.candidate in candidates:st.session_state[ckey]=state.candidate
-                st.selectbox('Displayed candidate',[None]+candidates,key=ckey,on_change=lambda:setattr(state,'candidate',st.session_state[ckey]))
+                labels,uncertain=candidate_labels(runtime.evidence['breakdown']['projection']['candidates'])
+                displayed=st.selectbox('Displayed candidate',[None]+candidates,key=ckey,format_func=labels.__getitem__,on_change=lambda:setattr(state,'candidate',st.session_state[ckey]))
+                st.caption(candidate_note(displayed,uncertain))
             with st.container(horizontal=True):
                 for engine in ('shape','breakdown','recovery'):
                     st.button('Open '+engine.title()+' controls',key='wb_engine_'+engine,on_click=open_engine,args=(mid,engine))
@@ -194,6 +209,10 @@ def _workbench_panel(model,mid):
     availability=st.empty()
     if state.perspective=='Orientation View' and not runtime.readiness_at(snapshot):
         availability.info('Compatible orientation evidence is unavailable at this exact time. Open Readiness controls to choose an existing result or explicitly analyze a bounded window.')
+    if state.perspective=='Individual Analysis':
+        availability.info(player_note(snapshot,state.player_id,labels.get(state.player_id)))
+        if snapshot and 'Some players have no available joints' in snapshot.get('warnings',[]):
+            st.caption('Frame-wide quality · Some players have no available joints')
     st.plotly_chart(action_figure(runtime,state,snapshot,sequence),key='wb_action_'+mid,on_select=lambda:graph_selected(model,'wb_action_'+mid,'action'),selection_mode=('points','box'),
         config={'scrollZoom':False,'displaylogo':False},alt=state.perspective+' at the requested original clock; no interpolated observations')
     st.caption(f"Requested {state.requested_us/1e6:.3f}s · "+' · '.join(f"{d.upper()}: {r['status']} / frame {r['frame']} / effective {r['effective_us']/1e6 if r['effective_us'] is not None else 'unavailable'}" for d,r in state.source_references.items()))
