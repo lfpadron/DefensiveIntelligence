@@ -15,6 +15,7 @@ from test_contextual import contextual_inputs, contextual_metadata
 from test_pose_quality import pose_inputs
 from test_pose_explorer_app import button
 from test_replay_app import setup_catalog, select
+from ui_ast import dump_ui_ast
 
 from defensive_intelligence import evidence_ui as ui
 from defensive_intelligence.episode_selection import EpisodeSelection, publish_episode, clear_episode
@@ -45,7 +46,7 @@ def test_selector_options_keys_order_defaults_and_callbacks_against_pre_ux004_so
                     seen.add(n.args[0].value)
                     assert any(k.arg == 'format_func' for k in n.keywords)
                     n.keywords = [k for k in n.keywords if k.arg != 'format_func']
-                calls.append(ast.dump(n))
+                calls.append(dump_ui_ast(n))
         assert hashlib.sha256(json.dumps(calls).encode()).hexdigest() == pins['selectors'], module
     assert seen == changed
 

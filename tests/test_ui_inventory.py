@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import sys
 
+from ui_ast import dump_ui_ast
+
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / 'scripts'))
 from build_ui_inventory import PROJECT as INVENTORY_PROJECT, VIEW, WIDGETS, build, module_constants
@@ -20,8 +22,8 @@ class PresentationOnly(ast.NodeTransformer):
     def visit_ImportFrom(self, node):
         return None if node.module == 'navigation_labels' else node
 
-    def visit_Call(self, node):
-        node = self.generic_visit(node)
+    def visit_Call(self, node: ast.Call):
+        self.generic_visit(node)
         if isinstance(node.func, ast.Name) and node.func.id == 'section_label':
             ident = ast.literal_eval(node.args[0])
             label = ast.literal_eval(node.args[1]) if len(node.args) > 1 else (
@@ -37,8 +39,8 @@ class PresentationOnly(ast.NodeTransformer):
                 node.args[0] = ast.Constant(self.constants['VIEW'])
         return node
 
-    def visit_BinOp(self, node):
-        node = self.generic_visit(node)
+    def visit_BinOp(self, node: ast.BinOp):
+        self.generic_visit(node)
         if isinstance(node.op, ast.Add) and isinstance(node.left, ast.Constant) and isinstance(node.right, ast.Constant):
             if isinstance(node.left.value, str) and isinstance(node.right.value, str):
                 return ast.Constant(node.left.value + node.right.value)
@@ -47,7 +49,7 @@ class PresentationOnly(ast.NodeTransformer):
 
 def behavioral_digest(source, module):
     normalized = PresentationOnly(module).visit(ast.parse(source))
-    return hashlib.sha256(ast.dump(normalized, include_attributes=False).encode()).hexdigest()
+    return hashlib.sha256(dump_ui_ast(normalized).encode()).hexdigest()
 
 
 def test_every_existing_behavioral_node_matches_accepted_baseline():
