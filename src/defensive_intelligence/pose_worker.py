@@ -18,7 +18,11 @@ def launch(mid, scope, manifest, tree, root):
     write_json_atomic(request,dict(match_id=str(mid),scope=scope,manifest=manifest,tree=tree,root=str(root)))
     write_json_atomic(folder/'status.json',dict(state='queued',complete=False,heartbeat=time.time()))
     env=os.environ.copy()
-    env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])+os.pathsep+env.get('PYTHONPATH','')
+    if getattr(sys, 'frozen', False):
+        # Jobs can outlive the desktop window. Give the worker its own extraction.
+        env['PYINSTALLER_RESET_ENVIRONMENT'] = '1'
+    else:
+        env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])+os.pathsep+env.get('PYTHONPATH','')
     flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
     with (folder/'worker.log').open('ab') as log:
         child=subprocess.Popen([sys.executable,'-m','defensive_intelligence.pose_worker',str(request)],

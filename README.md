@@ -2,6 +2,9 @@
 
 **Discover the game. Understand the evidence. Teach the game.**
 
+Windows desktop users can double-click **Defensive Intelligence.exe**.
+See [desktop setup and rebuilding](#windows-desktop) for details.
+
 **One Data Foundation. One Analytical Engine.** Research Lab and Tactical Workbench
 share data, contracts and scientific engines. See [project identity](docs/project-identity.md).
 
@@ -379,6 +382,32 @@ See [index format](docs/replay-index.md), [replay engine](docs/match-replay.md),
 [scientific issues](docs/scientific-issues.md) and [technical debt](docs/technical-debt.md).
 Existing sessions running an older source version may require a server restart
 after updating code. No new dependency was introduced in F2.1.
+
+## Windows desktop
+
+Double-click `dist\Defensive Intelligence.exe` on Windows 11 x64 with
+Microsoft Edge WebView2 Runtime installed. You can copy this one file to
+another folder or PC. Python, Git and a separate browser window are unnecessary.
+Allow a few seconds for temporary extraction before the startup screen appears.
+Launching again brings back the existing window. Closing it shuts down its own
+loopback server. An explicitly started Body Pose preparation can finish separately.
+
+The application uses the same external SkillCorner cache as the source version
+(`~/.cache/defensive-intelligence` or `DI_DATA_DIR`). The executable contains
+no match archives, indexes or historical results. On a computer without the
+cached catalog, the first catalog load needs an internet connection.
+Tracking and full Body Pose downloads still require explicit action.
+For startup errors check `%LOCALAPPDATA%\Defensive Intelligence\desktop.log`.
+
+### Rebuild the executable
+
+On Windows x64 with [uv](https://docs.astral.sh/uv/) installed, close any
+running copy of this executable and run `build.bat` from the checkout.
+The script creates a separate Python 3.14 environment under `build/desktop-env`,
+syncs the locked application and desktop dependencies, and runs PyInstaller.
+It checks the archive for runtime imports, assets and byte-for-byte copies of
+the analytical modules used in evidence verification. The generated `build/` and `dist/`
+directories stay out of Git. The binary is unsigned. Use a trusted local build.
 
 ## Run locally (Windows 11)
 

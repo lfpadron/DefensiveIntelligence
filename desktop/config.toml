@@ -1,0 +1,28 @@
+# This file is shipped only in the desktop executable.
+[global]
+developmentMode = false
+
+[server]
+headless = true
+address = "127.0.0.1"
+fileWatcherType = "none"
+runOnSave = false
+enableAgentApi = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#00796B"
+textColor = "#102840"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EFF4F8"
+borderColor = "#CBD8E2"
+linkColor = "#006C63"
+showSidebarBorder = true
+paddingTop = "1rem"
+paddingBottom = "2rem"
