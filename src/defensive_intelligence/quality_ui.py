@@ -8,8 +8,8 @@ from .ui_state import persistent_streamlit as st
 from .catalog import (
     KINDS, asset_rel, cache_root, load_catalog, local_path, match_table, remote_status,
 )
-from .download import download_asset
-from . import profiler, provenance, download
+from .acquisition_ui import dismiss, render_download
+from . import profiler, provenance
 from .audit import audit_catalog, load_eligibility
 from .download import BLOCKED_KINDS
 from .provenance import inspect_asset, provenance_history
@@ -64,6 +64,7 @@ def render_asset(selected, manifest, tree, cache, view):
 
     available_types = [k for k in KINDS if remote_status(selected, k, manifest, tree) is not False or ((asset_path := local_path(selected, k, manifest, cache)) is not None and asset_path.exists())]
     if not available_types:
+        dismiss()
         st.warning("No assets reported for this match. Refresh online catalog.")
         st.stop()
     kind = st.selectbox("Dataset to inspect", available_types, format_func=lambda k: KINDS[k])
@@ -71,22 +72,23 @@ def render_asset(selected, manifest, tree, cache, view):
     exists = bool(path and path.is_file() and path.stat().st_size > 0)
     if kind == "pose":
         attrs = manifest.get("files", {}).get(asset_rel(selected, kind, manifest), {})
-        if attrs:
-            st.caption(f"Official compressed archive: {attrs.get('size_bytes', 0) / 1e6:.1f} MB; SHA-256 documented in MANIFEST.json. Full uncompressed pose data is ~3.3 GB per match.")
-
+        if attrs.get("size_bytes"):
+            st.caption(f"Official compressed archive · {attrs['size_bytes']:,} bytes. See MANIFEST.json for SHA-256.")
+        else:
+            st.caption("Download size unknown")
     if view == "Data Explorer":
+        if len(available_types) < len(KINDS):
+            st.caption("Missing a dataset? Refresh the online catalog or choose a match that lists it.")
+        if kind in BLOCKED_KINDS:
+            dismiss()
+            if not exists:
+                target = "F1.2 · Tracking Quality" if kind == "tracking" else "F1.4 · Body Pose Quality"
+                st.info(f"Open {target} to prepare and download this file.")
+                st.button(f"Download {KINDS[kind]}", disabled=True)
+        else:
+            render_download(selected, kind, manifest, tree, cache)
         if not exists:
-            st.info("This dataset is listed remotely but has not been downloaded to the local cache. Record counts require the complete file.")
-            if kind in BLOCKED_KINDS:
-                st.warning("Use Tracking Quality for explicitly authorized XY downloads. Full Body Pose remains disabled.")
-            if st.button(f"Download {KINDS[kind]}", type="primary", disabled=kind in BLOCKED_KINDS):
-                try:
-                    with st.spinner("Downloading file to local cache and validating... (large downloads may take time)"):
-                        path = download.download_asset(selected, kind, manifest, cache, tree=tree)
-                    st.success(f"Downloaded {path.name} ({path.stat().st_size / 1e6:.1f} MB)")
-                    st.rerun()
-                except Exception as exc:
-                    st.error(f"Download failed: {exc}")
+            st.caption("Record counts require the complete local file.")
             if kind == "pose" and manifest.get("sample", {}).get("match_id") is not None:
                 sample_match = manifest["sample"]["match_id"]
                 st.caption(f"For a small demonstration, choose 'Body Pose (sample)' for match {sample_match}. The sample is not a complete match.")

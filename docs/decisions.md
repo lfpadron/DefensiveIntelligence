@@ -36,11 +36,12 @@ LFS content expectations and atomic no-replace publication; it does not reuse th
 small downloader's exclusive-copy method. This resolves the F1.1 limitation without
 changing historical reports. Full Body Pose remains blocked.
 
-14. **Authorization belongs to the execution.** The UI defaults to no authorized
-large downloads, accepts explicitly supplied match IDs via environment, then requires
-size review and confirmation. The CLI's explicit download flag applies only to its
-single match argument. The reference match is in the execution report, never a
-business-rule constant. Its eligibility remains Unverified.
+14. **Authorization belongs to the execution.** F1.2 originally required an explicit
+environment list in the UI. [UX-005](data-integrity.md#interactive-downloads) makes
+the list optional and retains any configured restrictions. Consent applies once
+to the reviewed file. The CLI's explicit download flag still applies only to its
+single match argument. The reference match remains an execution parameter.
+Its eligibility remains Unverified.
 
 15. **No guessed lineup or missing-frame truth.** Coverage follows metadata participation
 windows with a documented inclusive-endpoint assumption; substitutions, red-card

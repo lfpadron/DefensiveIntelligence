@@ -1,7 +1,6 @@
 """Explicit Body Pose workflow and aggregate quality schematic, never a real pose."""
 from .navigation_labels import section_label
 import json
-import os
 from pathlib import Path
 import altair as alt
 import pandas as pd
@@ -9,7 +8,8 @@ from .ui_state import persistent_streamlit as st
 from .catalog import local_path
 from .match_ui import selected_match_id
 from .pose_contracts import PoseConfig,SKELETON
-from .pose_download import resolve_pose,download_pose
+from .acquisition import sample_context
+from .acquisition_ui import render_download
 from .pose_pipeline import run_pose,save_pose,load_saved_pose,TABLES,SUMMARIES
 
 # Arbitrary drawing units. These are not source/player coordinates.
@@ -57,37 +57,19 @@ def render_pose(manifest,tree,root):
         st.info('Please select a match.')
         return
     sample=local_path(mid,'pose_sample',manifest,root);full=local_path(mid,'pose',manifest,root)
-    entry=manifest.get('matches',{}).get(mid,{})
-    expected=manifest.get('files',{}).get(entry.get('file'),{})
     _table([dict(source=name,local=bool(p and p.is_file()),bytes=p.stat().st_size if p and p.is_file() else None) for name,p in [('sample',sample),('full',full)]])
     st.caption('Presence is not an integrity certificate. Analyze to verify originals; saved reports show the validation recorded at that time.')
     scope=st.selectbox('Body Pose source',['sample','full'])
-    allowed={x.strip() for x in os.environ.get('DI_POSE_MATCH_IDS','').split(',') if x.strip()}
-    approved=st.session_state.get('pose_sample_approved',{}).get(mid,False)
-    if full is not None and not full.is_file():
-        st.write(f"Full ZIP expected size: {expected.get('size_bytes','unknown')} bytes.")
-        if st.button('Prepare Body Pose download',disabled=mid not in allowed or not approved):
-            try:st.session_state['pose_prepared']=(mid,resolve_pose(mid,manifest,tree))
-            except Exception as exc:st.error(f'Pose preparation failed: {exc}')
-        prepared=st.session_state.get('pose_prepared')
-        if prepared and prepared[0]==mid:
-            st.json(prepared[1],expanded=False)
-            confirmed=st.checkbox('I confirm this full Body Pose ZIP download',
-                                  key=f"confirm_pose_{mid}_{prepared[1]['revision']}_{prepared[1]['expected']['sha256']}")
-            if st.button('Download confirmed Body Pose',disabled=not confirmed or not approved or mid not in allowed):
-                bar=st.progress(0.0,text='Downloading confirmed ZIP...')
-                try:
-                    download_pose(mid,manifest,tree,root,allowed_match_ids=allowed,confirmed=confirmed,prepared=prepared[1],progress=lambda stage,n,total:bar.progress(min(n/max(total,1),1.0),text=stage))
-                    st.rerun()
-                except Exception as exc:st.error(f'Pose download failed; no unverified original accepted: {exc}')
-                finally:bar.empty()
-        st.caption('Download requires DI_POSE_MATCH_IDS, successful sample analysis in this session, source preparation and confirmation.')
+    render_download(mid, 'pose', manifest, tree, root, scope=scope)
     bins=st.selectbox('Body Pose bin size (seconds)',[1,5,10],index=1)
     threshold_text=st.text_input('Body Pose error scenarios (cm, comma-separated)','10,20,40')
     change=st.number_input('Segment length change review threshold (m)',min_value=0.0,value=.2,step=.05)
     path=sample if scope=='sample' else full
     ready=bool(path and path.is_file() and all(local_path(mid,k,manifest,root).is_file() for k in ('match','tracking','events','phases')))
     if st.button('Analyze Body Pose quality',disabled=not ready,type='primary'):
+        gates = st.session_state.setdefault('pose_sample_approved', {})
+        if scope == 'sample':
+            gates.pop(mid, None)
         bar=st.progress(0.0,text='Verifying local originals...')
         try:
             config=PoseConfig(bin_seconds=bins,error_thresholds_cm=tuple(float(x) for x in threshold_text.split(',')),segment_change_review_m=change)
@@ -95,7 +77,8 @@ def render_pose(manifest,tree,root):
             bundle=run_pose(mid,manifest,tree,root,scope=scope,config=config,progress=progress)
             folder=save_pose(bundle,root);st.session_state['pose_quality']=(mid,scope,bundle,str(folder))
             if scope=='sample':
-                gates=dict(st.session_state.get('pose_sample_approved',{}));gates[mid]=bundle['stage_a']['approved'];st.session_state['pose_sample_approved']=gates
+                if bundle['stage_a']['approved']:
+                    gates[mid] = sample_context(mid, manifest, tree, root)
                 st.rerun()
         except Exception as exc:st.error(f'Pose analysis failed: {exc}')
         finally:bar.empty()

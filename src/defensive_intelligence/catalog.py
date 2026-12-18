@@ -35,12 +35,10 @@ KINDS = {
 def cache_root() -> Path:
     """Application-controlled data; never placed inside the tracked source tree by default."""
     override = os.environ.get("DI_DATA_DIR")
-    if override:
-        root = Path(override).expanduser().resolve()
-        if root.is_relative_to(Path(__file__).resolve().parents[2]):
-            raise ValueError("DI_DATA_DIR must be outside the project directory")
-        return root
-    return (Path.home() / ".cache" / "defensive-intelligence").resolve()
+    root = (Path(override).expanduser() if override else Path.home() / ".cache" / "defensive-intelligence").resolve()
+    if root.is_relative_to(Path(__file__).resolve().parents[2]):
+        raise ValueError("DI_DATA_DIR must be outside the project directory")
+    return root
 
 
 def cache_path(relative: str, root: Path | None = None) -> Path:

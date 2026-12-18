@@ -28,9 +28,9 @@ def sidebar_text(at):
 def explicit_work(monkeypatch):
     """Any attempted automatic work fails, even if the UI catches its exception."""
     targets = (
-        'download.download_asset', 'contextual_ui.download_asset',
-        'tracking_ui.resolve_tracking', 'tracking_ui.download_tracking',
-        'pose_ui.resolve_pose', 'pose_ui.download_pose',
+        'download.download_asset',
+        'tracking_download.resolve_tracking', 'tracking_download.download_tracking',
+        'pose_download.resolve_pose', 'pose_download.download_pose',
         'profiler.profile', 'provenance.inspect_asset',
         'tracking_ui.analyze_tracking', 'contextual_ui.run_contextual',
         'pose_ui.run_pose', 'pose_ui.load_saved_pose',
@@ -237,41 +237,29 @@ def test_switch_hides_previous_results_without_clearing_them_or_reprocessing(pos
     assert reports == {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
 
 
-def test_download_confirmations_do_not_cross_matches(catalog_fixture, monkeypatch):
-    root, snapshot, _ = catalog_fixture
-    snapshot['manifest']['matches']['22'] = {'file': 'raw/22.jsonl.zip'}
-    write_json_atomic(root / 'metadata/catalog.json', snapshot)
+def test_download_confirmations_do_not_cross_matches(download_catalog, monkeypatch):
     for setting in ('DI_TRACKING_MATCH_IDS', 'DI_CONTEXT_MATCH_IDS', 'DI_POSE_MATCH_IDS'):
         monkeypatch.setenv(setting, '11,22')
     def source(mid, *args):
-        return {'match_id': mid, 'revision': 'a' * 40, 'expected': {'size_bytes': 999, 'sha256': 'b' * 64},
-                'git_lfs_oid_sha256': 'b' * 64}
-    with patch('defensive_intelligence.tracking_ui.resolve_tracking', side_effect=source), \
-         patch('defensive_intelligence.pose_ui.resolve_pose', side_effect=source), ExitStack() as stack:
+        return {'match_id': mid, 'revision': 'a' * 40, 'repository': 'SkillCorner/opendata',
+                'expected': {'size_bytes': 999, 'sha256': 'b' * 64}}
+    with patch('defensive_intelligence.tracking_download.resolve_tracking', side_effect=source), ExitStack() as stack:
         transfers = [stack.enter_context(patch('defensive_intelligence.' + target)) for target in (
-            'tracking_ui.download_tracking', 'contextual_ui.download_asset', 'pose_ui.download_pose')]
+            'tracking_download.download_tracking', 'download.download_asset', 'pose_download.download_pose')]
         at = AppTest.from_file(str(APP), default_timeout=20).run()
-        at.session_state['pose_sample_approved'] = {'11': True, '22': True}
-        choose(at, '11')
-        for label in ('Prepare XY download', 'Prepare Body Pose download'):
+        for label in ('Download XY', 'Download contextual events CSV'):
+            choose(at, '11')
+            if label == 'Download XY':
+                button(at, 'Prepare XY download').click().run()
             button(at, label).click().run()
-        confirmations = ('I confirm downloading the full XY file for this match',
-                         'Confirm downloading the Dynamic Events CSV for this match',
-                         'I confirm this full Body Pose ZIP download')
-        downloads = ('Download confirmed XY', 'Download contextual events CSV', 'Download confirmed Body Pose')
-        for name,label in zip(('Tracking Quality','Contextual Quality','Body Pose Quality'),confirmations):
-            view(at,name)
-            next(x for x in at.checkbox if x.label == label).check().run()
-        assert all(not button(at, label).disabled for label in downloads)
+            assert not button(at, 'Confirm').disabled
+            choose(at, '22')
+            assert not any(x.label == 'Confirm' for x in at.button)
+            choose(at, '11')
+            assert not any(x.label == 'Confirm' for x in at.button)
+        # A different match must never inherit a previous sample approval.
         choose(at, '22')
-        assert button(at, 'Download contextual events CSV').disabled
-        assert not {'Download confirmed XY', 'Download confirmed Body Pose'} & {x.label for x in at.button}
-        for label in ('Prepare XY download', 'Prepare Body Pose download'):
-            button(at, label).click().run()
-        for name,label in zip(('Tracking Quality','Contextual Quality','Body Pose Quality'),confirmations):
-            view(at,name)
-            assert not next(x for x in at.checkbox if x.label == label).value
-        assert all(button(at, label).disabled for label in downloads)
+        assert button(at, 'Prepare Body Pose download').disabled
         assert not at.exception and not at.error
         for transfer in transfers:
             transfer.assert_not_called()

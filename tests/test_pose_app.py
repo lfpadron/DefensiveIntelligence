@@ -44,22 +44,25 @@ def test_pose_ui_analysis_schematic_filters_exports_and_saved_report(pose_inputs
 
 
 def test_pose_ui_full_download_requires_stage_a_authorization_and_confirmation(pose_inputs,monkeypatch):
-    root,manifest,tree=catalog(pose_inputs);monkeypatch.setenv('DI_POSE_MATCH_IDS','11')
-    source={'match_id':'11','revision':'b'*40,'expected':{'size_bytes':100,'sha256':'c'*64}}
+    root,manifest,tree=catalog(pose_inputs);monkeypatch.setenv('DI_POSE_MATCH_IDS','11, 22')
+    source={'repository':'SkillCorner/opendata-bodypose','manifest_revision':'a'*40,'match_id':'11','revision':'b'*40,'expected':{'size_bytes':100,'sha256':'c'*64}}
     def download(mid,m,t,cache,**kw):
         assert mid=='11' and kw['confirmed'] and kw['allowed_match_ids']=={'11'}
-        p=local_path(mid,'pose',m,cache);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'synthetic zip')
+        p=local_path(mid,'pose',m,cache)
+        assert p is not None
+        p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_bytes(b'synthetic zip')
         return p,{'status':'PASS'}
-    with patch('defensive_intelligence.pose_ui.resolve_pose',return_value=source),patch('defensive_intelligence.pose_ui.download_pose',side_effect=download) as transfer:
+    with patch('defensive_intelligence.pose_download.resolve_pose',return_value=source),patch('defensive_intelligence.pose_download.download_pose',side_effect=download) as transfer:
         at=AppTest.from_file(str(APP),default_timeout=30).run()
         at.selectbox(key='selected_match_id').set_value('11').run()
         assert button(at,'Prepare Body Pose download').disabled
         button(at,'Analyze Body Pose quality').click().run()
         assert not button(at,'Prepare Body Pose download').disabled
         button(at,'Prepare Body Pose download').click().run()
-        assert button(at,'Download confirmed Body Pose').disabled
-        next(x for x in at.checkbox if x.label=='I confirm this full Body Pose ZIP download').check().run()
-        button(at,'Download confirmed Body Pose').click().run()
+        button(at,'Download Body Pose').click().run()
+        assert transfer.call_count == 0
+        button(at,'Confirm').click().run()
         assert transfer.call_count==1 and not at.exception and not at.error
 
 

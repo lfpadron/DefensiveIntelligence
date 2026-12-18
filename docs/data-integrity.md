@@ -6,6 +6,40 @@ The only dataset is SkillCorner Open Data. The app uses public, unauthenticated 
 
 All original assets, provenance events and catalog caches live under `DI_DATA_DIR` or the default external cache `~/.cache/defensive-intelligence`. The code repository contains no downloaded dataset. Temporary test data is synthetic and created outside the project by pytest.
 
+## Interactive downloads
+
+Select a match in **F1 · Data Quality Inspector**. **SB.1 · Data settings** shows the external cache. A directory inside the project is rejected. Use the following controls for missing files.
+
+| View | File and steps |
+|---|---|
+| F1.E · Data Explorer | Choose **Dataset to inspect** and download **Match metadata**, **Phases of play**, and **Body Pose (sample)** separately. Only the official sample match has that sample. |
+| F1.2 · Tracking Quality | **Prepare XY download** verifies the commit-pinned Git LFS pointer. Review the content size and SHA-256, then choose **Download XY**. |
+| F1.3 · Contextual Quality | Select **Download contextual events CSV**. The same confirmation and restrictions apply to Dynamic events in F1.E. |
+| F1.4 · Body Pose Quality | With the four match inputs and official sample local, select **sample** and run **Analyze Body Pose quality**. When it passes the sample gate, use **Prepare Body Pose download** and **Download Body Pose**. |
+
+**Prepare** retrieves only source metadata. **Confirm download** shows the match and teams, file, size, official repository, revision, and external destination. **Download size unknown** means the catalog supplies no size. **Cancel**, Esc, the close button, and a click outside dismiss the request without transferring a file. Choose **Confirm** once to acquire only the displayed file. A change of match, dataset, view, destination, or source invalidates the review. Catalog refresh is a separate metadata operation.
+
+For the reference episode, compare both immutable revisions with the [README](../README.md#data-and-reproducibility) before proceeding. Stop if either differs. A legacy catalog without a pinned commit needs a successful refresh for new interactive downloads. Refresh can change revisions. Preserve a prepared snapshot when reproducing a previous result. Live availability remains unverified.
+
+### Optional match restrictions
+
+Ordinary users can leave all three variables unset. Administrators can restrict interactive acquisition using comma-separated match IDs. Leading and trailing spaces are ignored. An explicitly empty list permits no matches. A listed ID still requires confirmation. Local inspection is independent of these lists.
+
+- `DI_TRACKING_MATCH_IDS` covers XY.
+- `DI_CONTEXT_MATCH_IDS` covers the events CSV in both views.
+- `DI_POSE_MATCH_IDS` covers the full archive. The official sample keeps its manifest-based availability.
+
+These settings have always applied to the interface. The existing command-line flags (`--download-confirmed` for tracking and Pose, `--download-events-confirmed` for context) and programmatic authorization arguments are unchanged. UI confirmation does not set environment variables or grant reusable permission to scripts.
+
+### Integrity and recovery
+
+- An approved sample is valid in the same session for that match, catalog revision and local inputs. Loading a report alone does not approve a sample. After a change, verify the five inputs and repeat the sample check. The full ZIP still requires the official manifest, an immutable Hub commit, matching size and SHA-256, member and CRC checks, and the existing decompression limit.
+- Free space is checked before the dialog and again at transfer. XY and full Pose reserve the larger of 16 MiB or 5% in addition to the file. Small assets temporarily need two copies. If the catalog omits the size, the check budgets two 20 MiB limits. This budget is independent of the displayed download size.
+- The app checks the saved catalog again on confirmation. Large transfers also resolve the source again and reject any difference. An exclusive `.download.lock` directory beside the destination prevents simultaneous interactive transfers, including from another app session using that cache. An abrupt process exit can leave a lock. Check for a running transfer before investigating a stale lock. The app leaves preexisting files and locks alone.
+- After a failure, inspect the message and **F1.1 · Data Integrity**. Inspect existing files there too. A presence indicator does not certify integrity. Keep the original and its provenance together. A successful transfer alone does not establish a record count.
+
+See the [clean-install acceptance procedure](ux-005-manual-acceptance.md).
+
 ## Catalog snapshots and revisions
 
 An online refresh resolves `SkillCorner/opendata`'s `master` reference to a Git commit. The three documents (matches, Body Pose manifest, recursive Git tree) are fetched at that commit, validated and published together as `metadata/catalog.json`. A failed/partial refresh preserves the previous snapshot; mixed revisions are not published. A truncated Git tree cannot establish complete availability.

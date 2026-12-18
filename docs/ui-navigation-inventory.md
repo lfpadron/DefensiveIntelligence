@@ -1,6 +1,6 @@
-# UX-004 — Implemented UI navigation and controls
+# UX-005 — Implemented UI navigation and controls
 
-Based on `bd7b06a` with 853 existing tests. Updated 2026-12-11.
+Based on `81f0d54`. See [interactive acquisition](data-integrity.md#interactive-downloads) and [UX-005 results](../results-UX-005.md).
 See the [V03 validation delta](ux-004-validation-delta.csv) and [UX-004 results](../results-UX-004.md) for current candidate labels, player availability, listing decisions, sharing and SCI-008. Earlier observations retain their original scope.
 This inventory describes actual Streamlit controls, not the development roadmap. See [manual validation](ui-manual-validation-reference.md), [automation reference](ui-automation-reference.md) and [results](../results-UX-003.md).
 
@@ -138,12 +138,13 @@ Shared controls have one authoritative row and `applies_to` lists the views. `SH
 | SH.NAV | — | Workspace / shared navigation | Workspace / shared navigation | shared control location (documentation reference) | SOURCE_VERIFIED |
 | SH.MATCH | — | Select match | Select match | shared control location (documentation reference) | SOURCE_AND_UI_VERIFIED |
 | SH.DATA | — | Dataset to inspect | Dataset to inspect | shared control location (documentation reference) | SOURCE_AND_UI_VERIFIED |
+| SH.DOWNLOAD | F1 | Confirm download | Confirm download | shared control location (documentation reference) | SOURCE_VERIFIED |
 | SH.EPISODE | F2 | Shared episode | Shared episode | shared control location (documentation reference) | SOURCE_VERIFIED |
 | SH.EVIDENCE | F3 | Historical result decisions | Historical result decisions | shared control location (documentation reference) | SOURCE_VERIFIED |
 
 ## Complete control reference
 
-682 source widget/component records. Search by the visible label, navigation ID, control ID or source function. JSON and CSV retain the same fields.
+695 source widget/component records. Search by the visible label, navigation ID, control ID or source function. JSON and CSV retain the same fields.
 
 ### F1.C — F1.C · Match Catalog
 
@@ -245,7 +246,7 @@ st.download_button("Export catalog to CSV", pd.DataFrame(rows).to_csv(index=Fals
 
 ### F1.E — F1.E · Data Explorer
 
-#### C-efc334840c8d — Source expression: f'Download {KINDS[kind]}'
+#### C-980390804c9b — Source expression: f'Download {KINDS[kind]}'
 
 | Field | Implemented value |
 |---|---|
@@ -270,15 +271,15 @@ st.download_button("Export catalog to CSV", pd.DataFrame(rows).to_csv(index=Fals
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | False |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
-| conditional visibility | view == 'Data Explorer' AND not exists |
-| enabled disabled conditions | Disabled when kind in BLOCKED_KINDS |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
+| conditional visibility | view == 'Data Explorer' AND kind in BLOCKED_KINDS AND not exists |
+| enabled disabled conditions | Disabled when True |
 | form | — |
 | user action | Do not activate: sporting-data acquisition is outside UX-003. |
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:82 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:87 |
 | source function | render_asset |
 | verification status | NOT_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -288,12 +289,12 @@ st.download_button("Export catalog to CSV", pd.DataFrame(rows).to_csv(index=Fals
 <details><summary>Exact source call</summary>
 
 ```python
-st.button(f"Download {KINDS[kind]}", type="primary", disabled=kind in BLOCKED_KINDS)
+st.button(f"Download {KINDS[kind]}", disabled=True)
 ```
 
 </details>
 
-#### C-92aa0a038f9c — Full scan: exact record count and quality metrics
+#### C-a1f8aeee80eb — Full scan: exact record count and quality metrics
 
 | Field | Implemented value |
 |---|---|
@@ -318,7 +319,7 @@ st.button(f"Download {KINDS[kind]}", type="primary", disabled=kind in BLOCKED_KI
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | False |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | view == 'Data Explorer' AND NOT (not exists) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -326,7 +327,7 @@ st.button(f"Download {KINDS[kind]}", type="primary", disabled=kind in BLOCKED_KI
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:95 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:97 |
 | source function | render_asset |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -342,7 +343,7 @@ st.checkbox("Full scan: exact record count and quality metrics", value=False,
 
 </details>
 
-#### C-ba5d74aa97da — Inspect selected file
+#### C-ea40f17ccdfd — Inspect selected file
 
 | Field | Implemented value |
 |---|---|
@@ -367,7 +368,7 @@ st.checkbox("Full scan: exact record count and quality metrics", value=False,
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | False |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | view == 'Data Explorer' AND NOT (not exists) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -375,7 +376,7 @@ st.checkbox("Full scan: exact record count and quality metrics", value=False,
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:97 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:99 |
 | source function | render_asset |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -390,7 +391,7 @@ st.button("Inspect selected file", type="primary")
 
 </details>
 
-#### C-9ebca950db33 — Source expression: Unlabelled json in render_asset
+#### C-37593241801d — Source expression: Unlabelled json in render_asset
 
 | Field | Implemented value |
 |---|---|
@@ -415,7 +416,7 @@ st.button("Inspect selected file", type="primary")
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | view == 'Data Explorer' AND NOT (not exists) AND previous and previous[:2] == (selected, kind) AND details |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -423,7 +424,7 @@ st.button("Inspect selected file", type="primary")
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:114 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:116 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -438,7 +439,7 @@ st.json(details, expanded=False)
 
 </details>
 
-#### C-f623f9019da2 — Source expression: Unlabelled dataframe in render_asset
+#### C-ec109a98fa2d — Source expression: Unlabelled dataframe in render_asset
 
 | Field | Implemented value |
 |---|---|
@@ -463,7 +464,7 @@ st.json(details, expanded=False)
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | view == 'Data Explorer' AND NOT (not exists) AND previous and previous[:2] == (selected, kind) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -471,7 +472,7 @@ st.json(details, expanded=False)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:120 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:122 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -486,7 +487,7 @@ st.dataframe(preview_df, hide_index=True, width="stretch")
 
 </details>
 
-#### C-87bf58310d9c — Export preview (CSV)
+#### C-e5564c32eaf8 — Export preview (CSV)
 
 | Field | Implemented value |
 |---|---|
@@ -511,7 +512,7 @@ st.dataframe(preview_df, hide_index=True, width="stretch")
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | view == 'Data Explorer' AND NOT (not exists) AND previous and previous[:2] == (selected, kind) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -519,7 +520,7 @@ st.dataframe(preview_df, hide_index=True, width="stretch")
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:126 |
 | source function | render_asset |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -534,7 +535,7 @@ st.download_button("Export preview (CSV)", pd.DataFrame(info["preview"]).to_csv(
 
 </details>
 
-#### C-6dff3adfa669 — Complete quality scan
+#### C-38c5fa63ad58 — Complete quality scan
 
 | Field | Implemented value |
 |---|---|
@@ -559,7 +560,7 @@ st.download_button("Export preview (CSV)", pd.DataFrame(info["preview"]).to_csv(
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | True |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -567,7 +568,7 @@ st.download_button("Export preview (CSV)", pd.DataFrame(info["preview"]).to_csv(
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:130 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:132 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -583,7 +584,7 @@ st.checkbox("Complete quality scan", value=True,
 
 </details>
 
-#### C-62e890399a2d — Run quality inspection
+#### C-e6eca27c920a — Run quality inspection
 
 | Field | Implemented value |
 |---|---|
@@ -608,7 +609,7 @@ st.checkbox("Complete quality scan", value=True,
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | False |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -616,7 +617,7 @@ st.checkbox("Complete quality scan", value=True,
 | observable expected result | The named existing action is applied, or a visible validation message explains invalid input. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:132 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:134 |
 | source function | render_asset |
 | verification status | NOT_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -631,7 +632,7 @@ st.button("Run quality inspection", type="primary")
 
 </details>
 
-#### C-26ae45f12bc8 — Source expression: Unlabelled dataframe in render_asset
+#### C-41a08e12962c — Source expression: Unlabelled dataframe in render_asset
 
 | Field | Implemented value |
 |---|---|
@@ -656,7 +657,7 @@ st.button("Run quality inspection", type="primary")
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') AND saved_quality and saved_quality[:2] == (selected, kind) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -664,7 +665,7 @@ st.button("Run quality inspection", type="primary")
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:147 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:149 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -679,7 +680,7 @@ st.dataframe(pd.DataFrame(quality["checks"]), hide_index=True, width="stretch")
 
 </details>
 
-#### C-97d2a18c1009 — Source expression: Unlabelled json in render_asset
+#### C-a3256d623e07 — Source expression: Unlabelled json in render_asset
 
 | Field | Implemented value |
 |---|---|
@@ -704,7 +705,7 @@ st.dataframe(pd.DataFrame(quality["checks"]), hide_index=True, width="stretch")
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') AND saved_quality and saved_quality[:2] == (selected, kind) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -712,7 +713,7 @@ st.dataframe(pd.DataFrame(quality["checks"]), hide_index=True, width="stretch")
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:148 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:150 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -727,7 +728,7 @@ st.json(quality, expanded=False)
 
 </details>
 
-#### C-5fe70cc98cf7 — Export quality (JSON)
+#### C-aed853e9abbb — Export quality (JSON)
 
 | Field | Implemented value |
 |---|---|
@@ -752,7 +753,7 @@ st.json(quality, expanded=False)
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') AND saved_quality and saved_quality[:2] == (selected, kind) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -760,7 +761,7 @@ st.json(quality, expanded=False)
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:149 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:151 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -776,7 +777,7 @@ st.download_button("Export quality (JSON)", report_json(quality),
 
 </details>
 
-#### C-eaff8f2c29d2 — Export quality (CSV)
+#### C-d272ab6b8457 — Export quality (CSV)
 
 | Field | Implemented value |
 |---|---|
@@ -801,7 +802,7 @@ st.download_button("Export quality (JSON)", report_json(quality),
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') AND saved_quality and saved_quality[:2] == (selected, kind) |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -809,7 +810,7 @@ st.download_button("Export quality (JSON)", report_json(quality),
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:151 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:153 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -825,7 +826,7 @@ st.download_button("Export quality (CSV)", report_csv(quality),
 
 </details>
 
-#### C-8c3c12340ea2 — F1.1.1 · File provenance
+#### C-5361139efbec — F1.1.1 · File provenance
 
 | Field | Implemented value |
 |---|---|
@@ -850,7 +851,7 @@ st.download_button("Export quality (CSV)", report_csv(quality),
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | False |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') AND path |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -858,7 +859,7 @@ st.download_button("Export quality (CSV)", report_csv(quality),
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:156 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:158 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -873,7 +874,7 @@ st.expander(section_label('F1.1.1'))
 
 </details>
 
-#### C-1c9cf8622a5b — Source expression: Unlabelled json in render_asset
+#### C-024fce4c4c2a — Source expression: Unlabelled json in render_asset
 
 | Field | Implemented value |
 |---|---|
@@ -898,7 +899,7 @@ st.expander(section_label('F1.1.1'))
 | allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
 | default value | None |
 | default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Select an already-local dataset. Preview is separate from full scans. |
+| prerequisites | Select match and dataset. Missing files use the download workflow. Preview requires a local file. |
 | conditional visibility | NOT (view == 'Data Explorer') AND path AND history |
 | enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
 | form | — |
@@ -906,7 +907,7 @@ st.expander(section_label('F1.1.1'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:158 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:160 |
 | source function | render_asset |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -973,152 +974,7 @@ st.dataframe(pd.DataFrame(asset_rows), hide_index=True, width="stretch")
 
 ### F1.2 — F1.2 · Tracking Quality
 
-#### C-55016e481c25 — Prepare XY download
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.2 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.2 · Tracking Quality |
-| third level or section label | F1.2 · Tracking Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.2 · Tracking Quality |
-| applies to | ["F1.2"] |
-| visible control label | Prepare XY download |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
-| label kind | Exact |
-| control type | button |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Local XY and metadata are required for analysis; results appear only after explicit analysis in this session. |
-| conditional visibility | NOT (mid is None) AND not present |
-| enabled disabled conditions | Disabled when mid not in allowed |
-| form | — |
-| user action | Do not activate during UX-003: acquisition, reconstruction or a new analytical run requires separate authorization. |
-| observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:32 |
-| source function | render_tracking |
-| verification status | NOT_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.button('Prepare XY download', disabled=mid not in allowed)
-```
-
-</details>
-
-#### C-2d3b13bb585c — I confirm downloading the full XY file for this match
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.2 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.2 · Tracking Quality |
-| third level or section label | F1.2 · Tracking Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.2 · Tracking Quality |
-| applies to | ["F1.2"] |
-| visible control label | I confirm downloading the full XY file for this match |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
-| label kind | Exact |
-| control type | checkbox |
-| widget key | _view_<24 SHA256 chars>; original key argument: Source expression: f"confirm_xy_{mid}_{prepared['git_lfs_oid_sha256']}"; see ui_state.PersistentStreamlit |
-| declared widget key | f"confirm_xy_{mid}_{prepared['git_lfs_oid_sha256']}" |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Local XY and metadata are required for analysis; results appear only after explicit analysis in this session. |
-| conditional visibility | NOT (mid is None) AND not present AND prepared and prepared['match_id'] == mid and (prepared['revision'] == tree.get('_source', {}).get('revision')) |
-| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
-| form | — |
-| user action | Set I confirm downloading the full XY file for this match within its documented options/range. Submit its form if applicable. |
-| observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:42 |
-| source function | render_tracking |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.checkbox('I confirm downloading the full XY file for this match',
-                                    key=f"confirm_xy_{mid}_{prepared['git_lfs_oid_sha256']}")
-```
-
-</details>
-
-#### C-adab89cd0449 — Download confirmed XY
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.2 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.2 · Tracking Quality |
-| third level or section label | F1.2 · Tracking Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.2 · Tracking Quality |
-| applies to | ["F1.2"] |
-| visible control label | Download confirmed XY |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
-| label kind | Exact |
-| control type | button |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Local XY and metadata are required for analysis; results appear only after explicit analysis in this session. |
-| conditional visibility | NOT (mid is None) AND not present AND prepared and prepared['match_id'] == mid and (prepared['revision'] == tree.get('_source', {}).get('revision')) |
-| enabled disabled conditions | Disabled when not confirmed or mid not in allowed |
-| form | — |
-| user action | Do not activate: sporting-data acquisition is outside UX-003. |
-| observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:44 |
-| source function | render_tracking |
-| verification status | NOT_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.button('Download confirmed XY', disabled=not confirmed or mid not in allowed)
-```
-
-</details>
-
-#### C-bdc87964bafc — Tracking timeline interval (seconds)
+#### C-4682298c02bf — Tracking timeline interval (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -1151,7 +1007,7 @@ st.button('Download confirmed XY', disabled=not confirmed or mid not in allowed)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:55 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:28 |
 | source function | render_tracking |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -1166,7 +1022,7 @@ st.selectbox('Tracking timeline interval (seconds)', [1,5,10], index=1)
 
 </details>
 
-#### C-93093a72f4a3 — Analyze complete XY tracking
+#### C-76c0a8f514d8 — Analyze complete XY tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1199,7 +1055,7 @@ st.selectbox('Tracking timeline interval (seconds)', [1,5,10], index=1)
 | observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:67 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:40 |
 | source function | render_tracking |
 | verification status | NOT_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -1214,7 +1070,7 @@ st.button('Analyze complete XY tracking', disabled=not present or not metadata_p
 
 </details>
 
-#### C-020b4d8a74f4 — Source expression: Unlabelled dataframe in render_tracking
+#### C-c3ffd3271be2 — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1247,7 +1103,7 @@ st.button('Analyze complete XY tracking', disabled=not present or not metadata_p
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:89 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:62 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1262,7 +1118,7 @@ st.dataframe(pd.DataFrame(result['player_count_distribution']), hide_index=True)
 
 </details>
 
-#### C-a48dd38a990d — Source expression: Unlabelled dataframe in render_tracking
+#### C-c0667efaef31 — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1295,7 +1151,7 @@ st.dataframe(pd.DataFrame(result['player_count_distribution']), hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:92 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:65 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1310,7 +1166,7 @@ st.dataframe(team, hide_index=True)
 
 </details>
 
-#### C-1b91990cddfb — Source expression: Unlabelled bar_chart in render_tracking
+#### C-bcaadb85027e — Source expression: Unlabelled bar_chart in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1343,7 +1199,7 @@ st.dataframe(team, hide_index=True)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:95 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:68 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1358,7 +1214,7 @@ st.bar_chart(plot.set_index('team_period')[['detected_fraction','extrapolated_fr
 
 </details>
 
-#### C-c0976e5603f5 — Source expression: Unlabelled line_chart in render_tracking
+#### C-53a218650249 — Source expression: Unlabelled line_chart in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1391,7 +1247,7 @@ st.bar_chart(plot.set_index('team_period')[['detected_fraction','extrapolated_fr
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:101 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:74 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1406,7 +1262,7 @@ st.line_chart(plot.pivot(index='bin_start_seconds', columns='team_period', value
 
 </details>
 
-#### C-3565ff01871b — Source expression: Unlabelled dataframe in render_tracking
+#### C-d7646054bcec — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1439,7 +1295,7 @@ st.line_chart(plot.pivot(index='bin_start_seconds', columns='team_period', value
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:108 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:81 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1454,7 +1310,7 @@ st.dataframe(display_issues, hide_index=True)
 
 </details>
 
-#### C-9e8884a3759f — Source expression: Unlabelled dataframe in render_tracking
+#### C-2f4ee5dea209 — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1487,7 +1343,7 @@ st.dataframe(display_issues, hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:109 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:82 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1502,7 +1358,7 @@ st.dataframe(pd.DataFrame(result['by_player']), hide_index=True)
 
 </details>
 
-#### C-1b808059059a — Source expression: Unlabelled dataframe in render_tracking
+#### C-7e1016f6ce78 — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1535,7 +1391,7 @@ st.dataframe(pd.DataFrame(result['by_player']), hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:110 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:83 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1550,7 +1406,7 @@ st.dataframe(pd.DataFrame(result['by_period']), hide_index=True)
 
 </details>
 
-#### C-25da1cfc6ab1 — Source expression: Unlabelled dataframe in render_tracking
+#### C-0e1b4dbd95e4 — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1583,7 +1439,7 @@ st.dataframe(pd.DataFrame(result['by_period']), hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:111 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:84 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1598,7 +1454,7 @@ st.dataframe(pd.DataFrame(result['kinematics']), hide_index=True)
 
 </details>
 
-#### C-9b1573a3548a — Source expression: Unlabelled json in render_tracking
+#### C-67b1850c9c04 — Source expression: Unlabelled json in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -1631,7 +1487,7 @@ st.dataframe(pd.DataFrame(result['kinematics']), hide_index=True)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:112 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:85 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1646,7 +1502,7 @@ st.json({'performance':result['performance'], 'identity':result['observed'], 'or
 
 </details>
 
-#### C-96a493ee2867 — Export tracking summary (JSON)
+#### C-5ce8b00fec1d — Export tracking summary (JSON)
 
 | Field | Implemented value |
 |---|---|
@@ -1679,7 +1535,7 @@ st.json({'performance':result['performance'], 'identity':result['observed'], 'or
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:114 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:87 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1694,7 +1550,7 @@ st.download_button('Export tracking summary (JSON)', summary_json(result), file_
 
 </details>
 
-#### C-bf785c40144d — Export tracking by-player (CSV)
+#### C-89e1e3ee2597 — Export tracking by-player (CSV)
 
 | Field | Implemented value |
 |---|---|
@@ -1727,7 +1583,7 @@ st.download_button('Export tracking summary (JSON)', summary_json(result), file_
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:116 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:89 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1742,7 +1598,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 
 </details>
 
-#### C-0551d6dee42a — Export tracking by-period (CSV)
+#### C-520c52273d5a — Export tracking by-period (CSV)
 
 | Field | Implemented value |
 |---|---|
@@ -1775,7 +1631,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:116 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:89 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1790,7 +1646,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 
 </details>
 
-#### C-e7909b6497c1 — Export tracking timeline (CSV)
+#### C-f084398be309 — Export tracking timeline (CSV)
 
 | Field | Implemented value |
 |---|---|
@@ -1823,7 +1679,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:116 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:89 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1838,7 +1694,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 
 </details>
 
-#### C-af828622393b — Export tracking issues (CSV)
+#### C-8e82cdcce999 — Export tracking issues (CSV)
 
 | Field | Implemented value |
 |---|---|
@@ -1871,7 +1727,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:116 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:89 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1888,7 +1744,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 
 ### F1.3 — F1.3 · Contextual Quality
 
-#### C-5b267c8609a2 — Source expression: Unlabelled dataframe in _issues
+#### C-e30dc79ca03c — Source expression: Unlabelled dataframe in _issues
 
 | Field | Implemented value |
 |---|---|
@@ -1921,7 +1777,7 @@ st.download_button(f'Export tracking {name} (CSV)', table_csv(result,key), file_
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:18 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:17 |
 | source function | _issues |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1936,7 +1792,7 @@ st.dataframe(frame,hide_index=True)
 
 </details>
 
-#### C-fdc35e369cda — Source expression: Unlabelled dataframe in render_contextual
+#### C-ae3107dfe034 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -1969,7 +1825,7 @@ st.dataframe(frame,hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:29 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:28 |
 | source function | render_contextual |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -1985,104 +1841,7 @@ st.dataframe(pd.DataFrame([{'dataset':k,'local':p.is_file(),'bytes':p.stat().st_
 
 </details>
 
-#### C-3a5b65cc95b5 — Confirm downloading the Dynamic Events CSV for this match
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.3 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.3 · Contextual Quality |
-| third level or section label | F1.3 · Contextual Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.3 · Contextual Quality |
-| applies to | ["F1.3"] |
-| visible control label | Confirm downloading the Dynamic Events CSV for this match |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.3 · Contextual Quality"] |
-| label kind | Exact |
-| control type | checkbox |
-| widget key | _view_<24 SHA256 chars>; original key argument: Source expression: f'confirm_events_{mid}'; see ui_state.PersistentStreamlit |
-| declared widget key | f'confirm_events_{mid}' |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Local match/XY/events/phases are required; result sections require a session contextual report. |
-| conditional visibility | NOT (mid is None) AND not paths['events'].is_file() |
-| enabled disabled conditions | Disabled when mid not in allowed |
-| form | — |
-| user action | Set Confirm downloading the Dynamic Events CSV for this match within its documented options/range. Submit its form if applicable. |
-| observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:33 |
-| source function | render_contextual |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.checkbox('Confirm downloading the Dynamic Events CSV for this match',disabled=mid not in allowed,
-                              key=f'confirm_events_{mid}')
-```
-
-</details>
-
-#### C-4478ae729491 — Download contextual events CSV
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.3 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.3 · Contextual Quality |
-| third level or section label | F1.3 · Contextual Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.3 · Contextual Quality |
-| applies to | ["F1.3"] |
-| visible control label | Download contextual events CSV |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.3 · Contextual Quality"] |
-| label kind | Exact |
-| control type | button |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match. Local match/XY/events/phases are required; result sections require a session contextual report. |
-| conditional visibility | NOT (mid is None) AND not paths['events'].is_file() |
-| enabled disabled conditions | Disabled when not confirmed or mid not in allowed |
-| form | — |
-| user action | Do not activate: sporting-data acquisition is outside UX-003. |
-| observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:35 |
-| source function | render_contextual |
-| verification status | NOT_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.button('Download contextual events CSV',disabled=not confirmed or mid not in allowed)
-```
-
-</details>
-
-#### C-999d4f903a68 — Contextual bin size (seconds)
+#### C-61d0fd245fdf — Contextual bin size (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -2115,7 +1874,7 @@ st.button('Download contextual events CSV',disabled=not confirmed or mid not in 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:40 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:31 |
 | source function | render_contextual |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -2130,7 +1889,7 @@ st.selectbox('Contextual bin size (seconds)',[1,5,10],index=1)
 
 </details>
 
-#### C-64af78a24e09 — Contextual matching tolerance (seconds)
+#### C-54f3fb77c7ec — Contextual matching tolerance (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -2163,7 +1922,7 @@ st.selectbox('Contextual bin size (seconds)',[1,5,10],index=1)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:41 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:32 |
 | source function | render_contextual |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -2178,7 +1937,7 @@ st.number_input('Contextual matching tolerance (seconds)',min_value=0.0,max_valu
 
 </details>
 
-#### C-cf2d3d7ac4c5 — Event endpoint for cohort percentages
+#### C-f2316ced882b — Event endpoint for cohort percentages
 
 | Field | Implemented value |
 |---|---|
@@ -2211,7 +1970,7 @@ st.number_input('Contextual matching tolerance (seconds)',min_value=0.0,max_valu
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:42 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:33 |
 | source function | render_contextual |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -2226,7 +1985,7 @@ st.selectbox('Event endpoint for cohort percentages',['start','end'])
 
 </details>
 
-#### C-621216b1b847 — Transition coverage scenarios
+#### C-21cc73b24361 — Transition coverage scenarios
 
 | Field | Implemented value |
 |---|---|
@@ -2259,7 +2018,7 @@ st.selectbox('Event endpoint for cohort percentages',['start','end'])
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:43 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:34 |
 | source function | render_contextual |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -2274,7 +2033,7 @@ st.multiselect('Transition coverage scenarios',[0.25,0.5,0.75,0.9,0.95,1.0],defa
 
 </details>
 
-#### C-a9b0b5da2cfb — Analyze contextual quality
+#### C-5c19df7720a2 — Analyze contextual quality
 
 | Field | Implemented value |
 |---|---|
@@ -2307,7 +2066,7 @@ st.multiselect('Transition coverage scenarios',[0.25,0.5,0.75,0.9,0.95,1.0],defa
 | observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:45 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:36 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -2322,7 +2081,7 @@ st.button('Analyze contextual quality',type='primary',disabled=not available or 
 
 </details>
 
-#### C-33463133dec9 — Source expression: Unlabelled dataframe in render_contextual
+#### C-de0b68211644 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2355,7 +2114,7 @@ st.button('Analyze contextual quality',type='primary',disabled=not available or 
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:78 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:69 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2370,7 +2129,7 @@ st.dataframe(table,hide_index=True)
 
 </details>
 
-#### C-6c25e317807e — Source expression: Unlabelled dataframe in render_contextual
+#### C-a487c68c316f — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2403,7 +2162,7 @@ st.dataframe(table,hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:79 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:70 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2418,7 +2177,7 @@ st.dataframe(pd.DataFrame(sync['cohorts']),hide_index=True)
 
 </details>
 
-#### C-80cabbaa6e7b — Source expression: Unlabelled json in render_contextual
+#### C-31ed32208c64 — Source expression: Unlabelled json in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2451,7 +2210,7 @@ st.dataframe(pd.DataFrame(sync['cohorts']),hide_index=True)
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:80 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:71 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2467,7 +2226,7 @@ st.json({'event_matches':sync['event_match_counts'],'empty_frame_equivalence':sy
 
 </details>
 
-#### C-9027384ce590 — Source expression: Unlabelled dataframe in render_contextual
+#### C-7a80625ff7fe — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2500,7 +2259,7 @@ st.json({'event_matches':sync['event_match_counts'],'empty_frame_equivalence':sy
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:83 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:74 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2515,7 +2274,7 @@ st.dataframe(pd.DataFrame(sync['transition_scenarios']),hide_index=True)
 
 </details>
 
-#### C-0205db77f0ce — Source expression: Unlabelled dataframe in render_contextual
+#### C-0af4fc578776 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2548,7 +2307,7 @@ st.dataframe(pd.DataFrame(sync['transition_scenarios']),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:84 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:75 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2563,7 +2322,7 @@ st.dataframe(pd.DataFrame([p for p in sync['by_phase'] if p['defensive_phase']==
 
 </details>
 
-#### C-42bc0dcff039 — Contextual period
+#### C-e298c725080e — Contextual period
 
 | Field | Implemented value |
 |---|---|
@@ -2596,7 +2355,7 @@ st.dataframe(pd.DataFrame([p for p in sync['by_phase'] if p['defensive_phase']==
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:89 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:80 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2611,7 +2370,7 @@ st.selectbox('Contextual period',sorted(timeline['period'].unique().tolist()))
 
 </details>
 
-#### C-446da859d4dd — Contextual time window (match-clock seconds)
+#### C-180b4d621eaa — Contextual time window (match-clock seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -2644,7 +2403,7 @@ st.selectbox('Contextual period',sorted(timeline['period'].unique().tolist()))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:92 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:83 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2660,7 +2419,7 @@ st.slider('Contextual time window (match-clock seconds)',min_value=lower,max_val
 
 </details>
 
-#### C-2f6b3001c4b3 — Source expression: Unlabelled altair_chart in render_contextual
+#### C-0fe38205b07e — Source expression: Unlabelled altair_chart in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2693,7 +2452,7 @@ st.slider('Contextual time window (match-clock seconds)',min_value=lower,max_val
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:124 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:115 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2708,7 +2467,7 @@ st.altair_chart(alt.vconcat(*charts).resolve_scale(color='independent').resolve_
 
 </details>
 
-#### C-db5d73a692c2 — Source expression: Unlabelled dataframe in render_contextual
+#### C-c368b9e72376 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2741,7 +2500,7 @@ st.altair_chart(alt.vconcat(*charts).resolve_scale(color='independent').resolve_
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:125 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:116 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2756,7 +2515,7 @@ st.dataframe(visible,hide_index=True)
 
 </details>
 
-#### C-731ca813dda0 — Source expression: Unlabelled dataframe in render_contextual
+#### C-94d577625fda — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -2789,7 +2548,7 @@ st.dataframe(visible,hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:126 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:117 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2804,7 +2563,7 @@ st.dataframe(pd.DataFrame(points),hide_index=True)
 
 </details>
 
-#### C-70cd8563b073 — Export dynamic-events-quality-summary.json
+#### C-6ab8b0a7547d — Export dynamic-events-quality-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -2837,7 +2596,7 @@ st.dataframe(pd.DataFrame(points),hide_index=True)
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:130 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:121 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2852,7 +2611,7 @@ st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mi
 
 </details>
 
-#### C-95e261c45984 — Export phases-quality-summary.json
+#### C-27bff328be4a — Export phases-quality-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -2885,7 +2644,7 @@ st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mi
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:130 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:121 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2900,7 +2659,7 @@ st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mi
 
 </details>
 
-#### C-d68f4001e12c — Export contextual-sync-summary.json
+#### C-d8a49506a5aa — Export contextual-sync-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -2933,7 +2692,7 @@ st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mi
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:130 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:121 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2948,7 +2707,7 @@ st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mi
 
 </details>
 
-#### C-5c2938189a49 — Export dynamic-events-by-type.csv
+#### C-50dea769cf03 — Export dynamic-events-by-type.csv
 
 | Field | Implemented value |
 |---|---|
@@ -2981,7 +2740,7 @@ st.download_button('Export '+name,summary_json(bundle,section),file_name=name,mi
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -2996,7 +2755,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-17227449c9a3 — Export dynamic-events-field-coverage.csv
+#### C-6298b77564f5 — Export dynamic-events-field-coverage.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3029,7 +2788,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3044,7 +2803,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-de6e937011ed — Export phases-quality-by-type.csv
+#### C-2162d9570e08 — Export phases-quality-by-type.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3077,7 +2836,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3092,7 +2851,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-796e4de2be72 — Export contextual-sync-by-period.csv
+#### C-60db1baf3e9f — Export contextual-sync-by-period.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3125,7 +2884,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3140,7 +2899,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-0096ee924a48 — Export contextual-sync-by-team-period.csv
+#### C-4a0eb9fea611 — Export contextual-sync-by-team-period.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3173,7 +2932,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3188,7 +2947,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-59f1ee96a84c — Export contextual-sync-by-phase.csv
+#### C-37be8a23d0f2 — Export contextual-sync-by-phase.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3221,7 +2980,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3236,7 +2995,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-ccf072a28047 — Export contextual-sync-issues.csv
+#### C-f23d59696925 — Export contextual-sync-issues.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3269,7 +3028,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3284,7 +3043,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-c84dcf5d9d8b — Export contextual-timeline.csv
+#### C-50116923fbb3 — Export contextual-timeline.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3317,7 +3076,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3332,7 +3091,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-37413f692af9 — Export contextual-event-associations.csv
+#### C-59e9f3a2031e — Export contextual-event-associations.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3365,7 +3124,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3380,7 +3139,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 
 </details>
 
-#### C-155d041fecb7 — Export contextual-transition-scenarios.csv
+#### C-9659d2b960cf — Export contextual-transition-scenarios.csv
 
 | Field | Implemented value |
 |---|---|
@@ -3413,7 +3172,7 @@ st.download_button('Export '+name,table_csv(bundle,section,table),file_name=name
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:122 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -3622,7 +3381,7 @@ st.altair_chart((line+points).properties(height=480),width='stretch')
 
 </details>
 
-#### C-2f900dfe4f58 — Body Pose source
+#### C-7e3d169c4973 — Body Pose source
 
 | Field | Implemented value |
 |---|---|
@@ -3655,7 +3414,7 @@ st.altair_chart((line+points).properties(height=480),width='stretch')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:64 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:62 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -3670,200 +3429,7 @@ st.selectbox('Body Pose source',['sample','full'])
 
 </details>
 
-#### C-d1e2eb5ae511 — Prepare Body Pose download
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.4 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.4 · Body Pose Quality |
-| third level or section label | F1.4 · Body Pose Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.4 · Body Pose Quality |
-| applies to | ["F1.4"] |
-| visible control label | Prepare Body Pose download |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
-| label kind | Exact |
-| control type | button |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match and sample/full source. Load saved Body Pose report to inspect existing results without analysis. |
-| conditional visibility | NOT (mid is None) AND full is not None and (not full.is_file()) |
-| enabled disabled conditions | Disabled when mid not in allowed or not approved |
-| form | — |
-| user action | Do not activate during UX-003: acquisition, reconstruction or a new analytical run requires separate authorization. |
-| observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:69 |
-| source function | render_pose |
-| verification status | NOT_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.button('Prepare Body Pose download',disabled=mid not in allowed or not approved)
-```
-
-</details>
-
-#### C-ed1a44e21545 — Source expression: Unlabelled json in render_pose
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.4 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.4 · Body Pose Quality |
-| third level or section label | F1.4 · Body Pose Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.4 · Body Pose Quality |
-| applies to | ["F1.4"] |
-| visible control label | Source expression: Unlabelled json in render_pose |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
-| label kind | Data-dependent label template; evaluate from documented source |
-| control type | json |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | None |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match and sample/full source. Load saved Body Pose report to inspect existing results without analysis. |
-| conditional visibility | NOT (mid is None) AND full is not None and (not full.is_file()) AND prepared and prepared[0] == mid |
-| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
-| form | — |
-| user action | Inspect this component and expand its native tree/menu/fullscreen controls where available. |
-| observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:74 |
-| source function | render_pose |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.json(prepared[1],expanded=False)
-```
-
-</details>
-
-#### C-f559e04ca447 — I confirm this full Body Pose ZIP download
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.4 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.4 · Body Pose Quality |
-| third level or section label | F1.4 · Body Pose Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.4 · Body Pose Quality |
-| applies to | ["F1.4"] |
-| visible control label | I confirm this full Body Pose ZIP download |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
-| label kind | Exact |
-| control type | checkbox |
-| widget key | _view_<24 SHA256 chars>; original key argument: Source expression: f"confirm_pose_{mid}_{prepared[1]['revision']}_{prepared[1]['expected']['sha256']}"; see ui_state.PersistentStreamlit |
-| declared widget key | f"confirm_pose_{mid}_{prepared[1]['revision']}_{prepared[1]['expected']['sha256']}" |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match and sample/full source. Load saved Body Pose report to inspect existing results without analysis. |
-| conditional visibility | NOT (mid is None) AND full is not None and (not full.is_file()) AND prepared and prepared[0] == mid |
-| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
-| form | — |
-| user action | Set I confirm this full Body Pose ZIP download within its documented options/range. Submit its form if applicable. |
-| observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:75 |
-| source function | render_pose |
-| verification status | SOURCE_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.checkbox('I confirm this full Body Pose ZIP download',
-                                  key=f"confirm_pose_{mid}_{prepared[1]['revision']}_{prepared[1]['expected']['sha256']}")
-```
-
-</details>
-
-#### C-780024236f30 — Download confirmed Body Pose
-
-| Field | Implemented value |
-|---|---|
-| navigation id | F1.4 |
-| parent navigation id | F1 |
-| main tab label | F1 · Data Quality Inspector |
-| sub tab label | F1.4 · Body Pose Quality |
-| third level or section label | F1.4 · Body Pose Quality |
-| sidebar section | — |
-| full navigation path | F1 · Data Quality Inspector > F1.4 · Body Pose Quality |
-| applies to | ["F1.4"] |
-| visible control label | Download confirmed Body Pose |
-| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
-| label kind | Exact |
-| control type | button |
-| widget key | Implicit Streamlit-generated ID (no explicit key) |
-| declared widget key | — |
-| options kind | No option list |
-| available options | — |
-| options source | — |
-| display rule | Original values displayed directly |
-| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
-| default value | False |
-| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
-| prerequisites | Select match and sample/full source. Load saved Body Pose report to inspect existing results without analysis. |
-| conditional visibility | NOT (mid is None) AND full is not None and (not full.is_file()) AND prepared and prepared[0] == mid |
-| enabled disabled conditions | Disabled when not confirmed or not approved or mid not in allowed |
-| form | — |
-| user action | Do not activate: sporting-data acquisition is outside UX-003. |
-| observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
-| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
-| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:77 |
-| source function | render_pose |
-| verification status | NOT_VERIFIED |
-| verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
-| ui observed | — |
-| ui exercised | — |
-
-<details><summary>Exact source call</summary>
-
-```python
-st.button('Download confirmed Body Pose',disabled=not confirmed or not approved or mid not in allowed)
-```
-
-</details>
-
-#### C-2ccec922f349 — Body Pose bin size (seconds)
+#### C-a19f42a06448 — Body Pose bin size (seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -3896,7 +3462,7 @@ st.button('Download confirmed Body Pose',disabled=not confirmed or not approved 
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:85 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:64 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -3911,7 +3477,7 @@ st.selectbox('Body Pose bin size (seconds)',[1,5,10],index=1)
 
 </details>
 
-#### C-c12fc78d7e0b — Body Pose error scenarios (cm, comma-separated)
+#### C-d8a07f12ac85 — Body Pose error scenarios (cm, comma-separated)
 
 | Field | Implemented value |
 |---|---|
@@ -3944,7 +3510,7 @@ st.selectbox('Body Pose bin size (seconds)',[1,5,10],index=1)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:86 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:65 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -3959,7 +3525,7 @@ st.text_input('Body Pose error scenarios (cm, comma-separated)','10,20,40')
 
 </details>
 
-#### C-0d7e56c1109f — Segment length change review threshold (m)
+#### C-cb5f331efe60 — Segment length change review threshold (m)
 
 | Field | Implemented value |
 |---|---|
@@ -3992,7 +3558,7 @@ st.text_input('Body Pose error scenarios (cm, comma-separated)','10,20,40')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:87 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:66 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4007,7 +3573,7 @@ st.number_input('Segment length change review threshold (m)',min_value=0.0,value
 
 </details>
 
-#### C-1add8521d27f — Analyze Body Pose quality
+#### C-8199f68ee60d — Analyze Body Pose quality
 
 | Field | Implemented value |
 |---|---|
@@ -4040,7 +3606,7 @@ st.number_input('Segment length change review threshold (m)',min_value=0.0,value
 | observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:90 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:69 |
 | source function | render_pose |
 | verification status | NOT_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4055,7 +3621,7 @@ st.button('Analyze Body Pose quality',disabled=not ready,type='primary')
 
 </details>
 
-#### C-49be732ff20c — Load saved Body Pose report
+#### C-31073d1d8785 — Load saved Body Pose report
 
 | Field | Implemented value |
 |---|---|
@@ -4088,7 +3654,7 @@ st.button('Analyze Body Pose quality',disabled=not ready,type='primary')
 | observable expected result | Existing compatible items/results appear; incompatible or missing evidence is explicit. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:102 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:85 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4103,7 +3669,7 @@ st.button('Load saved Body Pose report')
 
 </details>
 
-#### C-845ee8afeb63 — Body Pose period
+#### C-7e8eac4726ed — Body Pose period
 
 | Field | Implemented value |
 |---|---|
@@ -4136,7 +3702,7 @@ st.button('Load saved Body Pose report')
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:125 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:108 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4151,7 +3717,7 @@ st.selectbox('Body Pose period',sorted(timeline['period'].unique().tolist()))
 
 </details>
 
-#### C-e82a630f9f39 — Body Pose time window (match-clock seconds)
+#### C-1e28afc2f1d7 — Body Pose time window (match-clock seconds)
 
 | Field | Implemented value |
 |---|---|
@@ -4184,7 +3750,7 @@ st.selectbox('Body Pose period',sorted(timeline['period'].unique().tolist()))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:127 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:110 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4199,7 +3765,7 @@ st.slider('Body Pose time window (match-clock seconds)',min_value=lo,max_value=h
 
 </details>
 
-#### C-dca7fe28c5ab — Source expression: Unlabelled altair_chart in render_pose
+#### C-cc23b0327382 — Source expression: Unlabelled altair_chart in render_pose
 
 | Field | Implemented value |
 |---|---|
@@ -4232,7 +3798,7 @@ st.slider('Body Pose time window (match-clock seconds)',min_value=lo,max_value=h
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:129 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:112 |
 | source function | render_pose |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -4247,7 +3813,7 @@ st.altair_chart(alt.Chart(visible).mark_line(point=True).encode(x='bin_start_sec
 
 </details>
 
-#### C-868e08dd9d37 — Export body-pose-quality-summary.json
+#### C-0dd064245b70 — Export body-pose-quality-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -4280,7 +3846,7 @@ st.altair_chart(alt.Chart(visible).mark_line(point=True).encode(x='bin_start_sec
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4295,7 +3861,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-cde70a6ee3a6 — Export body-pose-xy-sync-summary.json
+#### C-c2062dc036a6 — Export body-pose-xy-sync-summary.json
 
 | Field | Implemented value |
 |---|---|
@@ -4328,7 +3894,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4343,7 +3909,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-cedc9fba5374 — Export body-pose-quality-by-joint.csv
+#### C-5787a1a8d802 — Export body-pose-quality-by-joint.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4376,7 +3942,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4391,7 +3957,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-de2f821c2b51 — Export body-pose-quality-joint-coverage.csv
+#### C-7ffbf78b1e99 — Export body-pose-quality-joint-coverage.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4424,7 +3990,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4439,7 +4005,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-040f660cdb7c — Export body-pose-quality-by-player.csv
+#### C-3d152ccb6889 — Export body-pose-quality-by-player.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4472,7 +4038,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4487,7 +4053,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-7350fc237306 — Export body-pose-quality-by-period.csv
+#### C-ef9a4cb6c2ba — Export body-pose-quality-by-period.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4520,7 +4086,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4535,7 +4101,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-722cd48e68e7 — Export body-pose-quality-by-phase.csv
+#### C-bd6da5a9f6b7 — Export body-pose-quality-by-phase.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4568,7 +4134,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4583,7 +4149,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-f4a80a73cfe4 — Export body-pose-quality-by-team-phase.csv
+#### C-c7879db43afe — Export body-pose-quality-by-team-phase.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4616,7 +4182,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4631,7 +4197,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-c8576864f647 — Export body-pose-quality-timeline.csv
+#### C-ccf6bc87935b — Export body-pose-quality-timeline.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4664,7 +4230,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4679,7 +4245,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-c62e8fe46bef — Export body-pose-anatomical-consistency.csv
+#### C-0755f34aa4f8 — Export body-pose-anatomical-consistency.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4712,7 +4278,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4727,7 +4293,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-f87aa89d5915 — Export body-pose-xy-sync-by-period.csv
+#### C-5299ceeb00af — Export body-pose-xy-sync-by-period.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4760,7 +4326,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4775,7 +4341,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-0e12977de913 — Export body-pose-xy-sync-by-player.csv
+#### C-524ee4615023 — Export body-pose-xy-sync-by-player.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4808,7 +4374,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4823,7 +4389,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-ce87856e5ab1 — Export body-pose-contextual-coverage.csv
+#### C-003a900123c1 — Export body-pose-contextual-coverage.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4856,7 +4422,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4871,7 +4437,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-87d354a8c2d7 — Export body-pose-event-associations.csv
+#### C-c528e5abc6b7 — Export body-pose-event-associations.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4904,7 +4470,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -4919,7 +4485,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 
 </details>
 
-#### C-4bf92a77abd6 — Export body-pose-quality-issues.csv
+#### C-ef045153082a — Export body-pose-quality-issues.csv
 
 | Field | Implemented value |
 |---|---|
@@ -4952,7 +4518,7 @@ st.download_button('Export '+name,(folder/name).read_bytes(),file_name=name,mime
 | observable expected result | Browser offers the named file; source and scientific identities stay unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:140 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:123 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -19737,7 +19303,7 @@ st.json(contextual_metrics(runtime,state,snapshot),expanded=False)
 
 ### SB.1 — SB.1 · Data settings
 
-#### C-d644a35ff89b — Refresh online catalog
+#### C-21becb937b94 — Refresh online catalog
 
 | Field | Implemented value |
 |---|---|
@@ -19770,7 +19336,7 @@ st.json(contextual_metrics(runtime,state,snapshot),expanded=False)
 | observable expected result | Existing authorized workflow would report progress/result or an explicit error; no execution claim is made here. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:53 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:59 |
 | source function | main |
 | verification status | NOT_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -19787,7 +19353,7 @@ st.button('Refresh online catalog',help='Explicitly refresh the small source cat
 
 ### SB.3 — SB.3 · Resource settings
 
-#### C-e9142056ac52 — SB.3 · Resource settings
+#### C-6a30315e3c9d — SB.3 · Resource settings
 
 | Field | Implemented value |
 |---|---|
@@ -19820,7 +19386,7 @@ st.button('Refresh online catalog',help='Explicitly refresh the small source cat
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:71 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:78 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -19835,7 +19401,7 @@ st.sidebar.expander(section_label('SB.3'))
 
 </details>
 
-#### C-9c882c30f2d1 — Resource profile
+#### C-a519cfe509ae — Resource profile
 
 | Field | Implemented value |
 |---|---|
@@ -19868,7 +19434,7 @@ st.sidebar.expander(section_label('SB.3'))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:72 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:79 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -19883,7 +19449,7 @@ st.selectbox('Resource profile',list(PROFILES),index=list(PROFILES).index(profil
 
 </details>
 
-#### C-ad9358b4dd1f — Episode catalog pin
+#### C-3495b451891a — Episode catalog pin
 
 | Field | Implemented value |
 |---|---|
@@ -19916,7 +19482,7 @@ st.selectbox('Resource profile',list(PROFILES),index=list(PROFILES).index(profil
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:76 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:83 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -19934,7 +19500,7 @@ st.selectbox('Episode catalog pin',[None]+[r['pin'] for r in options],
 
 </details>
 
-#### C-093d21f2632f — Release session memory
+#### C-0cb0d00f9eb4 — Release session memory
 
 | Field | Implemented value |
 |---|---|
@@ -19967,7 +19533,7 @@ st.selectbox('Episode catalog pin',[None]+[r['pin'] for r in options],
 | observable expected result | The named reference/selection is cleared; original files and historical analyses remain on disk. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:84 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:91 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20901,7 +20467,7 @@ st.json(tree["_source"], expanded=False)
 
 ### F1.E.1 — F1.E.1 · Available fields
 
-#### C-05c0bd32d6bd — F1.E.1 · Available fields
+#### C-8a396086f2ac — F1.E.1 · Available fields
 
 | Field | Implemented value |
 |---|---|
@@ -20934,7 +20500,7 @@ st.json(tree["_source"], expanded=False)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:122 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:124 |
 | source function | render_asset |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20951,7 +20517,7 @@ st.expander(section_label('F1.E.1'))
 
 ### F1.2.1 — F1.2.1 · Apparent movement review thresholds
 
-#### C-2fd3205d4821 — F1.2.1 · Apparent movement review thresholds
+#### C-917185aaa4e2 — F1.2.1 · Apparent movement review thresholds
 
 | Field | Implemented value |
 |---|---|
@@ -20984,7 +20550,7 @@ st.expander(section_label('F1.E.1'))
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:56 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:29 |
 | source function | render_tracking |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -20999,7 +20565,7 @@ st.expander(section_label('F1.2.1'))
 
 </details>
 
-#### C-c59e2ee89ae2 — Player speed (m/s)
+#### C-cce4cdd47718 — Player speed (m/s)
 
 | Field | Implemented value |
 |---|---|
@@ -21032,7 +20598,7 @@ st.expander(section_label('F1.2.1'))
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:58 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:31 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -21047,7 +20613,7 @@ st.number_input('Player speed (m/s)', min_value=0.1, value=12.0)
 
 </details>
 
-#### C-192dbc56d603 — Player acceleration (m/s²)
+#### C-e028244b3443 — Player acceleration (m/s²)
 
 | Field | Implemented value |
 |---|---|
@@ -21080,7 +20646,7 @@ st.number_input('Player speed (m/s)', min_value=0.1, value=12.0)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:59 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:32 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -21095,7 +20661,7 @@ st.number_input('Player acceleration (m/s²)', min_value=0.1, value=10.0)
 
 </details>
 
-#### C-b6dd849cd4bb — Ball speed (m/s)
+#### C-e0a849172247 — Ball speed (m/s)
 
 | Field | Implemented value |
 |---|---|
@@ -21128,7 +20694,7 @@ st.number_input('Player acceleration (m/s²)', min_value=0.1, value=10.0)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:60 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:33 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -21143,7 +20709,7 @@ st.number_input('Ball speed (m/s)', min_value=0.1, value=40.0)
 
 </details>
 
-#### C-cbaff50046c8 — Ball acceleration (m/s²)
+#### C-2d7229ca8375 — Ball acceleration (m/s²)
 
 | Field | Implemented value |
 |---|---|
@@ -21176,7 +20742,7 @@ st.number_input('Ball speed (m/s)', min_value=0.1, value=40.0)
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:61 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:34 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -21193,7 +20759,7 @@ st.number_input('Ball acceleration (m/s²)', min_value=0.1, value=80.0)
 
 ### F1.2.2 — F1.2.2 · Timeline numerators and denominators
 
-#### C-18378e0b9d29 — F1.2.2 · Timeline numerators and denominators
+#### C-ace6c7dcb1a7 — F1.2.2 · Timeline numerators and denominators
 
 | Field | Implemented value |
 |---|---|
@@ -21226,7 +20792,7 @@ st.number_input('Ball acceleration (m/s²)', min_value=0.1, value=80.0)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:102 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:75 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -21241,7 +20807,7 @@ st.expander(section_label('F1.2.2'))
 
 </details>
 
-#### C-4be03c689e4b — Source expression: Unlabelled dataframe in render_tracking
+#### C-ebe49a129472 — Source expression: Unlabelled dataframe in render_tracking
 
 | Field | Implemented value |
 |---|---|
@@ -21274,7 +20840,7 @@ st.expander(section_label('F1.2.2'))
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/tracking_ui.py:103 |
+| implementation source reference | src/defensive_intelligence/tracking_ui.py:76 |
 | source function | render_tracking |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -21291,7 +20857,7 @@ st.dataframe(timeline, hide_index=True)
 
 ### F1.3.1 — F1.3.1 · Verified input provenance and preservation
 
-#### C-7a36c34f7651 — F1.3.1 · Verified input provenance and preservation
+#### C-e3b4fe4b2b59 — F1.3.1 · Verified input provenance and preservation
 
 | Field | Implemented value |
 |---|---|
@@ -21324,7 +20890,7 @@ st.dataframe(timeline, hide_index=True)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:59 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:50 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21339,7 +20905,7 @@ st.expander(section_label('F1.3.1'))
 
 </details>
 
-#### C-4e82c5a237ae — Source expression: Unlabelled json in render_contextual
+#### C-8c597e94944b — Source expression: Unlabelled json in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21372,7 +20938,7 @@ st.expander(section_label('F1.3.1'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:60 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:51 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21389,7 +20955,7 @@ st.json(bundle['inputs'],expanded=False)
 
 ### F1.3.2 — F1.3.2 · Dynamic Events Inspector
 
-#### C-e526a9c9f21a — F1.3.2 · Dynamic Events Inspector
+#### C-da316decd56b — F1.3.2 · Dynamic Events Inspector
 
 | Field | Implemented value |
 |---|---|
@@ -21422,7 +20988,7 @@ st.json(bundle['inputs'],expanded=False)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:61 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:52 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21437,7 +21003,7 @@ st.expander(section_label('F1.3.2'))
 
 </details>
 
-#### C-9f713765b747 — Source expression: Unlabelled dataframe in render_contextual
+#### C-8a001e29eb7c — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21470,7 +21036,7 @@ st.expander(section_label('F1.3.2'))
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:62 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:53 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21485,7 +21051,7 @@ st.dataframe(pd.DataFrame(events['by_type']),hide_index=True)
 
 </details>
 
-#### C-6fe0b4dd7caf — Source expression: Unlabelled dataframe in render_contextual
+#### C-09222cbac5ed — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21518,7 +21084,7 @@ st.dataframe(pd.DataFrame(events['by_type']),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:63 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:54 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21533,7 +21099,7 @@ st.dataframe(pd.DataFrame(events['by_subtype']),hide_index=True)
 
 </details>
 
-#### C-b4e104c0da35 — Source expression: Unlabelled dataframe in render_contextual
+#### C-53b183e4e5c9 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21566,7 +21132,7 @@ st.dataframe(pd.DataFrame(events['by_subtype']),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:65 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:56 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21581,7 +21147,7 @@ st.dataframe(pd.DataFrame(rows),hide_index=True)
 
 </details>
 
-#### C-c0e6b15d70ce — Source expression: Unlabelled dataframe in render_contextual
+#### C-227910594159 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21614,7 +21180,7 @@ st.dataframe(pd.DataFrame(rows),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:67 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:58 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21631,7 +21197,7 @@ st.dataframe(pd.DataFrame(events['field_coverage']),hide_index=True)
 
 ### F1.3.3 — F1.3.3 · Phases of Play Inspector
 
-#### C-833a4afc0282 — F1.3.3 · Phases of Play Inspector
+#### C-2bfc304c300b — F1.3.3 · Phases of Play Inspector
 
 | Field | Implemented value |
 |---|---|
@@ -21664,7 +21230,7 @@ st.dataframe(pd.DataFrame(events['field_coverage']),hide_index=True)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:68 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:59 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21679,7 +21245,7 @@ st.expander(section_label('F1.3.3'))
 
 </details>
 
-#### C-0fbe5cb71e28 — Source expression: Unlabelled dataframe in render_contextual
+#### C-a18670ba0f9c — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21712,7 +21278,7 @@ st.expander(section_label('F1.3.3'))
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:69 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:60 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21727,7 +21293,7 @@ st.dataframe(pd.DataFrame(phases['by_type']),hide_index=True)
 
 </details>
 
-#### C-0d292dee9e6a — Source expression: Unlabelled dataframe in render_contextual
+#### C-70ebccb00122 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21760,7 +21326,7 @@ st.dataframe(pd.DataFrame(phases['by_type']),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:70 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:61 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21775,7 +21341,7 @@ st.dataframe(pd.DataFrame(phases['distributions']),hide_index=True)
 
 </details>
 
-#### C-86186156e26c — Source expression: Unlabelled dataframe in render_contextual
+#### C-7b2f703db8bd — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21808,7 +21374,7 @@ st.dataframe(pd.DataFrame(phases['distributions']),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:71 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:62 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21823,7 +21389,7 @@ st.dataframe(pd.DataFrame(phases['field_coverage']),hide_index=True)
 
 </details>
 
-#### C-670a124524b0 — Source expression: Unlabelled dataframe in render_contextual
+#### C-00befaf5ab72 — Source expression: Unlabelled dataframe in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21856,7 +21422,7 @@ st.dataframe(pd.DataFrame(phases['field_coverage']),hide_index=True)
 | observable expected result | Only table presentation or a local export changes; scientific records remain unchanged. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:72 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:63 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21873,7 +21439,7 @@ st.dataframe(pd.DataFrame(phases['interval_segments']),hide_index=True)
 
 ### F1.3.4 — F1.3.4 · Contextual issues and execution metrics
 
-#### C-5875861d9f63 — F1.3.4 · Contextual issues and execution metrics
+#### C-a39aca2c2a67 — F1.3.4 · Contextual issues and execution metrics
 
 | Field | Implemented value |
 |---|---|
@@ -21906,7 +21472,7 @@ st.dataframe(pd.DataFrame(phases['interval_segments']),hide_index=True)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:127 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:118 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21921,7 +21487,7 @@ st.expander(section_label('F1.3.4'))
 
 </details>
 
-#### C-cc37c94b83f8 — Source expression: Unlabelled json in render_contextual
+#### C-514a391a3a86 — Source expression: Unlabelled json in render_contextual
 
 | Field | Implemented value |
 |---|---|
@@ -21954,7 +21520,7 @@ st.expander(section_label('F1.3.4'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/contextual_ui.py:128 |
+| implementation source reference | src/defensive_intelligence/contextual_ui.py:119 |
 | source function | render_contextual |
 | verification status | NOT_VERIFIED |
 | verification note | Result control requires a session quality analysis. UX-003 did not rerun that analysis; source inspection only. |
@@ -21971,7 +21537,7 @@ st.json(bundle['performance'],expanded=False)
 
 ### F1.4.1 — F1.4.1 · Body Pose provenance and validation
 
-#### C-a4aed7a47c95 — F1.4.1 · Body Pose provenance and validation
+#### C-07574752e1a2 — F1.4.1 · Body Pose provenance and validation
 
 | Field | Implemented value |
 |---|---|
@@ -22004,7 +21570,7 @@ st.json(bundle['performance'],expanded=False)
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:111 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:94 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -22019,7 +21585,7 @@ st.expander(section_label('F1.4.1'))
 
 </details>
 
-#### C-eda687aaa119 — Source expression: Unlabelled json in render_pose
+#### C-19928c38fc64 — Source expression: Unlabelled json in render_pose
 
 | Field | Implemented value |
 |---|---|
@@ -22052,7 +21618,7 @@ st.expander(section_label('F1.4.1'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:111 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:94 |
 | source function | render_pose |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -22069,7 +21635,7 @@ st.json({'inputs':bundle['inputs'],'stage_a':bundle['stage_a'],'archive':q['arch
 
 ### F1.4.2 — F1.4.2 · Body Pose / XY synchronization
 
-#### C-6bb3dcb98688 — F1.4.2 · Body Pose / XY synchronization
+#### C-2fc62a7e529c — F1.4.2 · Body Pose / XY synchronization
 
 | Field | Implemented value |
 |---|---|
@@ -22102,7 +21668,7 @@ st.json({'inputs':bundle['inputs'],'stage_a':bundle['stage_a'],'archive':q['arch
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:130 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:113 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -22117,7 +21683,7 @@ st.expander(section_label('F1.4.2'))
 
 </details>
 
-#### C-b27211e78df1 — Source expression: Unlabelled json in render_pose
+#### C-2a149091a033 — Source expression: Unlabelled json in render_pose
 
 | Field | Implemented value |
 |---|---|
@@ -22150,7 +21716,7 @@ st.expander(section_label('F1.4.2'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:131 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:114 |
 | source function | render_pose |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -22167,7 +21733,7 @@ st.json(q['sync']['counts'])
 
 ### F1.4.3 — F1.4.3 · Body Pose phase and event coverage
 
-#### C-256628fc24da — F1.4.3 · Body Pose phase and event coverage
+#### C-88e043d34ff3 — F1.4.3 · Body Pose phase and event coverage
 
 | Field | Implemented value |
 |---|---|
@@ -22200,7 +21766,7 @@ st.json(q['sync']['counts'])
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:132 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:115 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -22217,7 +21783,7 @@ st.expander(section_label('F1.4.3'))
 
 ### F1.4.4 — F1.4.4 · Anatomical consistency and issues
 
-#### C-28212dacd8ac — F1.4.4 · Anatomical consistency and issues
+#### C-ae67a4a2b7dc — F1.4.4 · Anatomical consistency and issues
 
 | Field | Implemented value |
 |---|---|
@@ -22250,7 +21816,7 @@ st.expander(section_label('F1.4.3'))
 | observable expected result | The existing contained controls/evidence become visible; selection stays compatible. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:138 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:121 |
 | source function | render_pose |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -22265,7 +21831,7 @@ st.expander(section_label('F1.4.4'))
 
 </details>
 
-#### C-0f235ff1c481 — Source expression: Unlabelled json in render_pose
+#### C-90f89cf213da — Source expression: Unlabelled json in render_pose
 
 | Field | Implemented value |
 |---|---|
@@ -22298,7 +21864,7 @@ st.expander(section_label('F1.4.4'))
 | observable expected result | Only the presentation changes. Native controls depend on the installed Streamlit renderer; no analysis is submitted. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
-| implementation source reference | src/defensive_intelligence/pose_ui.py:138 |
+| implementation source reference | src/defensive_intelligence/pose_ui.py:121 |
 | source function | render_pose |
 | verification status | SOURCE_VERIFIED |
 | verification note | Source inspected. UI observation and execution must be recorded separately; no visual claim from AST or agent API. |
@@ -32591,7 +32157,7 @@ st.button('Clear episode selection', on_click=clear, args=(mid,), key='explorer_
 
 </details>
 
-#### C-d1902d40b39b — Workspace
+#### C-680b58662735 — Workspace
 
 | Field | Implemented value |
 |---|---|
@@ -32624,7 +32190,7 @@ st.button('Clear episode selection', on_click=clear, args=(mid,), key='explorer_
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:37 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:38 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32639,7 +32205,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 
 </details>
 
-#### C-bfdd4bce1101 — Quality view
+#### C-15a166cca0eb — Quality view
 
 | Field | Implemented value |
 |---|---|
@@ -32672,7 +32238,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:37 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:38 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32687,7 +32253,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 
 </details>
 
-#### C-2bdadc4ea946 — Explorer view
+#### C-3901168d5745 — Explorer view
 
 | Field | Implemented value |
 |---|---|
@@ -32720,7 +32286,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:37 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:38 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32735,7 +32301,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 
 </details>
 
-#### C-33d241fdc1dd — Defensive view
+#### C-8ab756b1b88f — Defensive view
 
 | Field | Implemented value |
 |---|---|
@@ -32768,7 +32334,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | observable expected result | Only the chosen existing perspective/panel renders; the raw selected value is unchanged by its prefix. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/fix-001/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:37 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:38 |
 | source function | navigation |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32783,7 +32349,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 
 </details>
 
-#### C-298d88f8d9d0 — Open Tactical Workbench
+#### C-b77ce56d4cdc — Open Tactical Workbench
 
 | Field | Implemented value |
 |---|---|
@@ -32816,7 +32382,7 @@ st.segmented_control(label,options,key=key,selection_mode='single',width='stretc
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:139 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:147 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32831,7 +32397,7 @@ st.button('Open Tactical Workbench',on_click=request_workbench,args=(mid,),key='
 
 </details>
 
-#### C-01dfad092744 — Back to Tactical Workbench
+#### C-f01c797197c0 — Back to Tactical Workbench
 
 | Field | Implemented value |
 |---|---|
@@ -32864,7 +32430,7 @@ st.button('Open Tactical Workbench',on_click=request_workbench,args=(mid,),key='
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:141 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:149 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=False. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32879,7 +32445,7 @@ st.button('Back to Tactical Workbench',on_click=lambda:st.session_state.__setite
 
 </details>
 
-#### C-54833590ac6e — Back to Defensive Episode Intelligence
+#### C-b388f85b39ad — Back to Defensive Episode Intelligence
 
 | Field | Implemented value |
 |---|---|
@@ -32912,7 +32478,7 @@ st.button('Back to Tactical Workbench',on_click=lambda:st.session_state.__setite
 | observable expected result | The named existing view/input/evidence opens, or an explicit incompatibility/unavailable message; no implicit analysis. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/fix-001/ui-observations.json", "docs/evidence/ux-004/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/app_ui.py:144 |
+| implementation source reference | src/defensive_intelligence/app_ui.py:152 |
 | source function | main |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -32982,7 +32548,7 @@ st.selectbox("Select match", options=list(labels), index=None,
 
 ### SH.DATA — Dataset to inspect
 
-#### C-ddb299918935 — Dataset to inspect
+#### C-b210f90f6a8d — Dataset to inspect
 
 | Field | Implemented value |
 |---|---|
@@ -33015,7 +32581,7 @@ st.selectbox("Select match", options=list(labels), index=None,
 | observable expected result | The visible selection/value updates. Analysis settings apply only after the existing explicit analysis action; display controls update the current view. |
 | observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
 | validation evidence | ["tests/test_app.py", "tests/test_navigation_labels.py", "docs/evidence/ux-003/ui-observations.json"] |
-| implementation source reference | src/defensive_intelligence/quality_ui.py:69 |
+| implementation source reference | src/defensive_intelligence/quality_ui.py:70 |
 | source function | render_asset |
 | verification status | SOURCE_AND_UI_VERIFIED |
 | verification note | Observed in the running browser; exercised=True. Representative screenshots are listed in the observation record. Scope-blocked actions were not executed. |
@@ -33026,6 +32592,1064 @@ st.selectbox("Select match", options=list(labels), index=None,
 
 ```python
 st.selectbox("Dataset to inspect", available_types, format_func=lambda k: KINDS[k])
+```
+
+</details>
+
+### SH.DOWNLOAD — Confirm download
+
+#### C-5ba553a9eaa1 — Cancel
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E", "F1.2", "F1.3", "F1.4"] |
+| visible control label | Cancel |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer", "F1 · Data Quality Inspector > F1.2 · Tracking Quality", "F1 · Data Quality Inspector > F1.3 · Contextual Quality", "F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Source expression: f'cancel_{review.token}' |
+| declared widget key | f'cancel_{review.token}' |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Visible when the parent function/section prerequisites hold |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the selected match, file, revision and destination. Choose Cancel. |
+| observable expected result | Dismiss without authorization or transfer. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:95 |
+| source function | _dialog |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button("Cancel", key=f"cancel_{review.token}")
+```
+
+</details>
+
+#### C-f48f03575aa9 — Confirm
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E", "F1.2", "F1.3", "F1.4"] |
+| visible control label | Confirm |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer", "F1 · Data Quality Inspector > F1.2 · Tracking Quality", "F1 · Data Quality Inspector > F1.3 · Contextual Quality", "F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Source expression: f'confirm_{review.token}' |
+| declared widget key | f'confirm_{review.token}' |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Visible when the parent function/section prerequisites hold |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the selected match, file, revision and destination. Choose Confirm. |
+| observable expected result | Start one transfer after rechecking the source and prerequisites. Show the outcome. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:98 |
+| source function | _dialog |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button("Confirm", type="primary", key=f"confirm_{review.token}")
+```
+
+</details>
+
+#### C-7bdc33e3f1d4 — Download Match metadata
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Match metadata |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Match metadata AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError, ValueError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:142 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE.get(kind, label), disabled=True)
+```
+
+</details>
+
+#### C-76b6b64f3aa7 — Prepare XY download
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.2"] |
+| visible control label | Prepare XY download |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | XY tracking AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError, ValueError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:142 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE.get(kind, label), disabled=True)
+```
+
+</details>
+
+#### C-015297a8cf60 — Download contextual events CSV
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E", "F1.3"] |
+| visible control label | Download contextual events CSV |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer", "F1 · Data Quality Inspector > F1.3 · Contextual Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Dynamic events AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError, ValueError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:142 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE.get(kind, label), disabled=True)
+```
+
+</details>
+
+#### C-96c61ff7c8cf — Download Phases of play
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Phases of play |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Phases of play AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError, ValueError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:142 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE.get(kind, label), disabled=True)
+```
+
+</details>
+
+#### C-cc85807a3dff — Prepare Body Pose download
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.4"] |
+| visible control label | Prepare Body Pose download |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (full) AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError, ValueError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:142 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE.get(kind, label), disabled=True)
+```
+
+</details>
+
+#### C-76a860c0e48d — Download Body Pose (sample)
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Body Pose (sample) |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (sample) AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError, ValueError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:142 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE.get(kind, label), disabled=True)
+```
+
+</details>
+
+#### C-d13feb206c0d — Prepare XY download
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.2"] |
+| visible control label | Prepare XY download |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | XY tracking AND NOT (path and path.is_file() and path.stat().st_size) AND kind in PREPARE |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:147 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE[kind])
+```
+
+</details>
+
+#### C-08b2d6a1260f — Prepare Body Pose download
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.4"] |
+| visible control label | Prepare Body Pose download |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (full) AND NOT (path and path.is_file() and path.stat().st_size) AND kind in PREPARE |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:147 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(PREPARE[kind])
+```
+
+</details>
+
+#### C-02893dd4e844 — Download Match metadata
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Match metadata |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Match metadata AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:175 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, disabled=True)
+```
+
+</details>
+
+#### C-5a899662be59 — Download XY
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.2"] |
+| visible control label | Download XY |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | XY tracking AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:175 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, disabled=True)
+```
+
+</details>
+
+#### C-688ab37b70d2 — Download contextual events CSV
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E", "F1.3"] |
+| visible control label | Download contextual events CSV |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer", "F1 · Data Quality Inspector > F1.3 · Contextual Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Dynamic events AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:175 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, disabled=True)
+```
+
+</details>
+
+#### C-6a5d8a648e5b — Download Phases of play
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Phases of play |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Phases of play AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:175 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, disabled=True)
+```
+
+</details>
+
+#### C-71d409efa7f9 — Download Body Pose
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.4"] |
+| visible control label | Download Body Pose |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (full) AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:175 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, disabled=True)
+```
+
+</details>
+
+#### C-4a672adbb02f — Download Body Pose (sample)
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Body Pose (sample) |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (sample) AND NOT (path and path.is_file() and path.stat().st_size) AND Exception handler (DownloadError, OSError) |
+| enabled disabled conditions | Disabled when True |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:175 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, disabled=True)
+```
+
+</details>
+
+#### C-093fac5b21d5 — Download Match metadata
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Match metadata |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Match metadata AND NOT (path and path.is_file() and path.stat().st_size) |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:178 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, type="primary")
+```
+
+</details>
+
+#### C-4aa7cdb84f17 — Download XY
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.2"] |
+| visible control label | Download XY |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.2 · Tracking Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | XY tracking AND NOT (path and path.is_file() and path.stat().st_size) |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:178 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, type="primary")
+```
+
+</details>
+
+#### C-f91a09da8bc7 — Download contextual events CSV
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E", "F1.3"] |
+| visible control label | Download contextual events CSV |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer", "F1 · Data Quality Inspector > F1.3 · Contextual Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Dynamic events AND NOT (path and path.is_file() and path.stat().st_size) |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:178 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, type="primary")
+```
+
+</details>
+
+#### C-dcdba9f80d01 — Download Phases of play
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Phases of play |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Phases of play AND NOT (path and path.is_file() and path.stat().st_size) |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:178 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, type="primary")
+```
+
+</details>
+
+#### C-7d8470ad97b5 — Download Body Pose
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.4"] |
+| visible control label | Download Body Pose |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.4 · Body Pose Quality"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (full) AND NOT (path and path.is_file() and path.stat().st_size) |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:178 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, type="primary")
+```
+
+</details>
+
+#### C-af49f7545f33 — Download Body Pose (sample)
+
+| Field | Implemented value |
+|---|---|
+| navigation id | SH.DOWNLOAD |
+| parent navigation id | F1 |
+| main tab label | F1 · Data Quality Inspector |
+| sub tab label | Confirm download |
+| third level or section label | Confirm download |
+| sidebar section | — |
+| full navigation path | F1 · Data Quality Inspector > Confirm download |
+| applies to | ["F1.E"] |
+| visible control label | Download Body Pose (sample) |
+| applicable navigation paths | ["F1 · Data Quality Inspector > F1.E · Data Explorer"] |
+| label kind | Exact |
+| control type | button |
+| widget key | Implicit Streamlit-generated ID (no explicit key) |
+| declared widget key | — |
+| options kind | No option list |
+| available options | — |
+| options source | — |
+| display rule | Original values displayed directly |
+| allowed input range | {"minimum": "None", "maximum": "None", "step": "Streamlit default"} |
+| default value | False |
+| default rule | Existing value/default/session initialization in the source; no UX-003 default change |
+| prerequisites | Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session. |
+| conditional visibility | Body Pose (sample) AND NOT (path and path.is_file() and path.stat().st_size) |
+| enabled disabled conditions | Enabled whenever rendered; parent/form prerequisites apply |
+| form | — |
+| user action | Review the source and storage requirements. |
+| observable expected result | Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite. |
+| observable unexpected result | Exception, duplicate selector, changed match/pin/episode without its explicit action, wrong original frame domain, hidden required controls, or a new automatic download/analysis. |
+| validation evidence | ["tests/test_navigation_labels.py", "Historical module report/tests; source reference below"] |
+| implementation source reference | src/defensive_intelligence/acquisition_ui.py:178 |
+| source function | render_download |
+| verification status | SOURCE_VERIFIED |
+| verification note | UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md. |
+| ui observed | — |
+| ui exercised | — |
+
+<details><summary>Exact source call</summary>
+
+```python
+st.button(label, type="primary")
 ```
 
 </details>

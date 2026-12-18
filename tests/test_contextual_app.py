@@ -49,30 +49,33 @@ def test_contextual_analysis_filters_exports_and_other_cwd(contextual_inputs, mo
         assert at.session_state['contextual_quality'][1]['configuration']['bin_seconds'] == 10
 
 
-def test_contextual_download_requires_explicit_match_and_confirmation(catalog_fixture, monkeypatch):
-    root, snapshot, _ = catalog_fixture
+def test_contextual_download_requires_explicit_match_and_confirmation(download_catalog, monkeypatch):
+    root, snapshot, _ = download_catalog
     monkeypatch.setenv('DI_CONTEXT_MATCH_IDS', '11')
     def download(mid, kind, manifest, cache, **kwargs):
         assert mid == '11' and kind == 'events'
         path = local_path(mid, kind, manifest, cache)
+        assert path is not None
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('event_id\ne1\n', encoding='utf-8')
         return path
-    with patch('defensive_intelligence.contextual_ui.download_asset', side_effect=download) as transfer:
+    with patch('defensive_intelligence.download.download_asset', side_effect=download) as transfer:
         at = AppTest.from_file(str(APP), default_timeout=20).run()
         at.selectbox(key='selected_match_id').set_value('11').run()
-        assert button(at, 'Download contextual events CSV').disabled
-        next(x for x in at.checkbox if x.label.startswith('Confirm downloading the Dynamic')).check().run()
         button(at, 'Download contextual events CSV').click().run()
+        assert transfer.call_count == 0
+        button(at, 'Confirm').click().run()
         assert transfer.call_count == 1 and not at.exception and not at.error
         at.selectbox(key='selected_match_id').set_value('22').run()
         assert button(at, 'Download contextual events CSV').disabled
         assert button(at, 'Analyze contextual quality').disabled
 
 
-def test_contextual_default_is_no_download(catalog_fixture, monkeypatch):
+def test_contextual_default_is_no_download(download_catalog, monkeypatch):
     monkeypatch.delenv('DI_CONTEXT_MATCH_IDS', raising=False)
     at = AppTest.from_file(str(APP), default_timeout=20).run()
     at.selectbox(key='selected_match_id').set_value('11').run()
-    assert button(at, 'Download contextual events CSV').disabled
+    assert not button(at, 'Download contextual events CSV').disabled
+    assert not any(x.label == 'Confirm' for x in at.button)
     assert button(at, 'Analyze contextual quality').disabled
     assert not at.exception and not at.error

@@ -50,3 +50,25 @@ def catalog_fixture(tmp_path, monkeypatch):
     eligibility.write_text(json.dumps({"matches": {}}), encoding="utf-8")
     monkeypatch.setenv("DI_ELIGIBILITY_FILE", str(eligibility))
     return root, snapshot, contents
+
+
+@pytest.fixture
+def download_catalog(catalog_fixture, monkeypatch):
+    """Pinned, synthetic remote listing with an empty external sporting cache."""
+    from defensive_intelligence.catalog import write_json_atomic
+    root, snapshot, contents = catalog_fixture
+    for name in ("DI_TRACKING_MATCH_IDS", "DI_CONTEXT_MATCH_IDS", "DI_POSE_MATCH_IDS"):
+        monkeypatch.delenv(name, raising=False)
+    # Use a fresh cache so the existing catalog fixture's originals stay intact.
+    cache = root.parent / "empty cache"
+    monkeypatch.setenv("DI_DATA_DIR", str(cache))
+    sample = "data/bodypose/small.jsonl.gz"
+    events = "data/matches/11/11_dynamic_events.csv"
+    contents.update({sample: b"synthetic sample", events: b"event_id\ne1\n"})
+    entries = snapshot["tree"]["tree"]
+    entries.append({"path": events, "type": "blob"})
+    for entry in entries:
+        data = contents.get(entry["path"], b"fixture")
+        entry.update(size=len(data), sha=hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest())
+    write_json_atomic(cache / "metadata/catalog.json", snapshot)
+    return cache, snapshot, contents

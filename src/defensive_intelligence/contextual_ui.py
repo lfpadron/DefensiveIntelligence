@@ -1,13 +1,12 @@
 """Contextual Timeline Explorer: explicit scans, cheap view-only filters."""
 from .navigation_labels import section_label
 import json
-import os
 import altair as alt
 import pandas as pd
 from .ui_state import persistent_streamlit as st
 from .catalog import local_path
 from .match_ui import selected_match_id
-from .download import download_asset
+from .acquisition_ui import render_download
 from .contextual_contracts import ContextConfig,fraction
 from .contextual_pipeline import run_contextual,save_contextual,summary_json,table_csv,SUMMARIES,TABLES
 
@@ -28,15 +27,7 @@ def render_contextual(manifest,tree,root):
     paths={k:local_path(mid,k,manifest,root) for k in ('match','tracking','events','phases')}
     st.dataframe(pd.DataFrame([{'dataset':k,'local':p.is_file(),'bytes':p.stat().st_size if p.is_file() else None,
         'integrity':'Not evaluated in this table; press Analyze for verification'} for k,p in paths.items()]),hide_index=True)
-    allowed={x.strip() for x in os.environ.get('DI_CONTEXT_MATCH_IDS','').split(',') if x.strip()}
-    if not paths['events'].is_file():
-        confirmed=st.checkbox('Confirm downloading the Dynamic Events CSV for this match',disabled=mid not in allowed,
-                              key=f'confirm_events_{mid}')
-        if st.button('Download contextual events CSV',disabled=not confirmed or mid not in allowed):
-            try:
-                download_asset(mid,'events',manifest,root,tree=tree);st.rerun()
-            except Exception as exc:st.error(f'Events download failed: {exc}')
-        st.caption('Only explicitly authorized matches in DI_CONTEXT_MATCH_IDS can use this download control. Reuse existing tracking and phases.')
+    render_download(mid, 'events', manifest, tree, root)
     bins=st.selectbox('Contextual bin size (seconds)',[1,5,10],index=1)
     tolerance=st.number_input('Contextual matching tolerance (seconds)',min_value=0.0,max_value=5.0,value=0.0,step=0.05)
     anchor=st.selectbox('Event endpoint for cohort percentages',['start','end'])

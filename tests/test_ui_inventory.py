@@ -61,10 +61,17 @@ def test_every_existing_behavioral_node_matches_accepted_baseline():
     assert set(guided) == {'app_ui', 'breakdown_ui', 'recovery_ui', 'intelligence_ui',
                            'workbench_ui', 'pose_ui', 'tactical_ui', 'pose_explorer_ui'}
     delta.update(guided)
+    acquisition = json.loads((PROJECT/'tests/fixtures/ux005-ui-delta.json').read_text(encoding='utf-8'))
+    assert set(acquisition) == {'app_ui', 'quality_ui', 'tracking_ui', 'contextual_ui', 'pose_ui', 'acquisition_ui'}
+    assert acquisition['acquisition_ui']['before'] is None
+    fixture['behavioral_sha256']['acquisition_ui'] = None
     for module, expected in fixture['behavioral_sha256'].items():
         if module in delta:
             assert delta[module]['before'] == expected
             expected = delta[module]['after']
+        if module in acquisition:
+            assert acquisition[module]['before'] == expected
+            expected = acquisition[module]['after']
         source = (PROJECT/'src/defensive_intelligence'/f'{module}.py').read_text(encoding='utf-8')
         assert behavioral_digest(source, module) == expected, module
 

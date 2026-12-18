@@ -36,22 +36,23 @@ def test_tracking_analysis_exports_and_no_automatic_rescan(catalog_fixture,monke
 
 def test_tracking_confirmation_scoped_to_match(catalog_fixture,monkeypatch):
     root,snapshot,_=catalog_fixture
-    monkeypatch.setenv('DI_TRACKING_MATCH_IDS','11')
-    descriptor={'match_id':'11','revision':'a'*40,'expected':{'size_bytes':999,'sha256':'b'*64},'git_lfs_oid_sha256':'b'*64}
+    monkeypatch.setenv('DI_TRACKING_MATCH_IDS','11, 33')
+    descriptor={'repository':'SkillCorner/opendata','match_id':'11','revision':'a'*40,'expected':{'size_bytes':999,'sha256':'b'*64},'git_lfs_oid_sha256':'b'*64}
     def download(mid,manifest,tree,cache,**kwargs):
         assert mid=='11' and kwargs['confirmed'] is True and kwargs['allowed_match_ids']=={'11'}
         p=local_path(mid,'tracking',manifest,cache)
+        assert p is not None
         p.write_text(json.dumps(frame())+'\n',encoding='utf-8')
         return p,{'status':'PASS'}
-    with patch('defensive_intelligence.tracking_ui.resolve_tracking',return_value=descriptor),patch('defensive_intelligence.tracking_ui.download_tracking',side_effect=download) as transfer:
+    with patch('defensive_intelligence.tracking_download.resolve_tracking',return_value=descriptor),patch('defensive_intelligence.tracking_download.download_tracking',side_effect=download) as transfer:
         at=AppTest.from_file(str(APP),default_timeout=20).run()
         at.selectbox(key='selected_match_id').set_value('11').run()
         assert not button(at,'Prepare XY download').disabled
         button(at,'Prepare XY download').click().run()
-        assert button(at,'Download confirmed XY').disabled
-        assert any('999 bytes' in x.value for x in at.markdown)
-        next(x for x in at.checkbox if x.label.startswith('I confirm downloading')).check().run()
-        button(at,'Download confirmed XY').click().run()
+        button(at,'Download XY').click().run()
+        assert transfer.call_count == 0
+        assert any('999 bytes' in x.value for x in at.text)
+        button(at,'Confirm').click().run()
         assert transfer.call_count==1 and not at.exception and not at.error
         at.selectbox(key='selected_match_id').set_value('22').run()
         assert button(at,'Prepare XY download').disabled
@@ -62,6 +63,7 @@ def test_tracking_no_default_download_authorization(catalog_fixture,monkeypatch)
     monkeypatch.delenv('DI_TRACKING_MATCH_IDS',raising=False)
     at=AppTest.from_file(str(APP),default_timeout=20).run()
     at.selectbox(key='selected_match_id').set_value('11').run()
-    assert button(at,'Prepare XY download').disabled
+    assert not button(at,'Prepare XY download').disabled
+    assert not any(x.label == 'Confirm' for x in at.button)
     assert button(at,'Analyze complete XY tracking').disabled
     assert not at.exception and not at.error

@@ -5,6 +5,7 @@ from contextlib import nullcontext
 from inspect import signature
 import streamlit as st
 
+from .acquisition_ui import dismiss, enter_view
 from .catalog import cache_root
 from . import catalog
 from .match_ui import render_match_selector, render_selected_match
@@ -46,7 +47,12 @@ def main(project_root):
     if not compact:
         st.header('⚽ Defensive Intelligence')
         st.caption('SkillCorner Open Data · quality and match replay · Eligibility: Unverified')
-    root = cache_root()
+    try:
+        root = cache_root()
+    except (ValueError, OSError) as exc:
+        dismiss()
+        st.error(str(exc))
+        return
     with st.sidebar:
         st.header(section_label('SB.1')); st.code(str(root),language=None)
         st.caption('Override this path with the DI_DATA_DIR environment variable.')
@@ -56,6 +62,7 @@ def main(project_root):
     matches,manifest,tree,warnings = catalog.load_catalog(root,refresh=refresh)
     for warning in warnings: st.warning(warning)
     if not matches:
+        dismiss()
         render_selected_match(None,manifest,root)
         st.error("No match catalog available. Check your connection and select 'Refresh online catalog'.")
         st.info('Please select a match.'); return
@@ -131,6 +138,7 @@ def main(project_root):
         else:
             view = main_view
     st.session_state['_active_view'] = view
+    enter_view(match, view)
     if mid and view in DEFENSIVE_VIEWS and not st.session_state.get('_episode_selections', {}).get(mid):
         st.info('No shared episode available. Go to F2 → F2.3 · Tactical Episode Explorer, select an episode and margins, '
                 'then choose Open in Match Replay, Open Defensive Episode Intelligence or Open Tactical Workbench to share it.')

@@ -26,6 +26,7 @@ WIDGETS = {'button', 'download_button', 'checkbox', 'toggle', 'selectbox', 'mult
 PRESENTATIONS = {'plotly_chart','dataframe','altair_chart','line_chart','bar_chart','json','image'}
 VIEW = {
     'quality_ui': 'F1.C', 'tracking_ui': 'F1.2', 'contextual_ui': 'F1.3', 'pose_ui': 'F1.4',
+    'acquisition_ui': 'SH.DOWNLOAD',
     'replay_ui': 'F2.1', 'pose_explorer_ui': 'F2.2', 'tactical_ui': 'F2.3',
     'shape_ui': 'F3.1', 'breakdown_ui': 'F3.2', 'recovery_ui': 'F3.3',
     'readiness_ui': 'F3.4', 'intelligence_ui': 'F3.5A', 'workbench_ui': 'F3.5B',
@@ -36,12 +37,13 @@ SHARED = {
     'SH.NAV': (None, 'Workspace / shared navigation', ['F1', 'F2', 'F3', 'NAV.4']),
     'SH.MATCH': (None, 'Select match', ['F1', 'F2', 'F3', 'NAV.4']),
     'SH.DATA': (None, 'Dataset to inspect', ['F1.E', 'F1.1']),
+    'SH.DOWNLOAD': ('F1', 'Confirm download', ['F1.E', 'F1.2', 'F1.3', 'F1.4']),
     'SH.EPISODE': ('F2', 'Shared episode', ['F2.1', 'F2.2']),
     'SH.EVIDENCE': ('F3', 'Historical result decisions', ['F3.5A', 'F3.5B']),
 }
 PREREQUISITES = {
     'F1.C': 'Cached source catalog; match selection is optional.',
-    'F1.E': 'Select match. Select an already-local dataset. Preview is separate from full scans.',
+    'F1.E': 'Select match and dataset. Missing files use the download workflow. Preview requires a local file.',
     'F1.1': 'Select match and dataset. Existing inspection controls can read the full selected source.',
     'F1.2': 'Select match. Local XY and metadata are required for analysis; results appear only after explicit analysis in this session.',
     'F1.3': 'Select match. Local match/XY/events/phases are required; result sections require a session contextual report.',
@@ -60,6 +62,7 @@ PREREQUISITES = {
     'SH.NAV': 'Cached catalog available. Secondary navigation follows Workspace. Return buttons additionally require compatible origin state.',
     'SH.MATCH': 'Cached match catalog. The sole selected_match_id is shared by all views.',
     'SH.DATA': 'Data Explorer or Data Integrity active; available kinds come from source catalog and local files.',
+    'SH.DOWNLOAD': 'Select a missing official file in an allowed match. Prepare XY or full Pose first. Full Pose requires successful sample analysis in this session.',
     'SH.EPISODE': 'Replay/Pose model open and shared episode compatible with original frame domain and period.',
     'SH.EVIDENCE': 'F3.5A.7 or Workbench sidebar SB.4. List for preliminary decisions. Load for verification of selected identities.',
     'SB.1': 'Always displayed.', 'SB.2': 'Always displayed; No match selected is valid.',
@@ -280,6 +283,13 @@ def build():
         def emit(n,env,ctx,func,section,sidebar,form):
             method=n.func.attr
             if not n.args:return
+            if module=='acquisition_ui' and func=='render_download':
+                for kind,title in env['KINDS'].items():
+                    if isinstance(n.args[0],ast.Subscript) and kind not in env['PREPARE']:
+                        continue
+                    label=env['DOWNLOAD'].get(kind, 'Download '+title)
+                    emit_concrete(n,dict(env,kind=kind,label=label),[title,*ctx],func,section,sidebar,form)
+                return
             label=evaluate(n.args[0],env);label_text=display(label)
             if method in PRESENTATIONS:
                 label=next((evaluate(k.value,env) for k in n.keywords if k.arg=='alt'),Unknown('unlabelled '+method+' in '+func))
@@ -349,6 +359,17 @@ def build():
             default_view=VIEW[module]
             prerequisites=PREREQUISITES.get(section,PREREQUISITES.get(default_view,'Existing section prerequisites apply.'))
             applies=SHARED.get(section,(None,None,[]))[2] or SHARED_APPLIES.get(section,[default_view])
+            if module=='acquisition_ui':
+                status='SOURCE_VERIFIED'
+                gate_note='UX-005 uses simulated transfers only. See tests/test_acquisition.py and results-UX-005.md.'
+                if func=='render_download':
+                    applies={'tracking':['F1.2'], 'pose':['F1.4'], 'events':['F1.E','F1.3']}.get(env['kind'],['F1.E'])
+                    action='Review the source and storage requirements.'
+                    expected='Preparation reads metadata only. Download opens Confirm download. A blocked action explains the prerequisite.'
+                else:
+                    action='Review the selected match, file, revision and destination. Choose '+label_text+'.'
+                    expected=('Dismiss without authorization or transfer.' if label_text=='Cancel' else
+                              'Start one transfer after rechecking the source and prerequisites. Show the outcome.')
             if func=='explorer_toolbar':applies=['F2.1','F2.2','F3.1','F3.2']
             full=' > '.join(r['visible_label'] for r in chain)
             if sidebar:full='Sidebar > '+full
@@ -481,7 +502,7 @@ def build():
         row['prefix_location']='Documentation only: identity-sensitive widget label retained' if ident in DOCUMENT_ONLY else 'Existing navigation option / functional section'
         if ident in {'F1.2.2','F1.3.1','F1.3.2','F1.3.3','F1.3.4'}:
             row['verification_status']='NOT_VERIFIED'
-    inventory=dict(schema_version='1.0',increment='UX-004',baseline='bd7b06a',encoding='UTF-8',
+    inventory=dict(schema_version='1.0',increment='UX-005',baseline='81f0d54',encoding='UTF-8',
         scope='Implemented application only; Scientific Evaluation is a placeholder',
         navigation=navigation,controls=controls)
     for logical in ('docs/evidence/ux-003/ui-observations.json', 'docs/evidence/fix-001/ui-observations.json',
@@ -521,8 +542,8 @@ def export_markdown(inventory, folder):
     def cell(value):
         text=json.dumps(value,ensure_ascii=False) if isinstance(value,(list,dict)) else str(value or '—')
         return text.replace('|','\\|').replace('\n','<br>')
-    lines=['# UX-004 — Implemented UI navigation and controls','',
-        'Based on `bd7b06a` with 853 existing tests. Updated 2026-12-11.',
+    lines=['# UX-005 — Implemented UI navigation and controls','',
+        'Based on `81f0d54`. See [interactive acquisition](data-integrity.md#interactive-downloads) and [UX-005 results](../results-UX-005.md).',
         'See the [V03 validation delta](ux-004-validation-delta.csv) and [UX-004 results](../results-UX-004.md) '
         'for current candidate labels, player availability, listing decisions, sharing and SCI-008. '
         'Earlier observations retain their original scope.',
